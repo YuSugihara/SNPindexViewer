@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snpindex-viewer"
+version = "0.1.0"
+description = "Interactive browser and local CLI viewer for MutMap and QTL-seq v3/v2 outputs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Yu Sugihara" }]
+dependencies = []
+
+[project.scripts]
+snpindex-viewer = "snpindex_viewer.cli:main"
+
+[tool.setuptools]
+packages = ["snpindex_viewer"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+snpindex_viewer = ["../index.html", "../favicon.svg", "../css/*", "../js/*", "../vendor/*"]

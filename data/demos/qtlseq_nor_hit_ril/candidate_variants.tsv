@@ -1,0 +1,1482 @@
+CHROM	POSI	REF	ALT	VARIANT	IMPACT	EFFECT	GENE	HGVS_C	HGVS_P	BULK1_DEPTH	BULK2_DEPTH	BULK1_SNPINDEX	BULK2_SNPINDEX	DELTA_SNPINDEX	P95	P99	SIGNIFICANCE
+6	3306874	C	T	snp	HIGH	stop_gained	OsRLCK198	c.999G>A	p.Trp333*	13	9	1.0	0.1111	-0.8889	0.5128	0.6581	p99
+6	3245705	A	T	snp	HIGH	stop_lost	gene:Os06g0163900	c.559T>A	p.*187Lys	5	8	1.0	0.125	-0.875	0.625	0.75	p99
+11	23182547	GAA	GAAAA	indel	HIGH	frameshift_variant	gene:Os11g0602550	c.13_14insTT		4	10	1.0	0.2	-0.8	0.65	0.8	p99
+1	23750419	A	C	snp	HIGH	stop_lost	gene:Os01g0603100	c.1650A>C	p.*550Cys	16	10	0.9375	0.2	-0.7375	0.4875	0.6375	p99
+6	3587948	A	C	snp	HIGH	splice_acceptor_variant	gene:Os06g0171500			15	13	0.8667	0.1538	-0.7128	0.4564	0.5795	p99
+6	3295578	T	C	snp	MODERATE	missense_variant	gene:Os06g0164900	c.676A>G	p.Lys226Glu	5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	3296145	A	G	snp	MODERATE	missense_variant	gene:Os06g0164900	c.109T>C	p.Ser37Pro	10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3411537	A	C	snp	MODERATE	missense_variant	P0680A03.27-1	c.700A>C	p.Ile234Leu	10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3417341	A	C	snp	MODERATE	missense_variant	P0680A03.27-1	c.1376A>C	p.Asn459Thr	12	14	1.0	0.0	-1.0	0.4762	0.5952	p99
+6	3461329	C	T	snp	MODERATE	missense_variant	OsRLCK200	c.707G>A	p.Arg236Gln	8	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3490332	T	C	snp	MODERATE	missense_variant	gene:Os06g0169600	c.44T>C	p.Phe15Ser	20	9	1.0	0.0	-1.0	0.4778	0.6278	p99
+6	3508579	G	A	snp	MODERATE	missense_variant	gene:Os06g0169900	c.259G>A	p.Val87Ile	4	14	1.0	0.0	-1.0	0.6429	0.7857	p99
+6	3600543	G	A	snp	MODERATE	missense_variant	gene:Os06g0171800	c.1672C>T	p.Arg558Cys	20	11	1.0	0.0	-1.0	0.4682	0.6	p99
+6	4252455	T	C	snp	MODERATE	missense_variant	OsABCC12	c.191T>C	p.Val64Ala	4	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4315028	G	A	snp	MODERATE	missense_variant	gene:Os06g0185700	c.1690G>A	p.Ala564Thr	6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4350809	T	C	snp	MODERATE	missense_variant	OsSCP32	c.480A>G	p.Ile160Met	13	13	1.0	0.0	-1.0	0.4615	0.6154	p99
+11	26089364	T	A	snp	MODERATE	missense_variant	gene:Os11g0653300	c.1760A>T	p.Gln587Leu	7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4366144	A	G	snp	MODERATE	missense_variant	gene:Os06g0186500	c.647A>G	p.Lys216Arg	5	14	1.0	0.0714	-0.9286	0.5857	0.7286	p99
+6	4380688	T	G	snp	MODERATE	missense_variant	gene:Os06g0186700	c.945A>C	p.Leu315Phe	5	14	1.0	0.0714	-0.9286	0.5857	0.7286	p99
+6	4442179	T	C	snp	MODERATE	missense_variant	OsCNGC10	c.593T>C	p.Phe198Ser	14	8	0.9286	0.0	-0.9286	0.5357	0.6607	p99
+6	4259569	A	C	snp	MODERATE	missense_variant	OsABCC12	c.1555A>C	p.Lys519Gln	5	13	1.0	0.0769	-0.9231	0.5692	0.7692	p99
+6	3407469	C	A	snp	MODERATE	missense_variant	gene:Os06g0167400	c.860C>A	p.Ser287Tyr	9	12	1.0	0.0833	-0.9167	0.5278	0.6667	p99
+6	3287871	A	T	snp	MODERATE	missense_variant	gene:Os06g0164900	c.1321T>A	p.Trp441Arg	11	17	0.9091	0.0	-0.9091	0.492	0.615	p99
+6	3508601	T	C	snp	MODERATE	missense_variant	gene:Os06g0169900	c.281T>C	p.Val94Ala	4	11	1.0	0.0909	-0.9091	0.6364	0.8182	p99
+6	4334469	G	A	snp	MODERATE	missense_variant	gene:Os06g0186100	c.338C>T	p.Pro113Leu	11	8	0.9091	0.0	-0.9091	0.5455	0.6932	p99
+9	9578735	G	C	snp	MODERATE	missense_variant	gene:Os09g0326100	c.2343C>G	p.Asn781Lys	11	6	0.9091	0.0	-0.9091	0.5606	0.7424	p99
+4	686147	T	G	snp	MODERATE	missense_variant	PIC22	c.1444A>C	p.Met482Leu	10	10	0.0	0.9	0.9	0.5	0.7	p99
+6	4201503	T	G	snp	MODERATE	missense_variant	DPL2	c.158A>C	p.Tyr53Ser	10	12	0.9	0.0	-0.9	0.5	0.65	p99
+6	4318002	C	G	snp	MODERATE	missense_variant	gene:Os06g0185800	c.1216G>C	p.Val406Leu	10	12	0.9	0.0	-0.9	0.5	0.65	p99
+6	3447213	T	A	snp	MODERATE	missense_variant	gene:Os06g0168500	c.158A>T	p.His53Leu	14	18	1.0	0.1111	-0.8889	0.4524	0.5952	p99
+6	4314131	G	T	snp	MODERATE	missense_variant	gene:Os06g0185700	c.793G>T	p.Val265Leu	9	8	0.8889	0.0	-0.8889	0.5417	0.6667	p99
+6	3329685	G	A	snp	MODERATE	missense_variant	gene:Os06g0166200	c.1090G>A	p.Ala364Thr	17	6	0.8824	0.0	-0.8824	0.5392	0.7059	p99
+6	4380411	G	C	snp	MODERATE	missense_variant	gene:Os06g0186700	c.1222C>G	p.Pro408Ala	15	16	1.0	0.125	-0.875	0.475	0.6125	p99
+6	4710214	A	G	snp	MODERATE	missense_variant	OsPTF1	c.965T>C	p.Ile322Thr	16	7	0.875	0.0	-0.875	0.5268	0.6875	p99
+7	4620539	A	T	snp	MODERATE	missense_variant	gene:Os07g0186500	c.697A>T	p.Ile233Phe	8	6	0.125	1.0	0.875	0.5833	0.75	p99
+11	25290440	G	A	snp	MODERATE	missense_variant	gene:Os11g0639600	c.2087C>T	p.Ser696Phe	10	8	1.0	0.125	-0.875	0.55	0.675	p99
+11	26379109	C	T	snp	MODERATE	missense_variant	gene:Os11g0657900	c.1411G>A	p.Glu471Lys	11	8	1.0	0.125	-0.875	0.5455	0.6932	p99
+6	3474839	C	G	snp	MODERATE	missense_variant	gene:Os06g0169001	c.5C>G	p.Thr2Ser	12	17	0.9167	0.0588	-0.8578	0.4657	0.6225	p99
+2	21854190	G	A	snp	MODERATE	missense_variant	OsKS5	c.2078C>T	p.Ala693Val	6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+4	3637227	G	A	snp	MODERATE	missense_variant	gene:Os04g0153000	c.1901G>A	p.Gly634Asp	7	4	0.1429	1.0	0.8571	0.7143	0.8571	p99
+6	3602880	A	C	snp	MODERATE	missense_variant	gene:Os06g0171800	c.1027T>G	p.Cys343Gly	14	14	1.0	0.1429	-0.8571	0.5	0.6429	p99
+8	21043546	G	A	snp	MODERATE	missense_variant	gene:Os08g0434000	c.544G>A	p.Val182Met	11	7	1.0	0.1429	-0.8571	0.5325	0.6753	p99
+6	3417908	G	A	snp	MODERATE	missense_variant	P0680A03.27-1	c.1820G>A	p.Arg607His	12	16	0.9167	0.0625	-0.8542	0.4583	0.6042	p99
+6	4532262	C	T	snp	MODERATE	missense_variant	gene:Os06g0189600	c.736C>T	p.Leu246Phe	12	15	0.9167	0.0667	-0.85	0.4833	0.6167	p99
+9	9778602	G	T	snp	MODERATE	missense_variant	gene:Os09g0328951	c.495G>T	p.Lys165Asn	6	6	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+11	2966520	G	C	snp	MODERATE	missense_variant	gene:Os11g0160900	c.295G>C	p.Glu99Gln	13	12	1.0	0.1667	-0.8333	0.5064	0.609	p99
+11	27487553	GGAAGAAG	GGAAGAAGAAG	indel	MODERATE	inframe_insertion	OsGPAT3	c.589_590insGAA		4	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+6	3325215	T	G	snp	MODERATE	missense_variant	gene:Os06g0166100	c.1322T>G	p.Phe441Cys	17	9	0.9412	0.1111	-0.8301	0.4902	0.6078	p99
+6	3323921	G	A	snp	MODERATE	missense_variant	gene:Os06g0166100	c.28G>A	p.Glu10Lys	11	12	0.9091	0.0833	-0.8258	0.4848	0.6515	p99
+6	3417483	A	G	snp	MODERATE	missense_variant	P0680A03.27-1	c.1518A>G	p.Ile506Met	15	17	1.0	0.1765	-0.8235	0.4549	0.5804	p99
+6	3603823	G	A	snp	MODERATE	missense_variant	gene:Os06g0171800	c.734C>T	p.Ala245Val	13	20	0.9231	0.1	-0.8231	0.4615	0.5923	p99
+4	180428	A	G	snp	MODERATE	missense_variant	OSJNBa0068L06.8	c.458A>G	p.His153Arg	11	8	0.1818	1.0	0.8182	0.5455	0.6932	p99
+6	4225726	G	A	snp	MODERATE	missense_variant	gene:Os06g0184400	c.133G>A	p.Gly45Arg	16	9	0.8125	0.0	-0.8125	0.5139	0.6528	p99
+11	26379100	T	C	snp	MODERATE	missense_variant	gene:Os11g0657900	c.1420A>G	p.Lys474Glu	15	8	0.9333	0.125	-0.8083	0.5417	0.6667	p99
+6	4441867	C	T	snp	MODERATE	missense_variant	OsCNGC10	c.281C>T	p.Thr94Met	14	8	0.9286	0.125	-0.8036	0.5357	0.6607	p99
+2	21856073	C	A	snp	MODERATE	missense_variant	OsKS5	c.895G>T	p.Gly299Cys	8	5	1.0	0.2	-0.8	0.625	0.75	p99
+2	24554586	G	A	snp	MODERATE	missense_variant	gene:Os02g0617800	c.157G>A	p.Val53Met	9	15	1.0	0.2	-0.8	0.4889	0.6222	p99
+4	3609729	T	C	snp	MODERATE	missense_variant	gene:Os04g0152500	c.1618A>G	p.Lys540Glu	5	10	0.2	1.0	0.8	0.6	0.8	p99
+6	3287900	G	C	snp	MODERATE	missense_variant	gene:Os06g0164900	c.1292C>G	p.Ser431Cys	5	13	0.8	0.0	-0.8	0.5692	0.7692	p99
+6	4231227	T	G	snp	MODERATE	missense_variant	gene:Os06g0184500	c.330A>C	p.Leu110Phe	10	5	1.0	0.2	-0.8	0.6	0.8	p99
+6	4267001	A	G	snp	MODERATE	missense_variant	gene:Os06g0184866	c.1138T>C	p.Ser380Pro	10	6	0.8	0.0	-0.8	0.5667	0.7333	p99
+6	4395273	A	G	snp	MODERATE	missense_variant	OsORC1	c.1132A>G	p.Ser378Gly	5	13	0.8	0.0	-0.8	0.5692	0.7692	p99
+11	27572176	T	A	snp	MODERATE	missense_variant	OsRLCK352	c.633A>T	p.Glu211Asp	9	5	1.0	0.2	-0.8	0.5778	0.7778	p99
+6	3537740	G	T	snp	MODERATE	missense_variant	OsC3H40	c.924C>A	p.Asp308Glu	22	14	1.0	0.2143	-0.7857	0.4416	0.5779	p99
+6	3326265	T	G	snp	MODERATE	missense_variant	gene:Os06g0166100	c.2220T>G	p.Ile740Met	16	13	0.9375	0.1538	-0.7837	0.4567	0.5962	p99
+4	247291	C	G	snp	MODERATE	missense_variant	gene:Os04g0103700	c.1871G>C	p.Gly624Ala	5	9	0.0	0.7778	0.7778	0.5778	0.7778	p99
+4	7141977	C	T	snp	MODERATE	missense_variant	SAG39	c.365C>T	p.Ala122Val	9	9	0.2222	1.0	0.7778	0.5556	0.6667	p99
+6	4230785	T	C	snp	MODERATE	missense_variant	gene:Os06g0184500	c.772A>G	p.Thr258Ala	13	9	1.0	0.2222	-0.7778	0.5128	0.6581	p99
+8	8838651	G	A	snp	MODERATE	missense_variant	gene:Os08g0244500	c.1252G>A	p.Asp418Asn	4	9	0.0	0.7778	0.7778	0.6667	0.7778	p99
+11	3030555	G	A	snp	MODERATE	missense_variant	gene:Os11g0162000	c.905C>T	p.Thr302Met	9	7	0.7778	0.0	-0.7778	0.6032	0.746	p99
+11	24086207	C	T	snp	MODERATE	missense_variant	gene:Os11g0618600	c.121G>A	p.Ala41Thr	9	6	0.7778	0.0	-0.7778	0.5556	0.7222	p99
+6	3602126	G	T	snp	MODERATE	missense_variant	gene:Os06g0171800	c.1267C>A	p.Leu423Met	16	10	0.875	0.1	-0.775	0.4875	0.6375	p99
+3	1447707	A	T	snp	MODERATE	missense_variant	gene:Os03g0125300	c.933A>T	p.Gln311His	12	7	0.9167	0.1429	-0.7738	0.5476	0.6905	p99
+6	4226778	G	T	snp	MODERATE	missense_variant	gene:Os06g0184400	c.789G>T	p.Glu263Asp	13	17	0.7692	0.0	-0.7692	0.4751	0.5928	p99
+9	9672424	C	T	snp	MODERATE	missense_variant	Pi3	c.1171G>A	p.Glu391Lys	13	9	0.7692	0.0	-0.7692	0.5128	0.6581	p99
+6	4540111	A	C	snp	MODERATE	missense_variant	gene:Os06g0189600	c.1268A>C	p.Asn423Thr	10	14	0.9	0.1429	-0.7571	0.5	0.6429	p99
+7	28167516	G	T	snp	MODERATE	missense_variant	NHX1	c.1041G>T	p.Leu347Phe	13	6	0.0769	0.8333	0.7564	0.5897	0.6923	p99
+6	3324978	C	T	snp	MODERATE	missense_variant	gene:Os06g0166100	c.1085C>T	p.Thr362Met	5	22	0.8	0.0455	-0.7545	0.5455	0.6818	p99
+4	1202548	A	G	snp	MODERATE	missense_variant	OsSLPP1	c.493A>G	p.Asn165Asp	8	8	0.25	1.0	0.75	0.5	0.75	p99
+6	4314347	G	A	snp	MODERATE	missense_variant	gene:Os06g0185700	c.1009G>A	p.Val337Ile	5	12	1.0	0.25	-0.75	0.5833	0.75	p99
+6	4317808	T	G	snp	MODERATE	missense_variant	gene:Os06g0185800	c.1410A>C	p.Arg470Ser	4	16	0.75	0.0	-0.75	0.625	0.75	p99
+1	39416338	G	T	snp	MODERATE	missense_variant	gene:Os01g0905400	c.1520C>A	p.Ser507Tyr	13	9	0.8462	0.1111	-0.735	0.5128	0.6581	p99
+9	9668529	A	G	snp	MODERATE	missense_variant	gene:Os09g0327575	c.1285T>C	p.Ser429Pro	15	13	0.7333	0.0	-0.7333	0.4564	0.5795	p99
+6	4532396	G	T	snp	MODERATE	missense_variant	gene:Os06g0189600	c.870G>T	p.Trp290Cys	14	16	0.8571	0.125	-0.7321	0.4643	0.5893	p99
+4	4226201	C	A	snp	MODERATE	missense_variant	gene:Os04g0161400	c.336C>A	p.His112Gln	11	8	0.2727	1.0	0.7273	0.5455	0.6932	p99
+5	900873	A	T	snp	MODERATE	missense_variant	gene:Os05g0116700	c.1468A>T	p.Ile490Leu	18	9	0.1667	0.8889	0.7222	0.5	0.6111	p99
+8	21173905	G	T	snp	MODERATE	missense_variant	gene:Os08g0436000	c.1213C>A	p.Pro405Thr	11	10	0.8182	0.1	-0.7182	0.5182	0.6273	p99
+6	4201347	C	T	snp	MODERATE	missense_variant	DPL2	c.314G>A	p.Cys105Tyr	7	13	0.7143	0.0	-0.7143	0.5495	0.6923	p99
+6	4258062	C	T	snp	MODERATE	missense_variant	OsABCC12	c.823C>T	p.Pro275Ser	7	14	0.7143	0.0	-0.7143	0.5714	0.6429	p99
+6	4927214	C	T	snp	MODERATE	missense_variant	ARF16	c.284C>T	p.Ala95Val	16	7	1.0	0.2857	-0.7143	0.5268	0.6875	p99
+10	11809445	G	A	snp	MODERATE	missense_variant	gene:Os10g0372800	c.503C>T	p.Ala168Val	14	7	0.2857	1.0	0.7143	0.5714	0.6429	p99
+11	27603791	A	T	snp	MODERATE	missense_variant	gene:Os11g0682501	c.702T>A	p.Ser234Arg	13	7	1.0	0.2857	-0.7143	0.5495	0.6923	p99
+9	9649233	A	G	snp	MODERATE	missense_variant	P0706E03.7	c.1115T>C	p.Ile372Thr	16	10	0.8125	0.1	-0.7125	0.4875	0.6375	p99
+1	25641721	A	C	snp	MODERATE	missense_variant	SNL6	c.633T>G	p.Asp211Glu	8	12	0.875	0.1667	-0.7083	0.5417	0.6667	p99
+4	795754	C	A	snp	MODERATE	missense_variant	OsFbox179	c.147G>T	p.Glu49Asp	7	10	0.0	0.7	0.7	0.5571	0.7	p99
+4	924217	C	T	snp	MODERATE	missense_variant	OSJNBa0073L13.12	c.2566G>A	p.Val856Ile	7	10	0.0	0.7	0.7	0.5571	0.7	p99
+2	20728897	G	A	snp	MODERATE	missense_variant	OsCER7	c.1103C>T	p.Thr368Met	12	7	0.8333	0.1429	-0.6905	0.5476	0.6905	p99
+6	3463690	C	T	snp	MODERATE	missense_variant	OsRLCK200	c.29G>A	p.Arg10Gln	16	8	0.9375	0.25	-0.6875	0.5	0.625	p99
+11	26879156	T	C	snp	MODERATE	missense_variant	OsRLCK345	c.541A>G	p.Arg181Gly	11	9	0.9091	0.2222	-0.6869	0.5253	0.6869	p99
+1	24563847	GAGGAAAAAGAGAGACAGG	GAGG	indel	MODERATE	disruptive_inframe_deletion	CENP-C	c.1659_1673del		9	10	0.7778	0.1	-0.6778	0.5667	0.6778	p99
+1	25370628	G	A	snp	MODERATE	missense_variant	OsCBSX10	c.892G>A	p.Asp298Asn	18	10	0.7778	0.1	-0.6778	0.4778	0.6222	p99
+6	4871589	G	A	snp	MODERATE	missense_variant	gene:Os06g0195900	c.536C>T	p.Ala179Val	7	11	0.8571	0.1818	-0.6753	0.5325	0.6753	p99
+2	34839061	G	A	snp	MODERATE	missense_variant	OsGR2	c.332G>A	p.Arg111Lys	10	8	0.8	0.125	-0.675	0.55	0.675	p99
+6	4254496	G	C	snp	MODERATE	missense_variant	OsABCC12	c.768G>C	p.Leu256Phe	8	10	0.875	0.2	-0.675	0.55	0.675	p99
+11	27791639	T	A	snp	MODERATE	missense_variant	OsWRKY41	c.779A>T	p.Tyr260Phe	10	8	0.8	0.125	-0.675	0.55	0.675	p99
+4	1215784	C	T	snp	MODERATE	missense_variant	OsSub33	c.206C>T	p.Pro69Leu	13	17	0.1538	0.8235	0.6697	0.4751	0.5928	p99
+1	24565545	C	A	snp	MODERATE	missense_variant	CENP-C	c.1922C>A	p.Pro641Gln	19	11	0.8421	0.1818	-0.6603	0.4641	0.6077	p99
+2	24714379	G	T	snp	MODERATE	missense_variant	OsSET10	c.1069G>T	p.Ala357Ser	12	11	0.75	0.0909	-0.6591	0.4848	0.6515	p99
+6	4262353	C	T	snp	MODERATE	missense_variant	gene:Os06g0184766	c.331C>T	p.Pro111Ser	10	12	0.9	0.25	-0.65	0.5	0.65	p99
+1	23960178	C	T	snp	MODERATE	missense_variant	OsWD40-18	c.499G>A	p.Ala167Thr	13	14	0.9231	0.2857	-0.6374	0.4835	0.6264	p99
+8	27992333	G	C	snp	MODERATE	missense_variant	SPY	c.26G>C	p.Ser9Thr	11	10	0.3636	1.0	0.6364	0.5182	0.6273	p99
+11	24090454	C	T	snp	MODERATE	missense_variant	gene:Os11g0618700	c.1493G>A	p.Ser498Asn	11	11	0.6364	0.0	-0.6364	0.5455	0.6364	p99
+1	24914195	T	C	snp	MODERATE	missense_variant	gene:Os01g0624000	c.2006A>G	p.Asn669Ser	19	13	0.7895	0.1538	-0.6356	0.4534	0.5628	p99
+8	257610	G	C	snp	MODERATE	missense_variant	gene:Os08g0104700	c.4105G>C	p.Glu1369Gln	17	12	0.8824	0.25	-0.6324	0.4657	0.6225	p99
+2	34939293	C	T	snp	MODERATE	missense_variant	OsCttP2	c.664C>T	p.His222Tyr	11	10	0.7273	0.1	-0.6273	0.5182	0.6273	p99
+1	25365938	A	T	snp	MODERATE	missense_variant	X1	c.1658A>T	p.Gln553Leu	14	12	0.7857	0.1667	-0.619	0.4762	0.5952	p99
+11	25635888	C	A	snp	MODERATE	missense_variant	gene:Os11g0645886	c.724C>A	p.Leu242Ile	11	15	0.8182	0.2	-0.6182	0.4848	0.6182	p99
+5	927367	T	A	snp	MODERATE	missense_variant	gene:Os05g0117600	c.237T>A	p.Asp79Glu	14	16	0.0714	0.6875	0.6161	0.4643	0.5893	p99
+8	22041381	C	A	snp	MODERATE	missense_variant	OsARID4	c.790G>T	p.Val264Leu	13	13	0.9231	0.3077	-0.6154	0.4615	0.6154	p99
+4	1051522	T	G	snp	MODERATE	missense_variant	OsC3H26	c.958T>G	p.Ser320Ala	12	13	0.0833	0.6923	0.609	0.5064	0.609	p99
+6	3596175	T	C	snp	LOW	synonymous_variant	CAK1	c.18T>C	p.Gly6Gly	7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	4165237	G	A	snp	LOW	synonymous_variant	gene:Os06g0183700	c.351C>T	p.Phe117Phe	9	13	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	4252505	A	G	snp	LOW	splice_region_variant	OsABCC12			6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4260461	C	A	snp	LOW	synonymous_variant	gene:Os06g0184766	c.129C>A	p.Ile43Ile	10	5	1.0	0.0	-1.0	0.6	0.8	p99
+6	4315174	A	G	snp	LOW	synonymous_variant	gene:Os06g0185700	c.1836A>G	p.Ala612Ala	4	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4315231	G	A	snp	LOW	synonymous_variant	gene:Os06g0185700	c.1893G>A	p.Ser631Ser	8	11	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	4317385	G	A	snp	LOW	synonymous_variant	gene:Os06g0185800	c.1833C>T	p.Phe611Phe	4	10	1.0	0.0	-1.0	0.65	0.8	p99
+6	4317664	G	A	snp	LOW	synonymous_variant	gene:Os06g0185800	c.1554C>T	p.Phe518Phe	9	13	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	4368816	T	A	snp	LOW	synonymous_variant	gene:Os06g0186500	c.1350T>A	p.Gly450Gly	8	10	1.0	0.0	-1.0	0.55	0.675	p99
+6	4373582	C	G	snp	LOW	synonymous_variant	gene:Os06g0186600	c.114G>C	p.Ser38Ser	6	13	1.0	0.0	-1.0	0.5897	0.6923	p99
+6	4380526	A	G	snp	LOW	synonymous_variant	gene:Os06g0186700	c.1107T>C	p.Asn369Asn	4	10	1.0	0.0	-1.0	0.65	0.8	p99
+6	4439758	C	T	snp	LOW	splice_region_variant	gene:Os06g0187950			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+11	26260694	C	T	snp	LOW	synonymous_variant	gene:Os11g0655700	c.723G>A	p.Pro241Pro	9	4	1.0	0.0	-1.0	0.6667	0.7778	p99
+12	24823900	T	C	snp	LOW	synonymous_variant	OsFbox671	c.495T>C	p.Asp165Asp	4	4	0.0	1.0	1.0	0.75	1.0	p99
+6	3537854	G	A	snp	LOW	synonymous_variant	OsC3H40	c.810C>T	p.Tyr270Tyr	20	10	0.95	0.0	-0.95	0.45	0.6	p99
+6	4258381	A	G	snp	LOW	synonymous_variant	OsABCC12	c.1044A>G	p.Glu348Glu	9	16	1.0	0.0625	-0.9375	0.5139	0.6528	p99
+6	4349942	A	G	snp	LOW	synonymous_variant	OsSCP32	c.831T>C	p.Cys277Cys	16	11	0.9375	0.0	-0.9375	0.4773	0.6307	p99
+6	4381650	G	A	snp	LOW	synonymous_variant	gene:Os06g0186700	c.519C>T	p.Ala173Ala	4	15	1.0	0.0667	-0.9333	0.6	0.7333	p99
+6	4388918	G	A	snp	LOW	synonymous_variant	gene:Os06g0186900	c.948C>T	p.Ile316Ile	14	18	0.9286	0.0	-0.9286	0.4524	0.5952	p99
+6	4799711	A	G	snp	LOW	synonymous_variant	SUS2	c.720T>C	p.Cys240Cys	14	12	1.0	0.0833	-0.9167	0.4762	0.5952	p99
+6	4259059	A	T	snp	LOW	synonymous_variant	OsABCC12	c.1281A>T	p.Arg427Arg	9	11	1.0	0.0909	-0.9091	0.5253	0.6869	p99
+6	4317763	T	C	snp	LOW	synonymous_variant	gene:Os06g0185800	c.1455A>G	p.Ala485Ala	11	8	0.9091	0.0	-0.9091	0.5455	0.6932	p99
+6	4366266	C	A	snp	LOW	splice_region_variant	gene:Os06g0186500			7	11	1.0	0.0909	-0.9091	0.5325	0.6753	p99
+4	1096638	C	T	snp	LOW	synonymous_variant	gene:Os04g0118400	c.789C>T	p.Gly263Gly	8	9	0.0	0.8889	0.8889	0.5417	0.6667	p99
+6	4388867	A	G	snp	LOW	synonymous_variant	gene:Os06g0186900	c.999T>C	p.Ile333Ile	9	13	0.8889	0.0	-0.8889	0.5128	0.6581	p99
+6	4369050	G	A	snp	LOW	synonymous_variant	gene:Os06g0186500	c.1500G>A	p.Gln500Gln	5	8	1.0	0.125	-0.875	0.625	0.75	p99
+1	23878303	T	C	snp	LOW	synonymous_variant	OsSWEET6a	c.453T>C	p.Thr151Thr	15	4	0.8667	0.0	-0.8667	0.6	0.7333	p99
+6	3324346	G	A	snp	LOW	synonymous_variant	gene:Os06g0166100	c.453G>A	p.Ala151Ala	17	13	0.9412	0.0769	-0.8643	0.4751	0.5928	p99
+4	483429	A	G	snp	LOW	synonymous_variant	Hsp90	c.57A>G	p.Ala19Ala	7	4	0.1429	1.0	0.8571	0.7143	0.8571	p99
+6	3538840	T	A	snp	LOW	splice_region_variant	OsC3H40			4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+6	4173835	A	T	snp	LOW	splice_region_variant	CHR702			14	10	0.8571	0.0	-0.8571	0.5	0.6429	p99
+6	4258458	A	C	snp	LOW	splice_region_variant	OsABCC12			14	4	0.8571	0.0	-0.8571	0.6429	0.7857	p99
+6	4259725	T	C	snp	LOW	synonymous_variant	OsABCC12	c.1638T>C	p.Asn546Asn	9	7	1.0	0.1429	-0.8571	0.6032	0.746	p99
+6	4317919	C	T	snp	LOW	synonymous_variant	gene:Os06g0185800	c.1299G>A	p.Gly433Gly	7	13	0.8571	0.0	-0.8571	0.5495	0.6923	p99
+11	27595906	T	C	snp	LOW	splice_region_variant	gene:Os11g0682300			9	7	1.0	0.1429	-0.8571	0.6032	0.746	p99
+6	4262893	C	G	snp	LOW	synonymous_variant	gene:Os06g0184766	c.489C>G	p.Arg163Arg	15	13	0.9333	0.0769	-0.8564	0.4564	0.5795	p99
+6	4395008	C	T	snp	LOW	synonymous_variant	OsORC1	c.975C>T	p.Asp325Asp	15	13	1.0	0.1538	-0.8462	0.4564	0.5795	p99
+9	9945354	C	T	snp	LOW	splice_region_variant	OsABCG46			13	10	0.8462	0.0	-0.8462	0.4923	0.6462	p99
+1	24569923	T	A	snp	LOW	synonymous_variant	gene:Os01g0617800	c.162A>T	p.Leu54Leu	10	6	1.0	0.1667	-0.8333	0.5667	0.7333	p99
+6	4314943	A	C	snp	LOW	synonymous_variant	gene:Os06g0185700	c.1605A>C	p.Ala535Ala	6	4	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+6	4315090	A	C	snp	LOW	synonymous_variant	gene:Os06g0185700	c.1752A>C	p.Gly584Gly	6	12	1.0	0.1667	-0.8333	0.5833	0.75	p99
+6	4351209	A	G	snp	LOW	synonymous_variant	OsSCP32	c.369T>C	p.Asp123Asp	11	6	1.0	0.1667	-0.8333	0.5606	0.7424	p99
+6	4372330	C	T	snp	LOW	synonymous_variant	gene:Os06g0186600	c.471G>A	p.Lys157Lys	12	9	0.8333	0.0	-0.8333	0.5278	0.6667	p99
+6	4395412	G	A	snp	LOW	synonymous_variant	OsORC1	c.1176G>A	p.Leu392Leu	6	12	1.0	0.1667	-0.8333	0.5833	0.75	p99
+11	26546716	G	A	snp	LOW	synonymous_variant	OsDjC78	c.2325G>A	p.Arg775Arg	8	6	1.0	0.1667	-0.8333	0.5833	0.75	p99
+6	3537905	T	C	snp	LOW	synonymous_variant	OsC3H40	c.759A>G	p.Glu253Glu	22	8	0.9545	0.125	-0.8295	0.4773	0.6136	p99
+6	2951540	C	T	snp	LOW	synonymous_variant	KMK0024M20.27	c.312C>T	p.Gly104Gly	9	11	1.0	0.1818	-0.8182	0.5253	0.6869	p99
+6	4258958	G	A	snp	LOW	splice_region_variant	OsABCC12			11	9	0.8182	0.0	-0.8182	0.5253	0.6869	p99
+6	4443609	C	T	snp	LOW	synonymous_variant	gene:Os06g0188100	c.744G>A	p.Thr248Thr	19	13	0.8947	0.0769	-0.8178	0.4534	0.5628	p99
+6	4388630	A	C	snp	LOW	synonymous_variant	gene:Os06g0186900	c.1236T>G	p.Ala412Ala	10	12	0.9	0.0833	-0.8167	0.5	0.65	p99
+4	3824610	T	C	snp	LOW	synonymous_variant	OsRLCK131	c.999T>C	p.Ile333Ile	9	13	0.1111	0.9231	0.812	0.5128	0.6581	p99
+6	3326064	T	A	snp	LOW	synonymous_variant	gene:Os06g0166100	c.2100T>A	p.Ser700Ser	13	9	0.9231	0.1111	-0.812	0.5128	0.6581	p99
+6	3453617	T	C	snp	LOW	synonymous_variant	V3	c.528A>G	p.Val176Val	9	13	0.8889	0.0769	-0.812	0.5128	0.6581	p99
+4	20398688	G	A	snp	LOW	synonymous_variant	gene:Os04g0412900	c.351G>A	p.Ala117Ala	4	5	0.0	0.8	0.8	0.75	0.8	p99
+6	3598843	G	A	snp	LOW	synonymous_variant	gene:Os06g0171800	c.2680C>T	p.Leu894Leu	7	10	1.0	0.2	-0.8	0.5571	0.7	p99
+6	4076903	C	T	snp	LOW	splice_region_variant	GSL5			10	10	0.9	0.1	-0.8	0.5	0.7	p99
+6	4262496	G	T	snp	LOW	splice_region_variant	gene:Os06g0184733			7	10	1.0	0.2	-0.8	0.5571	0.7	p99
+6	4267437	G	A	snp	LOW	synonymous_variant	gene:Os06g0184866	c.702C>T	p.Asp234Asp	10	4	0.8	0.0	-0.8	0.65	0.8	p99
+6	4365275	A	G	snp	LOW	synonymous_variant	gene:Os06g0186500	c.468A>G	p.Gly156Gly	10	5	1.0	0.2	-0.8	0.6	0.8	p99
+6	4532075	A	G	snp	LOW	synonymous_variant	gene:Os06g0189600	c.549A>G	p.Pro183Pro	9	5	1.0	0.2	-0.8	0.5778	0.7778	p99
+12	27209295	C	T	snp	LOW	synonymous_variant	gene:Os12g0634700	c.22C>T	p.Leu8Leu	5	5	0.2	1.0	0.8	0.6	0.8	p99
+6	4373326	TTTCCTT	TTT	indel	LOW	splice_region_variant	gene:Os06g0186600			13	8	0.9231	0.125	-0.7981	0.5192	0.6731	p99
+5	26810347	G	A	snp	LOW	synonymous_variant	Orysa	c.540C>T	p.Phe180Phe	15	13	0.8667	0.0769	-0.7897	0.4564	0.5795	p99
+4	5808672	A	G	snp	LOW	synonymous_variant	OsRFP	c.1695A>G	p.Gln565Gln	14	6	0.2143	1.0	0.7857	0.5476	0.7143	p99
+6	4215476	G	A	snp	LOW	synonymous_variant	BIP110	c.906C>T	p.Asn302Asn	14	14	0.9286	0.1429	-0.7857	0.5	0.6429	p99
+6	4368557	C	T	snp	LOW	synonymous_variant	gene:Os06g0186500	c.1260C>T	p.Ser420Ser	17	14	1.0	0.2143	-0.7857	0.4664	0.6092	p99
+6	4314484	C	T	snp	LOW	synonymous_variant	gene:Os06g0185700	c.1146C>T	p.Val382Val	16	13	0.9375	0.1538	-0.7837	0.4567	0.5962	p99
+6	3537614	C	T	snp	LOW	synonymous_variant	OsC3H40	c.1050G>A	p.Ser350Ser	5	9	1.0	0.2222	-0.7778	0.5778	0.7778	p99
+7	21370248	C	G	snp	LOW	synonymous_variant	gene:Os07g0541200	c.1077G>C	p.Leu359Leu	9	5	0.2222	1.0	0.7778	0.5778	0.7778	p99
+12	4046550	T	C	snp	LOW	synonymous_variant	OsPT26	c.771T>C	p.Asn257Asn	8	9	0.0	0.7778	0.7778	0.5417	0.6667	p99
+6	4398984	C	T	snp	LOW	synonymous_variant	OsORC1	c.2295C>T	p.Ile765Ile	8	10	0.875	0.1	-0.775	0.55	0.675	p99
+6	4366970	T	C	snp	LOW	synonymous_variant	gene:Os06g0186500	c.924T>C	p.Ser308Ser	13	8	0.7692	0.0	-0.7692	0.5192	0.6731	p99
+6	4445114	T	A	snp	LOW	synonymous_variant	gene:Os06g0188100	c.84A>T	p.Val28Val	13	6	0.7692	0.0	-0.7692	0.5897	0.6923	p99
+1	24918863	C	T	snp	LOW	synonymous_variant	gene:Os01g0624000	c.1584G>A	p.Ala528Ala	7	11	0.8571	0.0909	-0.7662	0.5325	0.6753	p99
+6	4365179	G	A	snp	LOW	synonymous_variant	gene:Os06g0186500	c.372G>A	p.Ala124Ala	9	8	0.8889	0.125	-0.7639	0.5417	0.6667	p99
+6	4398133	A	G	snp	LOW	synonymous_variant	OsORC1	c.2184A>G	p.Leu728Leu	12	13	0.9167	0.1538	-0.7628	0.5064	0.609	p99
+1	25071420	C	T	snp	LOW	synonymous_variant	gene:Os01g0627933	c.705C>T	p.Ser235Ser	8	5	0.75	0.0	-0.75	0.625	0.75	p99
+4	1331447	T	C	snp	LOW	synonymous_variant	gene:Os04g0122000	c.1215A>G	p.Leu405Leu	13	8	0.0	0.75	0.75	0.5192	0.6731	p99
+6	4370107	A	G	snp	LOW	synonymous_variant	gene:Os06g0186500	c.1692A>G	p.Glu564Glu	4	12	0.75	0.0	-0.75	0.5833	0.75	p99
+7	22016921	A	G	snp	LOW	synonymous_variant	OsCSLF3	c.1488T>C	p.Asp496Asp	12	4	0.0	0.75	0.75	0.5833	0.75	p99
+11	26319758	A	T	snp	LOW	synonymous_variant	gene:Os11g0657400	c.1746T>A	p.Pro582Pro	5	8	1.0	0.25	-0.75	0.625	0.75	p99
+9	9778869	G	T	snp	LOW	synonymous_variant	gene:Os09g0328951	c.762G>T	p.Leu254Leu	11	6	0.9091	0.1667	-0.7424	0.5606	0.7424	p99
+6	4388708	A	G	snp	LOW	synonymous_variant	gene:Os06g0186900	c.1158T>C	p.Asp386Asp	6	10	0.8333	0.1	-0.7333	0.5667	0.7333	p99
+6	4930358	A	G	snp	LOW	synonymous_variant	ARF16	c.2133A>G	p.Pro711Pro	10	6	0.9	0.1667	-0.7333	0.5667	0.7333	p99
+6	4348060	T	C	snp	LOW	synonymous_variant	OsSCP32	c.1248A>G	p.Pro416Pro	14	8	0.8571	0.125	-0.7321	0.5357	0.6607	p99
+6	4373693	A	G	snp	LOW	synonymous_variant	gene:Os06g0186600	c.3T>C	p.Tyr1Tyr	14	16	0.8571	0.125	-0.7321	0.4643	0.5893	p99
+6	3362283	C	T	snp	LOW	synonymous_variant	OsRLCK199	c.351C>T	p.Arg117Arg	13	11	1.0	0.2727	-0.7273	0.4965	0.6364	p99
+6	4848069	G	A	snp	LOW	synonymous_variant	gene:Os06g0195600	c.1740C>T	p.His580His	11	11	0.9091	0.1818	-0.7273	0.5455	0.6364	p99
+11	27792339	C	T	snp	LOW	synonymous_variant	OsWRKY41	c.384G>A	p.Leu128Leu	6	9	0.8333	0.1111	-0.7222	0.5556	0.7222	p99
+6	4347551	C	A	snp	LOW	synonymous_variant	OsSCP32	c.1365G>T	p.Leu455Leu	10	12	0.8	0.0833	-0.7167	0.5	0.65	p99
+4	2021512	GACA	GACACA	indel	LOW	splice_region_variant	gene:Os04g0132300			6	7	0.0	0.7143	0.7143	0.5714	0.7143	p99
+4	2829535	G	C	snp	LOW	splice_region_variant	gene:Os04g0141400			7	7	0.1429	0.8571	0.7143	0.5714	0.7143	p99
+6	4323551	G	A	snp	LOW	synonymous_variant	OsGpx4	c.639G>A	p.Glu213Glu	13	7	1.0	0.2857	-0.7143	0.5495	0.6923	p99
+6	4370294	C	G	snp	LOW	synonymous_variant	gene:Os06g0186500	c.1776C>G	p.Val592Val	7	7	0.7143	0.0	-0.7143	0.5714	0.7143	p99
+9	9976161	G	A	snp	LOW	synonymous_variant	OsPDR20	c.1203C>T	p.Asp401Asp	14	8	0.7143	0.0	-0.7143	0.5357	0.6607	p99
+8	21449228	T	C	snp	LOW	synonymous_variant	OsALDH11A3	c.753T>C	p.Thr251Thr	11	20	0.9091	0.2	-0.7091	0.4682	0.6	p99
+6	4398069	A	T	snp	LOW	splice_region_variant	OsORC1			16	12	0.875	0.1667	-0.7083	0.4583	0.6042	p99
+6	4798921	A	G	snp	LOW	synonymous_variant	SUS2	c.1248T>C	p.Val416Val	16	12	0.875	0.1667	-0.7083	0.4583	0.6042	p99
+6	4396190	G	A	snp	LOW	synonymous_variant	OsORC1	c.1677G>A	p.Glu559Glu	13	14	0.8462	0.1429	-0.7033	0.4835	0.6264	p99
+6	4214795	A	G	snp	LOW	synonymous_variant	BIP110	c.432T>C	p.Ser144Ser	18	13	0.7778	0.0769	-0.7009	0.4573	0.5897	p99
+6	4443845	G	A	snp	LOW	synonymous_variant	gene:Os06g0188100	c.630C>T	p.Phe210Phe	17	8	0.8235	0.125	-0.6985	0.5221	0.6397	p99
+4	684831	C	T	snp	LOW	synonymous_variant	PIC22	c.2760G>A	p.Thr920Thr	13	13	0.1538	0.8462	0.6923	0.4615	0.6154	p99
+4	1126115	T	C	snp	LOW	synonymous_variant	gene:Os04g0119000	c.42T>C	p.Gly14Gly	12	7	0.1667	0.8571	0.6905	0.5476	0.6905	p99
+2	19220834	A	G	snp	LOW	synonymous_variant	gene:Os02g0525900	c.792A>G	p.Gln264Gln	19	10	0.7895	0.1	-0.6895	0.4842	0.5947	p99
+1	24538958	C	T	snp	LOW	synonymous_variant	P0686E09.27-1	c.207G>A	p.Leu69Leu	14	10	0.7857	0.1	-0.6857	0.5	0.6429	p99
+2	24490976	C	T	snp	LOW	splice_region_variant	gene:Os02g0617300			19	8	0.6842	0.0	-0.6842	0.5066	0.6316	p99
+9	9976104	A	C	snp	LOW	synonymous_variant	OsPDR20	c.1260T>G	p.Val420Val	19	8	0.6842	0.0	-0.6842	0.5066	0.6316	p99
+6	3538010	G	A	snp	LOW	synonymous_variant	OsC3H40	c.654C>T	p.Ser218Ser	27	9	1.0	0.3333	-0.6667	0.4815	0.5926	p99
+6	4215971	G	A	snp	LOW	synonymous_variant	BIP110	c.651C>T	p.Gly217Gly	8	12	0.75	0.0833	-0.6667	0.5417	0.6667	p99
+6	4263281	A	G	snp	LOW	synonymous_variant	gene:Os06g0184766	c.744A>G	p.Gln248Gln	9	9	0.8889	0.2222	-0.6667	0.5556	0.6667	p99
+6	4733169	T	C	snp	LOW	synonymous_variant	ERF71	c.939T>C	p.Ala313Ala	13	17	0.7692	0.1176	-0.6516	0.4751	0.5928	p99
+1	23789351	G	T	snp	LOW	synonymous_variant	gene:Os01g0604150	c.1392G>T	p.Pro464Pro	10	16	0.9	0.25	-0.65	0.4875	0.6375	p99
+6	4316962	G	A	snp	LOW	synonymous_variant	gene:Os06g0185800	c.2256C>T	p.Asn752Asn	16	12	0.8125	0.1667	-0.6458	0.4583	0.6042	p99
+2	24737553	TGCAGCAGCAG	TGCAGCAG	indel	LOW	splice_region_variant	gene:Os02g0621600			17	11	0.8235	0.1818	-0.6417	0.492	0.615	p99
+1	25237590	C	T	snp	LOW	synonymous_variant	gene:Os01g0631200	c.813C>T	p.Ala271Ala	12	14	0.9167	0.2857	-0.631	0.4762	0.5952	p99
+8	21853918	C	T	snp	LOW	synonymous_variant	gene:Os08g0447500	c.534G>A	p.Ser178Ser	14	11	0.7143	0.0909	-0.6234	0.4935	0.6234	p99
+1	24834543	ATTTTTTTT	ATTTTTTTTT	indel	LOW	splice_region_variant	gene:Os01g0622500			12	14	0.75	0.1429	-0.6071	0.4762	0.5952	p99
+3	4092978	C	T	snp	LOW	synonymous_variant	gene:Os03g0177300	c.966C>T	p.Asp322Asp	18	13	0.1667	0.7692	0.6026	0.4573	0.5897	p99
+4	2864269	A	G	snp	LOW	synonymous_variant	gene:Os04g0141800	c.615A>G	p.Gln205Gln	18	12	0.1667	0.75	0.5833	0.4722	0.5833	p99
+1	2548093	TAAAAAAAA	TAAAAAAAAA	indel	MODIFIER	intergenic_region				4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+1	23908674	A	C	snp	MODIFIER	intergenic_region				6	4	1.0	0.0	-1.0	0.6667	0.8333	p99
+1	24651255	C	T	snp	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+1	25148753	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os01g0629750			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+1	25244067	ATTTTTT	ATTTT	indel	MODIFIER	intergenic_region				5	6	1.0	0.0	-1.0	0.6333	0.8333	p99
+1	25382266	A	G	snp	MODIFIER	upstream_gene_variant	Rd			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+1	25565491	G	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os01g0637300			10	11	1.0	0.0	-1.0	0.5182	0.6273	p99
+1	25967446	AT	A	indel	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+1	30826614	C	T	snp	MODIFIER	downstream_gene_variant	OsC3H10			6	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+2	24512297	TG	T	indel	MODIFIER	intergenic_region				6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+3	1258318	T	G	snp	MODIFIER	intergenic_region				6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+3	4468909	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os03g0185200			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+3	11131930	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os03g0311600			7	5	0.0	1.0	1.0	0.6571	0.8571	p99
+3	11579964	G	A	snp	MODIFIER	intergenic_region				6	4	0.0	1.0	1.0	0.6667	0.8333	p99
+3	21610803	T	G	snp	MODIFIER	intergenic_region				5	7	0.0	1.0	1.0	0.6571	0.8571	p99
+3	26472978	G	T	snp	MODIFIER	intergenic_region				10	6	0.0	1.0	1.0	0.5667	0.7333	p99
+3	33655252	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os03g0805766			7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+4	77245	T	C	snp	MODIFIER	intergenic_region				6	5	0.0	1.0	1.0	0.6333	0.8333	p99
+4	145226	A	G	snp	MODIFIER	intergenic_region				8	4	0.0	1.0	1.0	0.625	0.875	p99
+4	175465	G	A	snp	MODIFIER	intergenic_region				5	4	0.0	1.0	1.0	0.75	0.8	p99
+4	400855	A	T	snp	MODIFIER	downstream_gene_variant	OsARG			11	12	0.0	1.0	1.0	0.4848	0.6515	p99
+4	730129	G	A	snp	MODIFIER	intergenic_region				8	4	0.0	1.0	1.0	0.625	0.875	p99
+4	898905	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os04g0115200			7	4	0.0	1.0	1.0	0.7143	0.8571	p99
+4	1161192	C	T	snp	MODIFIER	intron_variant	gene:Os04g0119800			9	8	0.0	1.0	1.0	0.5417	0.6667	p99
+4	1833334	T	G	snp	MODIFIER	intergenic_region				8	4	0.0	1.0	1.0	0.625	0.875	p99
+4	1961847	C	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os04g0131500			7	7	0.0	1.0	1.0	0.5714	0.7143	p99
+4	1994065	A	T	snp	MODIFIER	intron_variant	gene:Os04g0131900			7	10	0.0	1.0	1.0	0.5571	0.7	p99
+4	2406368	C	T	snp	MODIFIER	intergenic_region				10	8	0.0	1.0	1.0	0.55	0.675	p99
+4	3554251	A	G	snp	MODIFIER	downstream_gene_variant	OsAGO4b			10	5	0.0	1.0	1.0	0.6	0.8	p99
+4	3704726	A	G	snp	MODIFIER	intergenic_region				4	6	0.0	1.0	1.0	0.6667	0.8333	p99
+4	3840833	AAGTTA	AA	indel	MODIFIER	intergenic_region				5	8	0.0	1.0	1.0	0.625	0.75	p99
+4	4008584	G	T	snp	MODIFIER	intergenic_region				4	4	0.0	1.0	1.0	0.75	1.0	p99
+4	4125046	C	A	snp	MODIFIER	intergenic_region				5	5	0.0	1.0	1.0	0.6	0.8	p99
+4	4222457	G	A	snp	MODIFIER	intergenic_region				5	5	0.0	1.0	1.0	0.6	0.8	p99
+4	5139081	ACACCA	ACACCACCA	indel	MODIFIER	3_prime_UTR_variant	gene:Os04g0175300			5	8	0.0	1.0	1.0	0.625	0.75	p99
+4	16069272	TA	T	indel	MODIFIER	upstream_gene_variant	OsTPS19			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	1404245	G	A	snp	MODIFIER	downstream_gene_variant	OsSTA166			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	1455305	G	GGAGCC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0127500			4	5	1.0	0.0	-1.0	0.75	0.8	p99
+6	1470513	C	A	snp	MODIFIER	upstream_gene_variant	RNRS2			9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	2314703	T	C	snp	MODIFIER	intergenic_region				8	10	1.0	0.0	-1.0	0.55	0.675	p99
+6	2495264	C	T	snp	MODIFIER	intergenic_region				7	10	1.0	0.0	-1.0	0.5571	0.7	p99
+6	2626277	C	A	snp	MODIFIER	intergenic_region				7	8	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	3073252	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0160600			9	5	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	3172192	A	C	snp	MODIFIER	intergenic_region				12	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	3173295	T	C	snp	MODIFIER	intergenic_region				9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3241039	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0163900			8	18	1.0	0.0	-1.0	0.4861	0.6111	p99
+6	3244924	T	C	snp	MODIFIER	intron_variant	gene:Os06g0163900			5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	3250343	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0164000			10	7	1.0	0.0	-1.0	0.5571	0.7	p99
+6	3253867	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164000			12	5	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3285942	A	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0164800			7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3289597	C	T	snp	MODIFIER	intron_variant	gene:Os06g0164900			14	8	1.0	0.0	-1.0	0.5357	0.6607	p99
+6	3289694	A	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			9	12	1.0	0.0	-1.0	0.5278	0.6667	p99
+6	3290201	A	T	snp	MODIFIER	intron_variant	gene:Os06g0164900			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	3290356	A	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			9	11	1.0	0.0	-1.0	0.5253	0.6869	p99
+6	3290522	G	T	snp	MODIFIER	intron_variant	gene:Os06g0164900			8	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3290657	T	G	snp	MODIFIER	intron_variant	gene:Os06g0164900			8	4	1.0	0.0	-1.0	0.625	0.875	p99
+6	3291322	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			5	9	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	3291480	G	A	snp	MODIFIER	intron_variant	gene:Os06g0164900			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	3291527	G	A	snp	MODIFIER	intron_variant	gene:Os06g0164900			12	7	1.0	0.0	-1.0	0.5476	0.6905	p99
+6	3291988	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			6	10	1.0	0.0	-1.0	0.5667	0.7333	p99
+6	3292144	A	G	snp	MODIFIER	intron_variant	gene:Os06g0164900			10	8	1.0	0.0	-1.0	0.55	0.675	p99
+6	3292243	TGTATGAAGAGT	TGTATGAAGAGTATGAAGAGT	indel	MODIFIER	intron_variant	gene:Os06g0164900			4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	3292385	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	3292472	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			12	10	1.0	0.0	-1.0	0.5	0.65	p99
+6	3292539	A	G	snp	MODIFIER	intron_variant	gene:Os06g0164900			7	9	1.0	0.0	-1.0	0.6032	0.746	p99
+6	3292813	C	T	snp	MODIFIER	intron_variant	gene:Os06g0164900			17	10	1.0	0.0	-1.0	0.4882	0.6235	p99
+6	3297465	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0164900			8	11	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	3299799	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0165300			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3308615	C	T	snp	MODIFIER	upstream_gene_variant	OsRLCK198			13	7	1.0	0.0	-1.0	0.5495	0.6923	p99
+6	3308766	T	G	snp	MODIFIER	upstream_gene_variant	OsRLCK198			9	11	1.0	0.0	-1.0	0.5253	0.6869	p99
+6	3308891	AAGAT	AAGATCACATCAGAT	indel	MODIFIER	upstream_gene_variant	OsRLCK198			5	10	1.0	0.0	-1.0	0.6	0.8	p99
+6	3308957	G	T	snp	MODIFIER	upstream_gene_variant	OsRLCK198			11	10	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	3310577	C	T	snp	MODIFIER	upstream_gene_variant	OsDREB1D			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	3313480	C	T	snp	MODIFIER	upstream_gene_variant	ROMT-16			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3313505	G	T	snp	MODIFIER	upstream_gene_variant	ROMT-16			4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3322624	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0166050			8	7	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	3339135	CT	C	indel	MODIFIER	downstream_gene_variant	OsERF#007			6	11	1.0	0.0	-1.0	0.5606	0.7424	p99
+6	3339163	C	T	snp	MODIFIER	downstream_gene_variant	OsERF#007			11	9	1.0	0.0	-1.0	0.5253	0.6869	p99
+6	3339417	TGTGTGTGTAAGTGTGT	TGTGTGT	indel	MODIFIER	downstream_gene_variant	OsERF#007			7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3341111	T	C	snp	MODIFIER	downstream_gene_variant	OsIAA20			6	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3341240	GATATA	GATATATA	indel	MODIFIER	downstream_gene_variant	OsIAA20			4	13	1.0	0.0	-1.0	0.6154	0.7692	p99
+6	3343192	GTTT	GTTTT	indel	MODIFIER	intron_variant	OsIAA20			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3343196	A	T	snp	MODIFIER	intron_variant	OsIAA20			7	5	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3349002	C	T	snp	MODIFIER	intergenic_region				7	5	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3349819	T	A	snp	MODIFIER	downstream_gene_variant	ENSRNA049445580-E1			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	3352532	G	A	snp	MODIFIER	upstream_gene_variant	ENSRNA049445580-E1			6	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3353163	C	T	snp	MODIFIER	upstream_gene_variant	ENSRNA049445580-E1			12	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	3355382	A	G	snp	MODIFIER	intergenic_region				9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3356981	G	C	snp	MODIFIER	intergenic_region				13	10	1.0	0.0	-1.0	0.4923	0.6462	p99
+6	3357203	A	G	snp	MODIFIER	intergenic_region				12	7	1.0	0.0	-1.0	0.5476	0.6905	p99
+6	3357408	T	C	snp	MODIFIER	intergenic_region				11	10	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	3359941	GATGTGTTTATGTGTTTA	GATGTGTTTA	indel	MODIFIER	upstream_gene_variant	OsRLCK199			7	16	1.0	0.0	-1.0	0.5268	0.6875	p99
+6	3360005	G	A	snp	MODIFIER	upstream_gene_variant	OsRLCK199			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3364111	G	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0167000			10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3374257	C	A	snp	MODIFIER	intergenic_region				9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3376321	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0167100			15	5	1.0	0.0	-1.0	0.6	0.7333	p99
+6	3380928	C	G	snp	MODIFIER	intron_variant	gene:Os06g0167100			10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3382645	G	A	snp	MODIFIER	intron_variant	gene:Os06g0167100			7	15	1.0	0.0	-1.0	0.5238	0.6667	p99
+6	3392497	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167150			11	5	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	3392561	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167150			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3402949	C	A	snp	MODIFIER	intergenic_region				15	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	3403616	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0167400			5	6	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3403917	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0167400			10	4	1.0	0.0	-1.0	0.65	0.8	p99
+6	3405973	T	G	snp	MODIFIER	intron_variant	gene:Os06g0167400			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3408636	T	A	snp	MODIFIER	upstream_gene_variant	P0680A03.27-1			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3409926	A	T	snp	MODIFIER	intron_variant	P0680A03.27-1			8	7	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	3415801	A	G	snp	MODIFIER	intron_variant	P0680A03.27-1			8	8	1.0	0.0	-1.0	0.5	0.75	p99
+6	3416943	T	G	snp	MODIFIER	intron_variant	P0680A03.27-1			8	12	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	3419193	T	C	snp	MODIFIER	downstream_gene_variant	P0680A03.27-1			14	11	1.0	0.0	-1.0	0.4935	0.6234	p99
+6	3419287	G	C	snp	MODIFIER	downstream_gene_variant	P0680A03.27-1			4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3422618	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167600			7	11	1.0	0.0	-1.0	0.5325	0.6753	p99
+6	3422909	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167600			13	9	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	3424479	TTTGTT	TTT	indel	MODIFIER	intergenic_region				4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	3424511	AGGG	AGGGG	indel	MODIFIER	intergenic_region				5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	3426814	GAAAAAAAAAA	GAAAAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os06g0168000			9	11	1.0	0.0	-1.0	0.5253	0.6869	p99
+6	3426848	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			7	13	1.0	0.0	-1.0	0.5495	0.6923	p99
+6	3434120	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168000			10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3435322	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168000			7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3436384	G	A	snp	MODIFIER	intergenic_region				9	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	3436467	A	G	snp	MODIFIER	intergenic_region				9	13	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	3437000	T	A	snp	MODIFIER	intergenic_region				8	7	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	3437088	T	C	snp	MODIFIER	intergenic_region				6	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	3437609	C	T	snp	MODIFIER	intergenic_region				5	11	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	3437818	A	C	snp	MODIFIER	intergenic_region				10	9	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	3439568	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168400			9	15	1.0	0.0	-1.0	0.4889	0.6222	p99
+6	3456026	C	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0168700			5	5	1.0	0.0	-1.0	0.6	0.8	p99
+6	3462653	C	T	snp	MODIFIER	intron_variant	OsRLCK200			12	5	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3463909	G	A	snp	MODIFIER	intron_variant	OsRLCK200			15	14	1.0	0.0	-1.0	0.4524	0.5905	p99
+6	3466273	C	A	snp	MODIFIER	upstream_gene_variant	OsRLCK200			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	3467131	G	A	snp	MODIFIER	upstream_gene_variant	OSJNBa0033B09.24			6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3469272	TCGA	T	indel	MODIFIER	intron_variant	OSJNBa0033B09.24			9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	3469967	A	G	snp	MODIFIER	downstream_gene_variant	OSJNBa0033B09.24			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	3470306	A	C	snp	MODIFIER	downstream_gene_variant	OSJNBa0033B09.24			5	4	1.0	0.0	-1.0	0.75	0.8	p99
+6	3470744	GTACTAC	GTAC	indel	MODIFIER	downstream_gene_variant	OSJNBa0033B09.24			7	8	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	3471301	C	T	snp	MODIFIER	downstream_gene_variant	OSJNBa0033B09.24			7	12	1.0	0.0	-1.0	0.5476	0.6905	p99
+6	3471454	T	G	snp	MODIFIER	downstream_gene_variant	OSJNBa0033B09.24			21	14	1.0	0.0	-1.0	0.4286	0.5714	p99
+6	3475063	A	G	snp	MODIFIER	intron_variant	gene:Os06g0169001			6	10	1.0	0.0	-1.0	0.5667	0.7333	p99
+6	3475693	C	G	snp	MODIFIER	intron_variant	gene:Os06g0169001			9	9	1.0	0.0	-1.0	0.5556	0.6667	p99
+6	3483955	T	C	snp	MODIFIER	intergenic_region				6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3484659	T	G	snp	MODIFIER	intergenic_region				6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3484781	C	T	snp	MODIFIER	intergenic_region				10	11	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	3503225	G	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169800			7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3505550	C	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169800			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	3506166	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169800			7	5	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3506293	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169900			5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	3509504	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169900			8	5	1.0	0.0	-1.0	0.625	0.75	p99
+6	3514132	C	T	snp	MODIFIER	non_coding_transcript_exon_variant	Os06t0170000-00-E1			22	8	1.0	0.0	-1.0	0.4773	0.6136	p99
+6	3539582	G	A	snp	MODIFIER	intron_variant	OsC3H40			10	11	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	3540826	T	C	snp	MODIFIER	upstream_gene_variant	OsC3H40			13	14	1.0	0.0	-1.0	0.4835	0.6264	p99
+6	3548888	G	A	snp	MODIFIER	intergenic_region				4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	3549049	C	T	snp	MODIFIER	intergenic_region				12	10	1.0	0.0	-1.0	0.5	0.65	p99
+6	3555184	T	G	snp	MODIFIER	intergenic_region				9	5	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	3555504	T	C	snp	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+6	3564246	A	T	snp	MODIFIER	intergenic_region				5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3565021	A	G	snp	MODIFIER	intergenic_region				8	10	1.0	0.0	-1.0	0.55	0.675	p99
+6	3565083	G	A	snp	MODIFIER	intergenic_region				9	13	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	3570042	G	A	snp	MODIFIER	intergenic_region				6	16	1.0	0.0	-1.0	0.5625	0.6875	p99
+6	3581204	G	T	snp	MODIFIER	intergenic_region				5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3581356	A	G	snp	MODIFIER	intergenic_region				6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3582076	C	T	snp	MODIFIER	intergenic_region				14	7	1.0	0.0	-1.0	0.5714	0.6429	p99
+6	3583773	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0171500			6	13	1.0	0.0	-1.0	0.5897	0.6923	p99
+6	3590196	C	A	snp	MODIFIER	intron_variant	gene:Os06g0171600			7	17	1.0	0.0	-1.0	0.5294	0.6807	p99
+6	3590238	G	A	snp	MODIFIER	intron_variant	gene:Os06g0171600			5	11	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	3590281	ACTCT	ACT	indel	MODIFIER	intron_variant	gene:Os06g0171600			10	10	1.0	0.0	-1.0	0.5	0.7	p99
+6	3591640	C	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			13	5	1.0	0.0	-1.0	0.5692	0.7692	p99
+6	3593200	A	G	snp	MODIFIER	intron_variant	gene:Os06g0171600			5	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3593242	A	G	snp	MODIFIER	intron_variant	gene:Os06g0171600			7	11	1.0	0.0	-1.0	0.5325	0.6753	p99
+6	3594991	GTTTTTTTTTT	GTTTTTTTTTTT	indel	MODIFIER	intron_variant	gene:Os06g0171600			10	12	1.0	0.0	-1.0	0.5	0.65	p99
+6	3595012	G	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			11	10	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	3596258	G	A	snp	MODIFIER	intron_variant	CAK1			7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3605350	A	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0171800			4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3631711	T	G	snp	MODIFIER	upstream_gene_variant	SRWD3			5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	3631741	C	T	snp	MODIFIER	upstream_gene_variant	SRWD3			5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	3654399	C	T	snp	MODIFIER	intergenic_region				6	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	3662207	T	C	snp	MODIFIER	upstream_gene_variant	Os06t0172750-01-E1			10	12	1.0	0.0	-1.0	0.5	0.65	p99
+6	3732560	A	G	snp	MODIFIER	intergenic_region				4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	3740124	G	A	snp	MODIFIER	intergenic_region				7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3759346	A	T	snp	MODIFIER	upstream_gene_variant	OsSrx			8	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	3784795	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0174800			10	8	1.0	0.0	-1.0	0.55	0.675	p99
+6	3800717	AC	A	indel	MODIFIER	downstream_gene_variant	gene:Os06g0175500			8	4	1.0	0.0	-1.0	0.625	0.875	p99
+6	3800725	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0175500			9	5	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	3818819	A	G	snp	MODIFIER	intergenic_region				6	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	3954444	ACCCCCCCC	ACCCCCCC	indel	MODIFIER	intergenic_region				10	4	1.0	0.0	-1.0	0.65	0.8	p99
+6	4060329	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0182100			10	11	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	4084670	A	T	snp	MODIFIER	upstream_gene_variant	GSL5			11	6	1.0	0.0	-1.0	0.5606	0.7424	p99
+6	4104949	C	T	snp	MODIFIER	intergenic_region				8	9	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4160730	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183700			5	4	1.0	0.0	-1.0	0.75	0.8	p99
+6	4164499	A	G	snp	MODIFIER	intron_variant	gene:Os06g0183700			9	7	1.0	0.0	-1.0	0.6032	0.746	p99
+6	4165089	A	G	snp	MODIFIER	intron_variant	gene:Os06g0183700			7	8	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	4166132	T	C	snp	MODIFIER	intron_variant	gene:Os06g0183700			9	9	1.0	0.0	-1.0	0.5556	0.6667	p99
+6	4168467	C	T	snp	MODIFIER	intron_variant	CHR702			9	9	1.0	0.0	-1.0	0.5556	0.6667	p99
+6	4170406	C	A	snp	MODIFIER	intron_variant	CHR702			9	12	1.0	0.0	-1.0	0.5278	0.6667	p99
+6	4173090	A	T	snp	MODIFIER	intron_variant	CHR702			5	6	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	4174227	G	A	snp	MODIFIER	upstream_gene_variant	CHR702			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	4178432	A	C	snp	MODIFIER	intergenic_region				4	10	1.0	0.0	-1.0	0.65	0.8	p99
+6	4185246	G	A	snp	MODIFIER	intergenic_region				9	7	1.0	0.0	-1.0	0.6032	0.746	p99
+6	4186368	T	C	snp	MODIFIER	intergenic_region				11	12	1.0	0.0	-1.0	0.4848	0.6515	p99
+6	4186497	T	C	snp	MODIFIER	intergenic_region				10	6	1.0	0.0	-1.0	0.5667	0.7333	p99
+6	4186528	ATATTTTT	A	indel	MODIFIER	intergenic_region				6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4187018	G	A	snp	MODIFIER	intergenic_region				4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	4188505	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183900			12	13	1.0	0.0	-1.0	0.5064	0.609	p99
+6	4191486	T	C	snp	MODIFIER	downstream_gene_variant	OsbHLH115			4	13	1.0	0.0	-1.0	0.6154	0.7692	p99
+6	4197407	G	A	snp	MODIFIER	intergenic_region				13	6	1.0	0.0	-1.0	0.5897	0.6923	p99
+6	4197891	T	C	snp	MODIFIER	intergenic_region				12	12	1.0	0.0	-1.0	0.5	0.6667	p99
+6	4198003	T	C	snp	MODIFIER	intergenic_region				9	16	1.0	0.0	-1.0	0.5139	0.6528	p99
+6	4200477	C	T	snp	MODIFIER	downstream_gene_variant	DPL2			15	6	1.0	0.0	-1.0	0.5667	0.7	p99
+6	4203951	ATTTTTTTT	ATTTTTTT	indel	MODIFIER	upstream_gene_variant	DPL2			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4208365	TC	TCCC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0184200			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	4209050	C	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184200			12	13	1.0	0.0	-1.0	0.5064	0.609	p99
+6	4210673	T	G	snp	MODIFIER	intergenic_region				11	11	1.0	0.0	-1.0	0.5455	0.6364	p99
+6	4219996	C	A	snp	MODIFIER	upstream_gene_variant	BIP110			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4235388	ATTTTTTT	ATTTT	indel	MODIFIER	intergenic_region				4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	4238860	TG	T	indel	MODIFIER	intergenic_region				12	15	1.0	0.0	-1.0	0.4833	0.6167	p99
+6	4239015	TAAA	TAAAA	indel	MODIFIER	intergenic_region				13	7	1.0	0.0	-1.0	0.5495	0.6923	p99
+6	4239163	G	A	snp	MODIFIER	intergenic_region				11	6	1.0	0.0	-1.0	0.5606	0.7424	p99
+6	4242963	A	G	snp	MODIFIER	intergenic_region				6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4243802	GAAAAAA	GAAAAAAA	indel	MODIFIER	intergenic_region				4	10	1.0	0.0	-1.0	0.65	0.8	p99
+6	4243921	CTCACATTT	CTCACATTTCACATTT	indel	MODIFIER	intergenic_region				8	11	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	4247093	A	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184600			4	13	1.0	0.0	-1.0	0.6154	0.7692	p99
+6	4248135	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184600			4	13	1.0	0.0	-1.0	0.6154	0.7692	p99
+6	4253840	G	A	snp	MODIFIER	intron_variant	OsABCC12			4	13	1.0	0.0	-1.0	0.6154	0.7692	p99
+6	4254734	A	AT	indel	MODIFIER	intron_variant	OsABCC12			12	9	1.0	0.0	-1.0	0.5278	0.6667	p99
+6	4255941	A	G	snp	MODIFIER	intron_variant	OsABCC12			11	7	1.0	0.0	-1.0	0.5325	0.6753	p99
+6	4257382	C	T	snp	MODIFIER	intron_variant	OsABCC12			4	15	1.0	0.0	-1.0	0.6	0.7333	p99
+6	4258717	C	T	snp	MODIFIER	intron_variant	OsABCC12			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	4262585	G	A	snp	MODIFIER	5_prime_UTR_variant	gene:Os06g0184733			8	9	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4262758	A	C	snp	MODIFIER	intron_variant	gene:Os06g0184733			7	10	1.0	0.0	-1.0	0.5571	0.7	p99
+6	4263677	ATTTTT	ATTTT	indel	MODIFIER	intron_variant	gene:Os06g0184733			10	8	1.0	0.0	-1.0	0.55	0.675	p99
+6	4263810	T	G	snp	MODIFIER	intron_variant	gene:Os06g0184733			4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	4263900	G	A	snp	MODIFIER	intron_variant	gene:Os06g0184733			9	10	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	4280953	G	C	snp	MODIFIER	intergenic_region				5	9	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	4284291	C	T	snp	MODIFIER	intergenic_region				7	9	1.0	0.0	-1.0	0.6032	0.746	p99
+6	4285498	G	A	snp	MODIFIER	upstream_gene_variant	Os-PHT2			5	4	1.0	0.0	-1.0	0.75	0.8	p99
+6	4306734	CATAT	CATATATAT	indel	MODIFIER	intergenic_region				4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4307094	A	C	snp	MODIFIER	intergenic_region				4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	4309486	A	G	snp	MODIFIER	intergenic_region				4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4309879	TA	TAA	indel	MODIFIER	intergenic_region				5	11	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	4310468	T	C	snp	MODIFIER	intergenic_region				5	8	1.0	0.0	-1.0	0.625	0.75	p99
+6	4310677	C	T	snp	MODIFIER	intergenic_region				6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4311360	TT	TTTAGAT	indel	MODIFIER	upstream_gene_variant	gene:Os06g0185700			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4311363	G	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0185700			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4316256	C	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0185700			4	5	1.0	0.0	-1.0	0.75	0.8	p99
+6	4316676	T	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0185800			11	8	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	4320103	AC	ACC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0185800			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4323990	AG	AGG	indel	MODIFIER	intron_variant	OsGpx4			5	9	1.0	0.0	-1.0	0.5778	0.7778	p99
+6	4324374	G	A	snp	MODIFIER	intron_variant	OsGpx4			7	19	1.0	0.0	-1.0	0.5038	0.6466	p99
+6	4335971	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0186100			11	8	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	4337927	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0186300			11	10	1.0	0.0	-1.0	0.5182	0.6273	p99
+6	4346783	C	T	snp	MODIFIER	downstream_gene_variant	OsSCP32			10	8	1.0	0.0	-1.0	0.55	0.675	p99
+6	4347328	T	C	snp	MODIFIER	3_prime_UTR_variant	OsSCP32			9	15	1.0	0.0	-1.0	0.4889	0.6222	p99
+6	4351026	T	A	snp	MODIFIER	intron_variant	OsSCP32			4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	4351032	CTTTTT	CTTTTTT	indel	MODIFIER	intron_variant	OsSCP32			5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	4360463	T	C	snp	MODIFIER	intergenic_region				7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4363399	C	T	snp	MODIFIER	intron_variant	gene:Os06g0186500			10	10	1.0	0.0	-1.0	0.5	0.7	p99
+6	4363536	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186500			9	7	1.0	0.0	-1.0	0.6032	0.746	p99
+6	4364254	A	C	snp	MODIFIER	intron_variant	gene:Os06g0186500			5	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4364609	A	T	snp	MODIFIER	intron_variant	gene:Os06g0186500			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4365703	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186500			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4366760	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186500			12	5	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4367681	G	A	snp	MODIFIER	intron_variant	gene:Os06g0186500			4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	4367969	A	C	snp	MODIFIER	intron_variant	gene:Os06g0186500			8	8	1.0	0.0	-1.0	0.5	0.75	p99
+6	4368257	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186500			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4369309	T	G	snp	MODIFIER	intron_variant	gene:Os06g0186500			8	8	1.0	0.0	-1.0	0.5	0.75	p99
+6	4372880	C	CT	indel	MODIFIER	intron_variant	gene:Os06g0186600			8	10	1.0	0.0	-1.0	0.55	0.675	p99
+6	4379083	G	GC	indel	MODIFIER	downstream_gene_variant	gene:Os06g0186700			4	8	1.0	0.0	-1.0	0.625	0.875	p99
+6	4394374	C	T	snp	MODIFIER	intron_variant	OsORC1			7	8	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	4395153	A	G	snp	MODIFIER	intron_variant	OsORC1			14	11	1.0	0.0	-1.0	0.4935	0.6234	p99
+6	4396696	C	T	snp	MODIFIER	intron_variant	OsORC1			9	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4396892	C	T	snp	MODIFIER	intron_variant	OsORC1			6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	4400462	GTTTT	GTTT	indel	MODIFIER	intron_variant	OsORC1			13	9	1.0	0.0	-1.0	0.5128	0.6581	p99
+6	4402376	T	A	snp	MODIFIER	intron_variant	gene:Os06g0187100			10	4	1.0	0.0	-1.0	0.65	0.8	p99
+6	4406538	C	T	snp	MODIFIER	upstream_gene_variant	OsUGlcAE5			4	15	1.0	0.0	-1.0	0.6	0.7333	p99
+6	4407575	C	A	snp	MODIFIER	upstream_gene_variant	OsUGlcAE5			5	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4407604	G	A	snp	MODIFIER	intergenic_region				5	15	1.0	0.0	-1.0	0.6	0.7333	p99
+6	4413396	C	A	snp	MODIFIER	intergenic_region				10	10	1.0	0.0	-1.0	0.5	0.7	p99
+6	4417043	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0187500			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4417198	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0187500			9	6	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4418162	C	CCTGTTTAGT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0187500			10	13	1.0	0.0	-1.0	0.4923	0.6462	p99
+6	4418262	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0187500			7	13	1.0	0.0	-1.0	0.5495	0.6923	p99
+6	4418274	T	TG	indel	MODIFIER	downstream_gene_variant	gene:Os06g0187500			10	13	1.0	0.0	-1.0	0.4923	0.6462	p99
+6	4418712	ATTTTT	ATTTT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0187500			5	11	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	4421242	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187500			4	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4425478	G	A	snp	MODIFIER	5_prime_UTR_variant	gene:Os06g0187700			12	8	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4425825	T	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187700			5	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4428382	G	T	snp	MODIFIER	upstream_gene_variant	RSZ21A			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	4428432	A	T	snp	MODIFIER	upstream_gene_variant	RSZ21A			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	4440260	T	C	snp	MODIFIER	intron_variant	gene:Os06g0187950			7	12	1.0	0.0	-1.0	0.5476	0.6905	p99
+6	4440395	A	G	snp	MODIFIER	intron_variant	gene:Os06g0187950			15	14	1.0	0.0	-1.0	0.4524	0.5905	p99
+6	4445027	A	G	snp	MODIFIER	intron_variant	gene:Os06g0188100			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	4494159	G	A	snp	MODIFIER	upstream_gene_variant	OsGLR4.4			5	6	1.0	0.0	-1.0	0.6333	0.8333	p99
+6	4495594	A	G	snp	MODIFIER	upstream_gene_variant	OsGLR4.4			9	4	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	4503313	G	C	snp	MODIFIER	intergenic_region				7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4503315	ATTTTTT	ATTTTTTT	indel	MODIFIER	intergenic_region				7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4519231	C	T	snp	MODIFIER	intergenic_region				4	10	1.0	0.0	-1.0	0.65	0.8	p99
+6	4519631	G	A	snp	MODIFIER	intergenic_region				14	12	1.0	0.0	-1.0	0.4762	0.5952	p99
+6	4519781	T	C	snp	MODIFIER	intergenic_region				8	9	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4521078	T	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0189200			8	11	1.0	0.0	-1.0	0.5455	0.6932	p99
+6	4526135	ATTTTTTTT	ATTTTTTT	indel	MODIFIER	upstream_gene_variant	gene:Os06g0189200			14	6	1.0	0.0	-1.0	0.5476	0.7143	p99
+6	4526840	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0189200			5	5	1.0	0.0	-1.0	0.6	0.8	p99
+6	4527004	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0189200			8	7	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	4528169	G	A	snp	MODIFIER	intergenic_region				6	10	1.0	0.0	-1.0	0.5667	0.7333	p99
+6	4536393	G	A	snp	MODIFIER	intron_variant	gene:Os06g0189600			10	10	1.0	0.0	-1.0	0.5	0.7	p99
+6	4538300	GCTCCTC	GCTC	indel	MODIFIER	intron_variant	gene:Os06g0189600			6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4544766	A	G	snp	MODIFIER	intergenic_region				8	9	1.0	0.0	-1.0	0.5417	0.6667	p99
+6	4545021	C	T	snp	MODIFIER	intergenic_region				4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	4546274	C	T	snp	MODIFIER	intergenic_region				6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4548360	G	A	snp	MODIFIER	intergenic_region				5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	4552782	A	G	snp	MODIFIER	intergenic_region				5	12	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4556473	T	C	snp	MODIFIER	intergenic_region				15	7	1.0	0.0	-1.0	0.5238	0.6667	p99
+6	4557663	A	G	snp	MODIFIER	intergenic_region				10	14	1.0	0.0	-1.0	0.5	0.6429	p99
+6	4557752	A	C	snp	MODIFIER	intergenic_region				10	12	1.0	0.0	-1.0	0.5	0.65	p99
+6	4563983	T	G	snp	MODIFIER	intergenic_region				4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+6	4678258	TCC	TC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0192800			7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	4680159	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0192800			7	8	1.0	0.0	-1.0	0.6071	0.7321	p99
+6	4698024	A	C	snp	MODIFIER	intergenic_region				6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4707897	A	G	snp	MODIFIER	downstream_gene_variant	OsPTF1			11	5	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	4726233	C	T	snp	MODIFIER	intergenic_region				6	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4727012	A	T	snp	MODIFIER	intergenic_region				6	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4727264	TTCT	TT	indel	MODIFIER	intergenic_region				8	4	1.0	0.0	-1.0	0.625	0.875	p99
+6	4727274	T	C	snp	MODIFIER	intergenic_region				8	4	1.0	0.0	-1.0	0.625	0.875	p99
+6	4727405	T	C	snp	MODIFIER	intergenic_region				11	4	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	4727670	C	T	snp	MODIFIER	intergenic_region				7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+6	4730377	A	G	snp	MODIFIER	upstream_gene_variant	ERF71			16	7	1.0	0.0	-1.0	0.5268	0.6875	p99
+6	4741977	GTTTTTTTTTT	GTTTTTTTTT	indel	MODIFIER	intergenic_region				11	4	1.0	0.0	-1.0	0.6364	0.8182	p99
+6	4771131	A	C	snp	MODIFIER	intergenic_region				12	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4773619	G	A	snp	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+6	4783076	T	G	snp	MODIFIER	intergenic_region				8	8	1.0	0.0	-1.0	0.5	0.75	p99
+6	4802745	A	C	snp	MODIFIER	upstream_gene_variant	SUS2			7	9	1.0	0.0	-1.0	0.6032	0.746	p99
+6	4802754	T	TC	indel	MODIFIER	upstream_gene_variant	SUS2			6	9	1.0	0.0	-1.0	0.5556	0.7222	p99
+6	4814586	C	T	snp	MODIFIER	intergenic_region				11	9	1.0	0.0	-1.0	0.5253	0.6869	p99
+6	4819883	A	T	snp	MODIFIER	intergenic_region				9	10	1.0	0.0	-1.0	0.5667	0.6778	p99
+6	4820588	T	C	snp	MODIFIER	intergenic_region				4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	4836777	G	A	snp	MODIFIER	intergenic_region				8	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	4837157	C	T	snp	MODIFIER	intergenic_region				5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	4837220	G	A	snp	MODIFIER	intergenic_region				10	10	1.0	0.0	-1.0	0.5	0.7	p99
+6	4852735	G	T	snp	MODIFIER	intron_variant	gene:Os06g0195600			11	5	1.0	0.0	-1.0	0.6182	0.7273	p99
+6	4879952	G	T	snp	MODIFIER	intergenic_region				4	4	1.0	0.0	-1.0	0.75	1.0	p99
+6	4884961	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0196200			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+6	4918310	ATTTTTTT	ATTTTTTTT	indel	MODIFIER	intergenic_region				5	5	1.0	0.0	-1.0	0.6	0.8	p99
+6	4918323	G	A	snp	MODIFIER	intergenic_region				4	5	1.0	0.0	-1.0	0.75	0.8	p99
+6	4918621	C	T	snp	MODIFIER	intergenic_region				5	7	1.0	0.0	-1.0	0.6571	0.8571	p99
+6	4986700	T	C	snp	MODIFIER	intergenic_region				8	8	1.0	0.0	-1.0	0.5	0.75	p99
+6	5083345	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0200350			12	6	1.0	0.0	-1.0	0.5833	0.75	p99
+6	10437255	A	T	snp	MODIFIER	5_prime_UTR_variant	P0649C11.22-1			6	4	0.0	1.0	1.0	0.6667	0.8333	p99
+6	10699240	C	T	snp	MODIFIER	intergenic_region				4	4	0.0	1.0	1.0	0.75	1.0	p99
+6	20551997	G	A	snp	MODIFIER	intergenic_region				9	4	0.0	1.0	1.0	0.6667	0.7778	p99
+6	25319411	A	G	snp	MODIFIER	intergenic_region				4	4	0.0	1.0	1.0	0.75	1.0	p99
+6	25590108	T	C	snp	MODIFIER	downstream_gene_variant	TS			5	6	1.0	0.0	-1.0	0.6333	0.8333	p99
+7	3177512	G	A	snp	MODIFIER	intergenic_region				5	5	1.0	0.0	-1.0	0.6	0.8	p99
+7	7047209	T	C	snp	MODIFIER	intergenic_region				6	4	0.0	1.0	1.0	0.6667	0.8333	p99
+7	11783628	A	C	snp	MODIFIER	intron_variant	gene:Os07g0299600			5	4	1.0	0.0	-1.0	0.75	0.8	p99
+7	13317743	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os07g0418200			4	5	1.0	0.0	-1.0	0.75	0.8	p99
+7	19578280	A	T	snp	MODIFIER	intergenic_region				4	4	1.0	0.0	-1.0	0.75	1.0	p99
+7	20564654	G	T	snp	MODIFIER	intron_variant	gene:Os07g0527000			4	9	1.0	0.0	-1.0	0.6667	0.7778	p99
+7	20580480	G	A	snp	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+7	24168563	T	C	snp	MODIFIER	intergenic_region				4	4	0.0	1.0	1.0	0.75	1.0	p99
+8	19295737	G	T	snp	MODIFIER	downstream_gene_variant	gene:Os08g0404000			6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+8	21161820	C	G	snp	MODIFIER	intergenic_region				10	6	1.0	0.0	-1.0	0.5667	0.7333	p99
+8	21396931	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os08g0439900			4	11	1.0	0.0	-1.0	0.6364	0.8182	p99
+8	21462433	T	C	snp	MODIFIER	intergenic_region				7	4	1.0	0.0	-1.0	0.7143	0.8571	p99
+9	9343326	A	T	snp	MODIFIER	intergenic_region				5	8	1.0	0.0	-1.0	0.625	0.75	p99
+9	9426094	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os09g0322600			6	8	1.0	0.0	-1.0	0.5833	0.75	p99
+9	9427419	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0322900			10	5	1.0	0.0	-1.0	0.6	0.8	p99
+9	9454244	T	A	snp	MODIFIER	intergenic_region				8	4	1.0	0.0	-1.0	0.625	0.875	p99
+9	9505448	C	T	snp	MODIFIER	upstream_gene_variant	OsFbox473			4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+9	9530120	T	C	snp	MODIFIER	intergenic_region				4	4	1.0	0.0	-1.0	0.75	1.0	p99
+9	9574707	C	T	snp	MODIFIER	intergenic_region				7	10	1.0	0.0	-1.0	0.5571	0.7	p99
+9	9576218	A	C	snp	MODIFIER	downstream_gene_variant	gene:Os09g0326100			11	4	1.0	0.0	-1.0	0.6364	0.8182	p99
+9	9598853	G	A	snp	MODIFIER	intergenic_region				5	4	1.0	0.0	-1.0	0.75	0.8	p99
+9	9839358	C	G	snp	MODIFIER	downstream_gene_variant	gene:Os09g0330200			8	7	1.0	0.0	-1.0	0.6071	0.7321	p99
+9	9856526	T	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0330700			7	7	1.0	0.0	-1.0	0.5714	0.7143	p99
+9	9856531	CAAAA	CAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os09g0330700			9	7	1.0	0.0	-1.0	0.6032	0.746	p99
+9	9856644	GA	GATCA	indel	MODIFIER	upstream_gene_variant	gene:Os09g0330700			8	4	1.0	0.0	-1.0	0.625	0.875	p99
+9	9939795	G	A	snp	MODIFIER	intergenic_region				7	6	1.0	0.0	-1.0	0.5714	0.7143	p99
+9	9941181	T	A	snp	MODIFIER	intergenic_region				13	4	1.0	0.0	-1.0	0.6154	0.7692	p99
+9	9948449	T	C	snp	MODIFIER	intron_variant	OsABCG46			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+10	21220889	ATTTTTTT	ATTTTTT	indel	MODIFIER	intron_variant	gene:Os10g0543400			11	5	1.0	0.0	-1.0	0.6182	0.7273	p99
+11	8865359	G	A	snp	MODIFIER	intron_variant	gene:Os11g0262600			6	4	0.0	1.0	1.0	0.6667	0.8333	p99
+11	17616739	G	T	snp	MODIFIER	3_prime_UTR_variant	OsSTA259			9	5	1.0	0.0	-1.0	0.5778	0.7778	p99
+11	17771875	AGG	AG	indel	MODIFIER	intergenic_region				10	5	1.0	0.0	-1.0	0.6	0.8	p99
+11	23923964	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os11g0615250			4	8	1.0	0.0	-1.0	0.625	0.875	p99
+11	25127601	T	A	snp	MODIFIER	intergenic_region				6	4	1.0	0.0	-1.0	0.6667	0.8333	p99
+11	25184460	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os11g0637600			8	6	1.0	0.0	-1.0	0.5833	0.75	p99
+11	25427957	T	C	snp	MODIFIER	downstream_gene_variant	OsLAC23			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+11	26046260	T	A	snp	MODIFIER	intergenic_region				4	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+11	26524789	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os11g0661000			5	4	1.0	0.0	-1.0	0.75	0.8	p99
+11	26810499	A	G	snp	MODIFIER	intergenic_region				6	5	1.0	0.0	-1.0	0.6333	0.8333	p99
+11	27143251	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os11g0671650			5	5	1.0	0.0	-1.0	0.6	0.8	p99
+11	27207468	ATTTTTTTTTTT	ATTTTTTTTTT	indel	MODIFIER	intron_variant	gene:Os11g0673200			4	5	1.0	0.0	-1.0	0.75	0.8	p99
+11	27209371	A	C	snp	MODIFIER	intron_variant	gene:Os11g0673200			4	4	1.0	0.0	-1.0	0.75	1.0	p99
+11	27583809	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os11g0682000			6	6	1.0	0.0	-1.0	0.6667	0.8333	p99
+11	28672825	A	G	snp	MODIFIER	intergenic_region				4	4	1.0	0.0	-1.0	0.75	1.0	p99
+11	28695569	CTTT	CTT	indel	MODIFIER	intergenic_region				4	5	1.0	0.0	-1.0	0.75	0.8	p99
+11	28695594	G	A	snp	MODIFIER	intergenic_region				4	7	1.0	0.0	-1.0	0.7143	0.8571	p99
+6	3538088	C	T	snp	MODIFIER	intron_variant	OsC3H40			24	12	0.9583	0.0	-0.9583	0.4583	0.5833	p99
+6	3476441	G	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169001			9	19	1.0	0.0526	-0.9474	0.5088	0.6257	p99
+6	3474752	G	A	snp	MODIFIER	intron_variant	gene:Os06g0169001			14	18	1.0	0.0556	-0.9444	0.4524	0.5952	p99
+6	3552622	T	C	snp	MODIFIER	intergenic_region				18	7	0.9444	0.0	-0.9444	0.5238	0.6667	p99
+6	4223077	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184400			15	18	1.0	0.0556	-0.9444	0.4556	0.5889	p99
+6	3592540	T	A	snp	MODIFIER	intron_variant	gene:Os06g0171600			17	12	0.9412	0.0	-0.9412	0.4657	0.6225	p99
+6	4209172	C	A	snp	MODIFIER	intergenic_region				14	17	1.0	0.0588	-0.9412	0.4664	0.6092	p99
+6	4254585	A	G	snp	MODIFIER	intron_variant	OsABCC12			6	17	1.0	0.0588	-0.9412	0.5392	0.7059	p99
+6	4257449	TGGGG	TGGG	indel	MODIFIER	intron_variant	OsABCC12			4	17	1.0	0.0588	-0.9412	0.5882	0.7647	p99
+6	3323735	G	A	snp	MODIFIER	intron_variant	gene:Os06g0166100			16	9	0.9375	0.0	-0.9375	0.5139	0.6528	p99
+6	3350049	C	T	snp	MODIFIER	downstream_gene_variant	ENSRNA049445580-E1			8	16	1.0	0.0625	-0.9375	0.5	0.625	p99
+6	3538244	A	G	snp	MODIFIER	intron_variant	OsC3H40			18	16	1.0	0.0625	-0.9375	0.4306	0.5764	p99
+6	4163871	A	C	snp	MODIFIER	intron_variant	gene:Os06g0183700			16	10	0.9375	0.0	-0.9375	0.4875	0.6375	p99
+6	4194705	A	C	snp	MODIFIER	upstream_gene_variant	OsbHLH115			16	10	0.9375	0.0	-0.9375	0.4875	0.6375	p99
+6	4197684	T	C	snp	MODIFIER	intergenic_region				16	8	0.9375	0.0	-0.9375	0.5	0.625	p99
+6	4348001	CAAA	CAA	indel	MODIFIER	intron_variant	OsSCP32			16	14	0.9375	0.0	-0.9375	0.4643	0.5893	p99
+6	4374526	G	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			5	16	1.0	0.0625	-0.9375	0.5625	0.7375	p99
+6	4396490	G	A	snp	MODIFIER	intron_variant	OsORC1			16	13	0.9375	0.0	-0.9375	0.4567	0.5962	p99
+6	4408842	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187300			16	12	0.9375	0.0	-0.9375	0.4583	0.6042	p99
+6	4443237	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0188100			16	7	0.9375	0.0	-0.9375	0.5268	0.6875	p99
+1	25314421	T	C	snp	MODIFIER	intergenic_region				15	5	0.9333	0.0	-0.9333	0.6	0.7333	p99
+6	3341215	C	A	snp	MODIFIER	downstream_gene_variant	OsIAA20			4	15	1.0	0.0667	-0.9333	0.6	0.7333	p99
+6	3408146	CAAAAAAAAAAA	CAAAAAAAAAA	indel	MODIFIER	downstream_gene_variant	gene:Os06g0167400			15	5	0.9333	0.0	-0.9333	0.6	0.7333	p99
+6	3467584	GATTCAT	GAT	indel	MODIFIER	upstream_gene_variant	OSJNBa0033B09.24			15	9	0.9333	0.0	-0.9333	0.4889	0.6222	p99
+6	4197310	G	A	snp	MODIFIER	intergenic_region				15	7	0.9333	0.0	-0.9333	0.5238	0.6667	p99
+6	4236006	T	A	snp	MODIFIER	intergenic_region				15	12	0.9333	0.0	-0.9333	0.4833	0.6167	p99
+6	4482654	C	T	snp	MODIFIER	intron_variant	OsGLR4.3			15	9	0.9333	0.0	-0.9333	0.4889	0.6222	p99
+6	4683242	A	G	snp	MODIFIER	intergenic_region				15	5	0.9333	0.0	-0.9333	0.6	0.7333	p99
+6	4790954	C	T	snp	MODIFIER	intergenic_region				15	13	0.9333	0.0	-0.9333	0.4564	0.5795	p99
+6	4794966	T	C	snp	MODIFIER	downstream_gene_variant	SUS2			15	9	0.9333	0.0	-0.9333	0.4889	0.6222	p99
+11	24633146	G	A	snp	MODIFIER	intergenic_region				4	15	1.0	0.0667	-0.9333	0.6	0.7333	p99
+1	25333123	T	C	snp	MODIFIER	intron_variant	gene:Os01g0632700			4	14	1.0	0.0714	-0.9286	0.6429	0.7857	p99
+6	3360064	G	A	snp	MODIFIER	upstream_gene_variant	OsRLCK199			9	14	1.0	0.0714	-0.9286	0.4921	0.6349	p99
+6	3443446	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168400			14	6	0.9286	0.0	-0.9286	0.5476	0.7143	p99
+6	3542262	G	A	snp	MODIFIER	intergenic_region				14	4	0.9286	0.0	-0.9286	0.6429	0.7857	p99
+6	3937767	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0179200			8	14	1.0	0.0714	-0.9286	0.5357	0.6607	p99
+6	4197207	C	T	snp	MODIFIER	intergenic_region				14	10	0.9286	0.0	-0.9286	0.5	0.6429	p99
+6	4364939	C	CT	indel	MODIFIER	intron_variant	gene:Os06g0186500			10	14	1.0	0.0714	-0.9286	0.5	0.6429	p99
+6	4368358	T	C	snp	MODIFIER	intron_variant	gene:Os06g0186500			14	10	0.9286	0.0	-0.9286	0.5	0.6429	p99
+6	4862766	TAAA	TAAAA	indel	MODIFIER	intergenic_region				14	4	0.9286	0.0	-0.9286	0.6429	0.7857	p99
+6	4881842	G	A	snp	MODIFIER	intergenic_region				6	14	1.0	0.0714	-0.9286	0.5476	0.7143	p99
+9	9581481	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0326100			14	7	0.9286	0.0	-0.9286	0.5714	0.6429	p99
+9	9950631	G	C	snp	MODIFIER	upstream_gene_variant	OsABCG46			14	7	0.9286	0.0	-0.9286	0.5714	0.6429	p99
+1	21805009	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os01g0568950			4	13	1.0	0.0769	-0.9231	0.6154	0.7692	p99
+4	2290921	G	T	snp	MODIFIER	intergenic_region				13	7	0.0769	1.0	0.9231	0.5495	0.6923	p99
+4	2443845	G	A	snp	MODIFIER	intron_variant	gene:Os04g0136900			13	5	0.0769	1.0	0.9231	0.5692	0.7692	p99
+6	2526256	TCCCCCC	TCCCCC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0148500			8	13	1.0	0.0769	-0.9231	0.5192	0.6731	p99
+6	2734522	A	G	snp	MODIFIER	downstream_gene_variant	OsCEP10			13	6	0.9231	0.0	-0.9231	0.5897	0.6923	p99
+6	3171860	G	A	snp	MODIFIER	intergenic_region				8	13	1.0	0.0769	-0.9231	0.5192	0.6731	p99
+6	3172819	T	A	snp	MODIFIER	intergenic_region				10	13	1.0	0.0769	-0.9231	0.4923	0.6462	p99
+6	3320034	T	C	snp	MODIFIER	intron_variant	OsFbox298			4	13	1.0	0.0769	-0.9231	0.6154	0.7692	p99
+6	3360959	G	T	snp	MODIFIER	intron_variant	OsRLCK199			5	13	1.0	0.0769	-0.9231	0.5692	0.7692	p99
+6	3371882	TAAAAAAAA	TAAAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os06g0167000			13	5	0.9231	0.0	-0.9231	0.5692	0.7692	p99
+6	3484699	A	T	snp	MODIFIER	intergenic_region				5	13	1.0	0.0769	-0.9231	0.5692	0.7692	p99
+6	3583963	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0171500			13	7	0.9231	0.0	-0.9231	0.5495	0.6923	p99
+6	3589454	A	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			14	13	1.0	0.0769	-0.9231	0.4835	0.6264	p99
+6	3601444	C	T	snp	MODIFIER	intron_variant	gene:Os06g0171800			19	13	1.0	0.0769	-0.9231	0.4534	0.5628	p99
+6	3601735	G	A	snp	MODIFIER	intron_variant	gene:Os06g0171800			13	13	1.0	0.0769	-0.9231	0.4615	0.6154	p99
+6	3708078	ATTTTTTTTTT	ATTTTTTTTT	indel	MODIFIER	intergenic_region				13	10	0.9231	0.0	-0.9231	0.4923	0.6462	p99
+6	3754381	ATTTTTTTTT	ATTTTTTTT	indel	MODIFIER	intergenic_region				9	13	1.0	0.0769	-0.9231	0.5128	0.6581	p99
+6	4171442	T	C	snp	MODIFIER	intron_variant	CHR702			10	13	1.0	0.0769	-0.9231	0.4923	0.6462	p99
+6	4198924	G	A	snp	MODIFIER	intergenic_region				9	13	1.0	0.0769	-0.9231	0.5128	0.6581	p99
+6	4238703	A	G	snp	MODIFIER	intergenic_region				13	11	0.9231	0.0	-0.9231	0.4965	0.6364	p99
+6	4253886	TCTAACT	TCT	indel	MODIFIER	intron_variant	OsABCC12			11	13	1.0	0.0769	-0.9231	0.4965	0.6364	p99
+6	4257425	C	A	snp	MODIFIER	intron_variant	OsABCC12			4	13	1.0	0.0769	-0.9231	0.6154	0.7692	p99
+6	4285727	G	A	snp	MODIFIER	upstream_gene_variant	Os-PHT2			10	13	1.0	0.0769	-0.9231	0.4923	0.6462	p99
+6	4373801	TAA	TA	indel	MODIFIER	intron_variant	gene:Os06g0186600			5	13	1.0	0.0769	-0.9231	0.5692	0.7692	p99
+6	4375574	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			13	9	0.9231	0.0	-0.9231	0.5128	0.6581	p99
+6	4378723	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0186700			13	14	0.9231	0.0	-0.9231	0.4835	0.6264	p99
+6	4389796	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186900			13	10	0.9231	0.0	-0.9231	0.4923	0.6462	p99
+6	4412093	CT	CTT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0187300			5	13	1.0	0.0769	-0.9231	0.5692	0.7692	p99
+6	4488110	A	G	snp	MODIFIER	upstream_gene_variant	OsGLR4.3			13	6	0.9231	0.0	-0.9231	0.5897	0.6923	p99
+6	4552648	A	G	snp	MODIFIER	intergenic_region				13	11	0.9231	0.0	-0.9231	0.4965	0.6364	p99
+6	4552753	T	C	snp	MODIFIER	intergenic_region				8	13	1.0	0.0769	-0.9231	0.5192	0.6731	p99
+6	4552911	A	G	snp	MODIFIER	intergenic_region				11	13	1.0	0.0769	-0.9231	0.4965	0.6364	p99
+6	4708168	GTTTTTTTT	GTTTTTTTTT	indel	MODIFIER	downstream_gene_variant	OsPTF1			13	10	0.9231	0.0	-0.9231	0.4923	0.6462	p99
+6	4790513	GCCCC	GCCCCC	indel	MODIFIER	intergenic_region				13	9	0.9231	0.0	-0.9231	0.5128	0.6581	p99
+6	4885625	CACTTCTCTAAAAAAAATTGA	CA	indel	MODIFIER	downstream_gene_variant	gene:Os06g0196200			7	13	1.0	0.0769	-0.9231	0.5495	0.6923	p99
+9	9426450	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os09g0322600			4	13	1.0	0.0769	-0.9231	0.6154	0.7692	p99
+9	9856390	T	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0330700			13	4	0.9231	0.0	-0.9231	0.6154	0.7692	p99
+1	25523343	GC	G	indel	MODIFIER	upstream_gene_variant	gene:Os01g0636600			12	4	0.9167	0.0	-0.9167	0.5833	0.75	p99
+2	2532287	CAAAAAAAAA	CAAAAAAAA	indel	MODIFIER	intergenic_region				12	5	0.0833	1.0	0.9167	0.5833	0.75	p99
+4	1864957	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os04g0129500			12	5	0.0833	1.0	0.9167	0.5833	0.75	p99
+4	2041064	C	A	snp	MODIFIER	intergenic_region				12	9	0.0833	1.0	0.9167	0.5278	0.6667	p99
+4	2533374	G	A	snp	MODIFIER	upstream_gene_variant	Os04t0137883-00-E1			7	12	0.0	0.9167	0.9167	0.5476	0.6905	p99
+5	7880980	CATATATATAT	CATATATAT	indel	MODIFIER	intergenic_region				12	4	0.0833	1.0	0.9167	0.5833	0.75	p99
+6	3117706	T	C	snp	MODIFIER	intergenic_region				12	11	0.9167	0.0	-0.9167	0.4848	0.6515	p99
+6	3143620	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0162500			16	12	1.0	0.0833	-0.9167	0.4583	0.6042	p99
+6	3298000	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0164900			12	8	0.9167	0.0	-0.9167	0.5417	0.6667	p99
+6	3327132	T	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0166100			10	12	1.0	0.0833	-0.9167	0.5	0.65	p99
+6	3327633	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0166100			12	5	0.9167	0.0	-0.9167	0.5833	0.75	p99
+6	3404493	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0167400			12	11	0.9167	0.0	-0.9167	0.4848	0.6515	p99
+6	3409986	G	A	snp	MODIFIER	intron_variant	P0680A03.27-1			12	7	0.9167	0.0	-0.9167	0.5476	0.6905	p99
+6	3412471	T	A	snp	MODIFIER	intron_variant	P0680A03.27-1			12	10	0.9167	0.0	-0.9167	0.5	0.65	p99
+6	3451779	T	G	snp	MODIFIER	intron_variant	V3			12	12	0.9167	0.0	-0.9167	0.5	0.6667	p99
+6	3460189	C	G	snp	MODIFIER	downstream_gene_variant	OsRLCK200			9	12	1.0	0.0833	-0.9167	0.5278	0.6667	p99
+6	3476145	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0169001			4	12	1.0	0.0833	-0.9167	0.5833	0.75	p99
+6	3507444	A	C	snp	MODIFIER	intron_variant	gene:Os06g0169900			12	6	0.9167	0.0	-0.9167	0.5833	0.75	p99
+6	3602701	C	T	snp	MODIFIER	intron_variant	gene:Os06g0171800			14	12	1.0	0.0833	-0.9167	0.4762	0.5952	p99
+6	3632404	G	T	snp	MODIFIER	upstream_gene_variant	SRWD3			12	4	0.9167	0.0	-0.9167	0.5833	0.75	p99
+6	3771239	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0174375			12	7	0.9167	0.0	-0.9167	0.5476	0.6905	p99
+6	4186206	C	G	snp	MODIFIER	intergenic_region				12	13	0.9167	0.0	-0.9167	0.5064	0.609	p99
+6	4191051	AGAC	AGACCGAC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0183900			12	14	0.9167	0.0	-0.9167	0.4762	0.5952	p99
+6	4196217	T	C	snp	MODIFIER	upstream_gene_variant	OsbHLH115			5	12	1.0	0.0833	-0.9167	0.5833	0.75	p99
+6	4207724	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184200			12	4	0.9167	0.0	-0.9167	0.5833	0.75	p99
+6	4227455	G	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0184400			8	12	1.0	0.0833	-0.9167	0.5417	0.6667	p99
+6	4247543	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184600			12	4	0.9167	0.0	-0.9167	0.5833	0.75	p99
+6	4281382	C	A	snp	MODIFIER	intergenic_region				6	12	1.0	0.0833	-0.9167	0.5833	0.75	p99
+6	4338000	G	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0186300			12	10	0.9167	0.0	-0.9167	0.5	0.65	p99
+6	4374385	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			12	9	0.9167	0.0	-0.9167	0.5278	0.6667	p99
+6	4389189	C	A	snp	MODIFIER	intron_variant	gene:Os06g0186900			12	10	0.9167	0.0	-0.9167	0.5	0.65	p99
+6	4439003	G	T	snp	MODIFIER	intron_variant	gene:Os06g0187950			16	12	1.0	0.0833	-0.9167	0.4583	0.6042	p99
+6	4486261	T	C	snp	MODIFIER	intron_variant	OsGLR4.3			12	8	0.9167	0.0	-0.9167	0.5417	0.6667	p99
+6	4518489	A	G	snp	MODIFIER	intergenic_region				13	12	1.0	0.0833	-0.9167	0.5064	0.609	p99
+6	4858131	A	G	snp	MODIFIER	intergenic_region				12	10	0.9167	0.0	-0.9167	0.5	0.65	p99
+9	9661065	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os09g0327500			12	10	0.9167	0.0	-0.9167	0.5	0.65	p99
+11	24633134	GTTTT	GTTT	indel	MODIFIER	intergenic_region				4	12	1.0	0.0833	-0.9167	0.5833	0.75	p99
+11	25184574	CAAAAAAAAA	CAAAAAAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os11g0637600			12	8	0.9167	0.0	-0.9167	0.5417	0.6667	p99
+11	28663838	G	A	snp	MODIFIER	intergenic_region				12	6	0.9167	0.0	-0.9167	0.5833	0.75	p99
+4	162478	G	C	snp	MODIFIER	intergenic_region				11	4	0.0909	1.0	0.9091	0.6364	0.8182	p99
+4	163298	C	T	snp	MODIFIER	intergenic_region				11	5	0.0909	1.0	0.9091	0.6182	0.7273	p99
+4	384159	AT	ATT	indel	MODIFIER	downstream_gene_variant	gene:Os04g0105900			11	6	0.0909	1.0	0.9091	0.5606	0.7424	p99
+4	563009	A	G	snp	MODIFIER	downstream_gene_variant	OSJNBa0027H06.10			11	6	0.0909	1.0	0.9091	0.5606	0.7424	p99
+4	766546	G	A	snp	MODIFIER	intergenic_region				11	4	0.0909	1.0	0.9091	0.6364	0.8182	p99
+4	1005227	AC	ACC	indel	MODIFIER	intergenic_region				11	7	0.0909	1.0	0.9091	0.5325	0.6753	p99
+4	3639761	GTTT	GTT	indel	MODIFIER	intergenic_region				5	11	0.0	0.9091	0.9091	0.6182	0.7273	p99
+4	4271285	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os04g0161850			9	11	0.0	0.9091	0.9091	0.5253	0.6869	p99
+4	14117121	A	G	snp	MODIFIER	intergenic_region				11	6	0.0909	1.0	0.9091	0.5606	0.7424	p99
+4	21075266	A	G	snp	MODIFIER	intergenic_region				11	7	0.0909	1.0	0.9091	0.5325	0.6753	p99
+5	846330	T	C	snp	MODIFIER	intron_variant	gene:Os05g0115500			11	4	0.0909	1.0	0.9091	0.6364	0.8182	p99
+5	2398634	C	T	snp	MODIFIER	intergenic_region				11	6	0.0909	1.0	0.9091	0.5606	0.7424	p99
+5	7968007	T	C	snp	MODIFIER	upstream_gene_variant	OsGLYI7			11	5	0.0909	1.0	0.9091	0.6182	0.7273	p99
+6	2412183	T	A	snp	MODIFIER	intron_variant	Pi9(t)			8	11	1.0	0.0909	-0.9091	0.5455	0.6932	p99
+6	2733398	C	T	snp	MODIFIER	3_prime_UTR_variant	OsCEP10			12	11	1.0	0.0909	-0.9091	0.4848	0.6515	p99
+6	2737773	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0153100			11	9	0.9091	0.0	-0.9091	0.5253	0.6869	p99
+6	3308823	C	T	snp	MODIFIER	upstream_gene_variant	OsRLCK198			11	5	0.9091	0.0	-0.9091	0.6182	0.7273	p99
+6	3426633	G	C	snp	MODIFIER	intergenic_region				11	16	0.9091	0.0	-0.9091	0.4773	0.6307	p99
+6	3431432	G	A	snp	MODIFIER	intron_variant	gene:Os06g0168000			6	11	1.0	0.0909	-0.9091	0.5606	0.7424	p99
+6	3439483	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168400			11	10	0.9091	0.0	-0.9091	0.5182	0.6273	p99
+6	3584353	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0171500			7	11	1.0	0.0909	-0.9091	0.5325	0.6753	p99
+6	3598603	T	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0171800			11	16	0.9091	0.0	-0.9091	0.4773	0.6307	p99
+6	4148825	C	T	snp	MODIFIER	intron_variant	HK2			12	11	1.0	0.0909	-0.9091	0.4848	0.6515	p99
+6	4169258	T	C	snp	MODIFIER	intron_variant	CHR702			11	8	0.9091	0.0	-0.9091	0.5455	0.6932	p99
+6	4184831	G	A	snp	MODIFIER	intergenic_region				11	8	0.9091	0.0	-0.9091	0.5455	0.6932	p99
+6	4188971	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183900			11	5	0.9091	0.0	-0.9091	0.6182	0.7273	p99
+6	4196046	G	T	snp	MODIFIER	upstream_gene_variant	OsbHLH115			5	11	1.0	0.0909	-0.9091	0.6182	0.7273	p99
+6	4310527	A	T	snp	MODIFIER	intergenic_region				11	7	0.9091	0.0	-0.9091	0.5325	0.6753	p99
+6	4347730	T	G	snp	MODIFIER	intron_variant	OsSCP32			6	11	1.0	0.0909	-0.9091	0.5606	0.7424	p99
+6	4364820	C	T	snp	MODIFIER	intron_variant	gene:Os06g0186500			7	11	1.0	0.0909	-0.9091	0.5325	0.6753	p99
+6	4498479	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0188950			11	5	0.9091	0.0	-0.9091	0.6182	0.7273	p99
+6	4527143	C	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0189200			11	7	0.9091	0.0	-0.9091	0.5325	0.6753	p99
+6	4529411	T	TG	indel	MODIFIER	upstream_gene_variant	gene:Os06g0189600			11	4	0.9091	0.0	-0.9091	0.6364	0.8182	p99
+6	4715889	T	C	snp	MODIFIER	upstream_gene_variant	OsPTF1			11	11	0.9091	0.0	-0.9091	0.5455	0.6364	p99
+9	9457923	G	A	snp	MODIFIER	upstream_gene_variant	Os_F0448			11	5	0.9091	0.0	-0.9091	0.6182	0.7273	p99
+9	9581494	TAATGGTA	T	indel	MODIFIER	upstream_gene_variant	gene:Os09g0326100			11	8	0.9091	0.0	-0.9091	0.5455	0.6932	p99
+9	9967544	C	A	snp	MODIFIER	intergenic_region				7	11	1.0	0.0909	-0.9091	0.5325	0.6753	p99
+11	17660714	C	T	snp	MODIFIER	intergenic_region				11	5	0.9091	0.0	-0.9091	0.6182	0.7273	p99
+11	27143101	G	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os11g0671650			11	9	0.9091	0.0	-0.9091	0.5253	0.6869	p99
+2	19483634	G	A	snp	MODIFIER	intron_variant	OsATX1			5	10	1.0	0.1	-0.9	0.6	0.8	p99
+2	20514110	AATATATA	AATATA	indel	MODIFIER	intergenic_region				5	10	1.0	0.1	-0.9	0.6	0.8	p99
+3	24640909	T	C	snp	MODIFIER	intron_variant	LO9-177			7	10	0.0	0.9	0.9	0.5571	0.7	p99
+4	698789	G	A	snp	MODIFIER	intergenic_region				10	10	0.0	0.9	0.9	0.5	0.7	p99
+4	999864	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os04g0116900			20	10	0.0	0.9	0.9	0.45	0.6	p99
+4	24868642	ACC	AC	indel	MODIFIER	upstream_gene_variant	OsGLU3			7	10	0.0	0.9	0.9	0.5571	0.7	p99
+6	2514160	T	C	snp	MODIFIER	upstream_gene_variant	OsGELP74			10	6	0.9	0.0	-0.9	0.5667	0.7333	p99
+6	2948830	T	TG	indel	MODIFIER	downstream_gene_variant	OsLTP1.5			10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	3061099	A	G	snp	MODIFIER	intron_variant	HGW			10	11	0.9	0.0	-0.9	0.5182	0.6273	p99
+6	3297529	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0164900			6	10	1.0	0.1	-0.9	0.5667	0.7333	p99
+6	3309691	C	A	snp	MODIFIER	upstream_gene_variant	OsDREB1D			10	11	0.9	0.0	-0.9	0.5182	0.6273	p99
+6	3315679	T	C	snp	MODIFIER	downstream_gene_variant	ROMT-16			12	10	1.0	0.1	-0.9	0.5	0.65	p99
+6	3319999	G	A	snp	MODIFIER	intron_variant	OsFbox298			9	10	1.0	0.1	-0.9	0.5667	0.6778	p99
+6	3418758	A	G	snp	MODIFIER	downstream_gene_variant	P0680A03.27-1			10	10	1.0	0.1	-0.9	0.5	0.7	p99
+6	3437494	G	A	snp	MODIFIER	intergenic_region				10	14	0.9	0.0	-0.9	0.5	0.6429	p99
+6	3449033	G	A	snp	MODIFIER	downstream_gene_variant	V3			10	6	0.9	0.0	-0.9	0.5667	0.7333	p99
+6	3476050	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0169001			10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	3489459	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169600			10	6	0.9	0.0	-0.9	0.5667	0.7333	p99
+6	3539761	G	A	snp	MODIFIER	intron_variant	OsC3H40			10	9	0.9	0.0	-0.9	0.5667	0.6778	p99
+6	3549773	C	T	snp	MODIFIER	intergenic_region				10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	3549780	GAA	GA	indel	MODIFIER	intergenic_region				10	8	0.9	0.0	-0.9	0.55	0.675	p99
+6	3562901	T	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0170866			5	10	1.0	0.1	-0.9	0.6	0.8	p99
+6	3570742	G	A	snp	MODIFIER	intergenic_region				7	10	1.0	0.1	-0.9	0.5571	0.7	p99
+6	3632725	T	C	snp	MODIFIER	5_prime_UTR_variant	SRWD3			10	6	0.9	0.0	-0.9	0.5667	0.7333	p99
+6	3918018	A	G	snp	MODIFIER	upstream_gene_variant	OVP2			7	10	1.0	0.1	-0.9	0.5571	0.7	p99
+6	4160530	ATTTTT	ATTTT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0183700			10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	4170320	T	C	snp	MODIFIER	intron_variant	CHR702			10	4	0.9	0.0	-0.9	0.65	0.8	p99
+6	4174552	T	A	snp	MODIFIER	upstream_gene_variant	CHR702			10	11	0.9	0.0	-0.9	0.5182	0.6273	p99
+6	4189101	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183900			10	10	1.0	0.1	-0.9	0.5	0.7	p99
+6	4198714	A	T	snp	MODIFIER	intergenic_region				8	10	1.0	0.1	-0.9	0.55	0.675	p99
+6	4199388	A	G	snp	MODIFIER	downstream_gene_variant	DPL2			9	10	1.0	0.1	-0.9	0.5667	0.6778	p99
+6	4240839	G	A	snp	MODIFIER	intergenic_region				10	14	0.9	0.0	-0.9	0.5	0.6429	p99
+6	4243392	A	G	snp	MODIFIER	intergenic_region				11	10	1.0	0.1	-0.9	0.5182	0.6273	p99
+6	4309843	G	T	snp	MODIFIER	intergenic_region				11	10	1.0	0.1	-0.9	0.5182	0.6273	p99
+6	4310535	TCC	TC	indel	MODIFIER	intergenic_region				10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	4336110	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0186100			10	14	0.9	0.0	-0.9	0.5	0.6429	p99
+6	4351379	T	C	snp	MODIFIER	intron_variant	OsSCP32			10	8	0.9	0.0	-0.9	0.55	0.675	p99
+6	4368039	G	A	snp	MODIFIER	intron_variant	gene:Os06g0186500			8	10	1.0	0.1	-0.9	0.55	0.675	p99
+6	4374084	T	C	snp	MODIFIER	intron_variant	gene:Os06g0186600			9	10	1.0	0.1	-0.9	0.5667	0.6778	p99
+6	4427340	C	A	snp	MODIFIER	upstream_gene_variant	RSZ21A			9	10	1.0	0.1	-0.9	0.5667	0.6778	p99
+6	4516599	A	G	snp	MODIFIER	intergenic_region				10	10	0.9	0.0	-0.9	0.5	0.7	p99
+6	4534312	C	A	snp	MODIFIER	intron_variant	gene:Os06g0189600			5	10	1.0	0.1	-0.9	0.6	0.8	p99
+6	4544063	C	T	snp	MODIFIER	intergenic_region				10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+6	4552161	A	C	snp	MODIFIER	intergenic_region				12	10	1.0	0.1	-0.9	0.5	0.65	p99
+6	4870390	C	T	snp	MODIFIER	downstream_gene_variant	OsDjC53			12	10	1.0	0.1	-0.9	0.5	0.65	p99
+6	4873211	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0195900			10	9	0.9	0.0	-0.9	0.5667	0.6778	p99
+6	4885530	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0196200			4	10	1.0	0.1	-0.9	0.65	0.8	p99
+8	21234362	AC	A	indel	MODIFIER	5_prime_UTR_variant	gene:Os08g0437050			10	7	0.9	0.0	-0.9	0.5571	0.7	p99
+9	5137661	C	T	snp	MODIFIER	upstream_gene_variant	B1008E06.22-2			5	10	1.0	0.1	-0.9	0.6	0.8	p99
+9	9475585	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os09g0323500			10	5	0.9	0.0	-0.9	0.6	0.8	p99
+9	9839109	AGGG	AGGGG	indel	MODIFIER	downstream_gene_variant	gene:Os09g0330200			12	10	1.0	0.1	-0.9	0.5	0.65	p99
+9	9849612	G	A	snp	MODIFIER	intergenic_region				10	13	0.9	0.0	-0.9	0.4923	0.6462	p99
+9	9933091	C	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0332100			10	5	0.9	0.0	-0.9	0.6	0.8	p99
+9	11113401	A	T	snp	MODIFIER	intergenic_region				4	10	1.0	0.1	-0.9	0.65	0.8	p99
+11	26544560	T	C	snp	MODIFIER	intron_variant	OsDjC78			10	8	0.9	0.0	-0.9	0.55	0.675	p99
+11	27486164	C	CGCCCTGAAGAA	indel	MODIFIER	upstream_gene_variant	OsGPAT3			4	10	1.0	0.1	-0.9	0.65	0.8	p99
+12	4445324	C	T	snp	MODIFIER	intergenic_region				10	4	0.1	1.0	0.9	0.65	0.8	p99
+12	22786627	GTTTTCACTTTT	GTTTTCACTTTTCACTTTT	indel	MODIFIER	upstream_gene_variant	gene:Os12g0558400			10	5	0.1	1.0	0.9	0.6	0.8	p99
+6	4440985	T	A	snp	MODIFIER	intron_variant	gene:Os06g0187950			19	5	0.8947	0.0	-0.8947	0.5368	0.7368	p99
+1	23899332	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os01g0606400			7	9	1.0	0.1111	-0.8889	0.6032	0.746	p99
+1	24550133	G	C	snp	MODIFIER	intron_variant	gene:Os01g0617600			4	9	1.0	0.1111	-0.8889	0.6667	0.7778	p99
+1	25967424	CAG	CAGAG	indel	MODIFIER	intergenic_region				9	12	0.8889	0.0	-0.8889	0.5278	0.6667	p99
+2	21789772	C	T	snp	MODIFIER	intron_variant	Oscyp71Z6			9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+3	11575139	A	G	snp	MODIFIER	intergenic_region				9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+4	4599	T	C	snp	MODIFIER	intergenic_region				9	7	0.1111	1.0	0.8889	0.6032	0.746	p99
+4	650690	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os04g0111250			9	9	0.0	0.8889	0.8889	0.5556	0.6667	p99
+4	2445036	T	TCG	indel	MODIFIER	intron_variant	gene:Os04g0136900			9	6	0.1111	1.0	0.8889	0.5556	0.7222	p99
+4	2919180	G	T	snp	MODIFIER	intergenic_region				9	4	0.1111	1.0	0.8889	0.6667	0.7778	p99
+4	3652779	A	G	snp	MODIFIER	intergenic_region				4	9	0.0	0.8889	0.8889	0.6667	0.7778	p99
+4	3834707	G	A	snp	MODIFIER	intergenic_region				4	9	0.0	0.8889	0.8889	0.6667	0.7778	p99
+4	5824937	T	A	snp	MODIFIER	intergenic_region				9	5	0.1111	1.0	0.8889	0.5778	0.7778	p99
+4	6955082	GTTTTTTT	GTTTTTTTT	indel	MODIFIER	intron_variant	gene:Os04g0202200			9	9	0.1111	1.0	0.8889	0.5556	0.6667	p99
+4	22512374	A	G	snp	MODIFIER	intergenic_region				9	4	0.1111	1.0	0.8889	0.6667	0.7778	p99
+4	22638750	T	C	snp	MODIFIER	intergenic_region				5	9	0.0	0.8889	0.8889	0.5778	0.7778	p99
+5	17375518	ATTTTTTTT	ATTTTTTTTT	indel	MODIFIER	intergenic_region				9	5	0.1111	1.0	0.8889	0.5778	0.7778	p99
+6	2553144	A	G	snp	MODIFIER	intron_variant	gene:Os06g0149166			9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+6	2692570	ATTTTTT	ATTTTTTT	indel	MODIFIER	intron_variant	OsPRF2			9	17	0.8889	0.0	-0.8889	0.4902	0.6078	p99
+6	3012149	A	G	snp	MODIFIER	intergenic_region				8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	3292087	AT	ATT	indel	MODIFIER	intron_variant	gene:Os06g0164900			10	9	1.0	0.1111	-0.8889	0.5667	0.6778	p99
+6	3303850	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0165300			4	9	1.0	0.1111	-0.8889	0.6667	0.7778	p99
+6	3309140	A	G	snp	MODIFIER	upstream_gene_variant	OsRLCK198			9	9	1.0	0.1111	-0.8889	0.5556	0.6667	p99
+6	3327861	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0166100			18	8	0.8889	0.0	-0.8889	0.4861	0.6111	p99
+6	3348045	G	C	snp	MODIFIER	upstream_gene_variant	OsIAA20			8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	3402319	A	T	snp	MODIFIER	intergenic_region				5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	3426732	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			9	7	0.8889	0.0	-0.8889	0.6032	0.746	p99
+6	3428198	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			9	9	0.8889	0.0	-0.8889	0.5556	0.6667	p99
+6	3428236	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			9	11	0.8889	0.0	-0.8889	0.5253	0.6869	p99
+6	3436125	A	C	snp	MODIFIER	intergenic_region				14	9	1.0	0.1111	-0.8889	0.4921	0.6349	p99
+6	3455909	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0168700			10	9	1.0	0.1111	-0.8889	0.5667	0.6778	p99
+6	3458379	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168700			8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	3489340	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169600			13	9	1.0	0.1111	-0.8889	0.5128	0.6581	p99
+6	3503309	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169800			6	9	1.0	0.1111	-0.8889	0.5556	0.7222	p99
+6	3508810	C	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0169900			10	9	1.0	0.1111	-0.8889	0.5667	0.6778	p99
+6	3511350	GTTTTTTTT	GTTTTTTT	indel	MODIFIER	downstream_gene_variant	Os06t0170000-00-E1			5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	3553098	A	G	snp	MODIFIER	intergenic_region				9	9	0.8889	0.0	-0.8889	0.5556	0.6667	p99
+6	3581613	G	C	snp	MODIFIER	intergenic_region				8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	3592960	T	G	snp	MODIFIER	intron_variant	gene:Os06g0171600			9	8	0.8889	0.0	-0.8889	0.5417	0.6667	p99
+6	3595186	T	A	snp	MODIFIER	intron_variant	gene:Os06g0171600			14	9	1.0	0.1111	-0.8889	0.4921	0.6349	p99
+6	3671576	A	T	snp	MODIFIER	intergenic_region				8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	3822671	TAAAAAAAA	TAAAAAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os06g0175800			4	9	1.0	0.1111	-0.8889	0.6667	0.7778	p99
+6	4160520	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183700			9	7	0.8889	0.0	-0.8889	0.6032	0.746	p99
+6	4186014	CTTTTT	CTTTT	indel	MODIFIER	intergenic_region				8	9	1.0	0.1111	-0.8889	0.5417	0.6667	p99
+6	4188759	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183900			9	9	1.0	0.1111	-0.8889	0.5556	0.6667	p99
+6	4208977	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184200			9	9	1.0	0.1111	-0.8889	0.5556	0.6667	p99
+6	4233226	C	T	snp	MODIFIER	5_prime_UTR_variant	gene:Os06g0184500			7	9	1.0	0.1111	-0.8889	0.6032	0.746	p99
+6	4233778	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184500			9	15	0.8889	0.0	-0.8889	0.4889	0.6222	p99
+6	4252362	G	T	snp	MODIFIER	intron_variant	OsABCC12			5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	4254757	T	A	snp	MODIFIER	intron_variant	OsABCC12			9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+6	4346770	GAAAAAAAAA	GAAAAAAAAAA	indel	MODIFIER	downstream_gene_variant	OsSCP32			9	7	0.8889	0.0	-0.8889	0.6032	0.746	p99
+6	4351861	T	G	snp	MODIFIER	intron_variant	OsSCP32			9	9	0.8889	0.0	-0.8889	0.5556	0.6667	p99
+6	4359572	C	G	snp	MODIFIER	intergenic_region				9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+6	4359579	AAA	AAAAATAA	indel	MODIFIER	intergenic_region				9	8	0.8889	0.0	-0.8889	0.5417	0.6667	p99
+6	4366640	A	T	snp	MODIFIER	intron_variant	gene:Os06g0186500			11	9	1.0	0.1111	-0.8889	0.5253	0.6869	p99
+6	4374983	T	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+6	4375385	G	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			9	15	0.8889	0.0	-0.8889	0.4889	0.6222	p99
+6	4404877	C	T	snp	MODIFIER	intron_variant	OsUGlcAE5			9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+6	4418088	TTTAATACTT	TTTAATACTTAATACTT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0187500			5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	4428488	C	T	snp	MODIFIER	upstream_gene_variant	RSZ21A			9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+6	4532716	T	C	snp	MODIFIER	intron_variant	gene:Os06g0189600			9	9	0.8889	0.0	-0.8889	0.5556	0.6667	p99
+6	4541006	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0189600			5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	4675609	CTT	C	indel	MODIFIER	intergenic_region				11	9	1.0	0.1111	-0.8889	0.5253	0.6869	p99
+6	4692242	G	A	snp	MODIFIER	intron_variant	OsUBC46			9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+6	4705759	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0193300			9	15	0.8889	0.0	-0.8889	0.4889	0.6222	p99
+6	4727550	ATTTTTTTT	ATTTTTTTTT	indel	MODIFIER	intergenic_region				9	9	1.0	0.1111	-0.8889	0.5556	0.6667	p99
+6	4729033	C	T	snp	MODIFIER	intergenic_region				10	9	1.0	0.1111	-0.8889	0.5667	0.6778	p99
+6	4744717	G	A	snp	MODIFIER	intergenic_region				9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+6	4789325	GA	G	indel	MODIFIER	intergenic_region				15	9	1.0	0.1111	-0.8889	0.4889	0.6222	p99
+6	4792430	GC	G	indel	MODIFIER	intergenic_region				10	9	1.0	0.1111	-0.8889	0.5667	0.6778	p99
+6	4865141	C	T	snp	MODIFIER	intergenic_region				9	9	1.0	0.1111	-0.8889	0.5556	0.6667	p99
+6	4869329	T	C	snp	MODIFIER	intron_variant	OsDjC53			11	9	1.0	0.1111	-0.8889	0.5253	0.6869	p99
+6	5194422	T	A	snp	MODIFIER	intergenic_region				5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+6	11251082	A	G	snp	MODIFIER	intergenic_region				9	5	0.1111	1.0	0.8889	0.5778	0.7778	p99
+6	20835219	C	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0549900			4	9	0.0	0.8889	0.8889	0.6667	0.7778	p99
+7	3149568	CAAAAAAAAAAA	CAAAAAAAAAA	indel	MODIFIER	downstream_gene_variant	gene:Os07g0158800			5	9	1.0	0.1111	-0.8889	0.5778	0.7778	p99
+8	9842466	C	A	snp	MODIFIER	intergenic_region				9	9	0.0	0.8889	0.8889	0.5556	0.6667	p99
+8	20753479	T	C	snp	MODIFIER	intergenic_region				9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+8	21235250	C	T	snp	MODIFIER	5_prime_UTR_variant	gene:Os08g0437050			9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+9	9340462	C	G	snp	MODIFIER	intergenic_region				4	9	1.0	0.1111	-0.8889	0.6667	0.7778	p99
+9	9425449	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os09g0322600			9	4	0.8889	0.0	-0.8889	0.6667	0.7778	p99
+9	9789969	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os09g0329200			9	5	0.8889	0.0	-0.8889	0.5778	0.7778	p99
+9	9960948	T	A	snp	MODIFIER	intergenic_region				9	4	0.8889	0.0	-0.8889	0.6667	0.7778	p99
+10	12600324	G	A	snp	MODIFIER	intergenic_region				8	9	0.0	0.8889	0.8889	0.5417	0.6667	p99
+11	17713148	G	T	snp	MODIFIER	intergenic_region				9	6	0.8889	0.0	-0.8889	0.5556	0.7222	p99
+11	25906152	G	T	snp	MODIFIER	intergenic_region				9	4	0.8889	0.0	-0.8889	0.6667	0.7778	p99
+4	1969729	G	A	snp	MODIFIER	intron_variant	gene:Os04g0131800			17	5	0.1176	1.0	0.8824	0.5882	0.7059	p99
+4	20934701	T	C	snp	MODIFIER	downstream_gene_variant	OsAsr2			17	5	0.1176	1.0	0.8824	0.5882	0.7059	p99
+5	26761784	G	T	snp	MODIFIER	downstream_gene_variant	gene:Os05g0538900			17	10	0.8824	0.0	-0.8824	0.4882	0.6235	p99
+6	4208602	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184200			17	6	0.8824	0.0	-0.8824	0.5392	0.7059	p99
+6	4494460	G	A	snp	MODIFIER	upstream_gene_variant	OsGLR4.4			17	10	0.8824	0.0	-0.8824	0.4882	0.6235	p99
+1	23472449	G	C	snp	MODIFIER	intergenic_region				7	8	1.0	0.125	-0.875	0.6071	0.7321	p99
+1	23737471	C	T	snp	MODIFIER	intergenic_region				8	10	0.875	0.0	-0.875	0.55	0.675	p99
+1	24768632	C	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os01g0621400			8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+1	25967419	G	A	snp	MODIFIER	intergenic_region				8	12	0.875	0.0	-0.875	0.5417	0.6667	p99
+1	26341397	G	A	snp	MODIFIER	intergenic_region				4	16	1.0	0.125	-0.875	0.625	0.75	p99
+1	27162643	G	A	snp	MODIFIER	intergenic_region				9	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+1	38780494	G	A	snp	MODIFIER	intergenic_region				6	8	1.0	0.125	-0.875	0.5833	0.75	p99
+2	20397039	T	G	snp	MODIFIER	intergenic_region				8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+2	20405737	C	T	snp	MODIFIER	intergenic_region				6	8	1.0	0.125	-0.875	0.5833	0.75	p99
+2	21811958	A	AGGAATTT	indel	MODIFIER	intron_variant	Oscyp71Z7			8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+2	21861256	T	A	snp	MODIFIER	intron_variant	OsKS5			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+2	22064214	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os02g0575000			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+4	467291	C	T	snp	MODIFIER	downstream_gene_variant	ADC2			8	4	0.125	1.0	0.875	0.625	0.875	p99
+4	886714	TAAAAAA	TAAAAAAA	indel	MODIFIER	downstream_gene_variant	gene:Os04g0114801			6	8	0.0	0.875	0.875	0.5833	0.75	p99
+4	993283	T	C	snp	MODIFIER	intergenic_region				7	8	0.0	0.875	0.875	0.6071	0.7321	p99
+4	2444732	G	A	snp	MODIFIER	intron_variant	gene:Os04g0136900			5	8	0.0	0.875	0.875	0.625	0.75	p99
+4	2525116	T	C	snp	MODIFIER	intergenic_region				8	8	0.0	0.875	0.875	0.5	0.75	p99
+4	2868689	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os04g0142100			8	4	0.125	1.0	0.875	0.625	0.875	p99
+4	2939395	T	A	snp	MODIFIER	intergenic_region				6	8	0.0	0.875	0.875	0.5833	0.75	p99
+4	3840822	G	A	snp	MODIFIER	intergenic_region				6	8	0.0	0.875	0.875	0.5833	0.75	p99
+4	3954009	G	A	snp	MODIFIER	intergenic_region				8	5	0.125	1.0	0.875	0.625	0.75	p99
+4	4270755	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os04g0161850			8	4	0.125	1.0	0.875	0.625	0.875	p99
+4	14366919	A	C	snp	MODIFIER	intergenic_region				11	8	0.0	0.875	0.875	0.5455	0.6932	p99
+4	22606020	G	A	snp	MODIFIER	intergenic_region				5	8	0.0	0.875	0.875	0.625	0.75	p99
+4	23754418	G	C	snp	MODIFIER	upstream_gene_variant	Os4bglu12			8	8	0.125	1.0	0.875	0.5	0.75	p99
+4	29951973	A	T	snp	MODIFIER	intergenic_region				8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+5	1787421	ATT	ATTT	indel	MODIFIER	intron_variant	gene:Os05g0130400			6	8	0.0	0.875	0.875	0.5833	0.75	p99
+5	26962099	TAAAAAAAAA	TAAAAAAAA	indel	MODIFIER	downstream_gene_variant	gene:Os05g0543200			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+5	29249465	T	A	snp	MODIFIER	upstream_gene_variant	OsPP2C52			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+6	1404132	T	A	snp	MODIFIER	downstream_gene_variant	OsSTA166			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+6	2896774	A	G	snp	MODIFIER	downstream_gene_variant	OsGELP77			13	8	1.0	0.125	-0.875	0.5192	0.6731	p99
+6	3119745	A	G	snp	MODIFIER	intergenic_region				9	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	3173548	C	A	snp	MODIFIER	intergenic_region				14	8	1.0	0.125	-0.875	0.5357	0.6607	p99
+6	3319074	T	C	snp	MODIFIER	downstream_gene_variant	OsFbox298			10	8	1.0	0.125	-0.875	0.55	0.675	p99
+6	3319151	A	G	snp	MODIFIER	3_prime_UTR_variant	OsFbox298			5	8	1.0	0.125	-0.875	0.625	0.75	p99
+6	3342898	GAAAA	GAAA	indel	MODIFIER	intron_variant	OsIAA20			8	4	0.875	0.0	-0.875	0.625	0.875	p99
+6	3378593	G	A	snp	MODIFIER	intron_variant	gene:Os06g0167100			11	8	1.0	0.125	-0.875	0.5455	0.6932	p99
+6	3405834	G	A	snp	MODIFIER	intron_variant	gene:Os06g0167400			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+6	3408087	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167400			8	9	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	3442625	T	C	snp	MODIFIER	intron_variant	gene:Os06g0168400			15	16	1.0	0.125	-0.875	0.475	0.6125	p99
+6	3539532	G	C	snp	MODIFIER	intron_variant	OsC3H40			8	9	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	3581282	T	G	snp	MODIFIER	intergenic_region				8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+6	3581988	A	T	snp	MODIFIER	intergenic_region				5	8	1.0	0.125	-0.875	0.625	0.75	p99
+6	3605587	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0171800			9	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	4186792	C	T	snp	MODIFIER	intergenic_region				8	12	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	4236226	G	T	snp	MODIFIER	intergenic_region				8	13	0.875	0.0	-0.875	0.5192	0.6731	p99
+6	4266717	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0184866			8	14	0.875	0.0	-0.875	0.5357	0.6607	p99
+6	4266748	GA	GAAATA	indel	MODIFIER	3_prime_UTR_variant	gene:Os06g0184866			8	15	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	4284672	A	T	snp	MODIFIER	intergenic_region				12	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	4346651	C	A	snp	MODIFIER	downstream_gene_variant	OsSCP32			11	8	1.0	0.125	-0.875	0.5455	0.6932	p99
+6	4348879	A	G	snp	MODIFIER	intron_variant	OsSCP32			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+6	4363284	C	A	snp	MODIFIER	intron_variant	gene:Os06g0186500			9	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	4363571	ACAATGG	ACAATGGTCAATGG	indel	MODIFIER	intron_variant	gene:Os06g0186500			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+6	4371044	A	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			5	8	1.0	0.125	-0.875	0.625	0.75	p99
+6	4394842	T	C	snp	MODIFIER	intron_variant	OsORC1			8	16	0.875	0.0	-0.875	0.5	0.625	p99
+6	4409547	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187300			16	8	0.875	0.0	-0.875	0.5	0.625	p99
+6	4412947	T	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0187300			16	19	0.875	0.0	-0.875	0.4441	0.5592	p99
+6	4421181	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187500			8	10	0.875	0.0	-0.875	0.55	0.675	p99
+6	4429996	T	A	snp	MODIFIER	intron_variant	RSZ21A			21	16	1.0	0.125	-0.875	0.4345	0.5565	p99
+6	4430858	T	G	snp	MODIFIER	intron_variant	RSZ21A			6	8	1.0	0.125	-0.875	0.5833	0.75	p99
+6	4526791	T	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0189200			4	8	1.0	0.125	-0.875	0.625	0.875	p99
+6	4532671	T	G	snp	MODIFIER	intron_variant	gene:Os06g0189600			8	11	0.875	0.0	-0.875	0.5455	0.6932	p99
+6	4532867	ATTATGAAACAGAGGTTATGAAACAGAGGT	ATTATGAAACAGAGGT	indel	MODIFIER	intron_variant	gene:Os06g0189600			8	9	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	4533399	T	A	snp	MODIFIER	intron_variant	gene:Os06g0189600			16	8	1.0	0.125	-0.875	0.5	0.625	p99
+6	4537210	T	C	snp	MODIFIER	intron_variant	gene:Os06g0189600			5	8	1.0	0.125	-0.875	0.625	0.75	p99
+6	4674247	A	T	snp	MODIFIER	intergenic_region				16	12	0.875	0.0	-0.875	0.4583	0.6042	p99
+6	4707609	GGAGAGAGAGAGA	GGAGAGAGAGA	indel	MODIFIER	intergenic_region				8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+6	4808192	A	G	snp	MODIFIER	intergenic_region				8	14	0.875	0.0	-0.875	0.5357	0.6607	p99
+6	4811315	T	A	snp	MODIFIER	intergenic_region				16	9	0.875	0.0	-0.875	0.5139	0.6528	p99
+6	4815368	C	T	snp	MODIFIER	intergenic_region				8	5	0.875	0.0	-0.875	0.625	0.75	p99
+6	4866242	A	G	snp	MODIFIER	upstream_gene_variant	OsDjC53			15	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	4871114	CAA	CA	indel	MODIFIER	3_prime_UTR_variant	gene:Os06g0195900			15	8	1.0	0.125	-0.875	0.5417	0.6667	p99
+6	5179208	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0202700			8	9	0.875	0.0	-0.875	0.5417	0.6667	p99
+6	10278959	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0286146			8	7	0.125	1.0	0.875	0.6071	0.7321	p99
+6	20560184	C	T	snp	MODIFIER	intergenic_region				8	4	0.125	1.0	0.875	0.625	0.875	p99
+6	20857890	G	A	snp	MODIFIER	intergenic_region				5	8	0.0	0.875	0.875	0.625	0.75	p99
+7	19393292	A	G	snp	MODIFIER	intergenic_region				8	4	0.125	1.0	0.875	0.625	0.875	p99
+8	14596521	C	T	snp	MODIFIER	intergenic_region				4	16	0.0	0.875	0.875	0.625	0.75	p99
+8	21017990	T	C	snp	MODIFIER	downstream_gene_variant	P0431A03.19-1			8	8	0.875	0.0	-0.875	0.5	0.75	p99
+8	28039348	G	T	snp	MODIFIER	intergenic_region				8	7	0.125	1.0	0.875	0.6071	0.7321	p99
+9	9312255	GCCCCCCCC	GCCCCCCC	indel	MODIFIER	intergenic_region				4	8	1.0	0.125	-0.875	0.625	0.875	p99
+9	9495812	C	T	snp	MODIFIER	upstream_gene_variant	OsOLE4			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+9	9525000	CCTAGAGCTAGAAGCTA	CCTA	indel	MODIFIER	downstream_gene_variant	OsFbox475			8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+9	9529647	T	C	snp	MODIFIER	intergenic_region				8	6	0.875	0.0	-0.875	0.5833	0.75	p99
+9	9656784	A	C	snp	MODIFIER	intron_variant	gene:Os09g0327400			8	12	0.875	0.0	-0.875	0.5417	0.6667	p99
+9	9931844	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0332100			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+9	9936960	C	T	snp	MODIFIER	intergenic_region				8	4	0.875	0.0	-0.875	0.625	0.875	p99
+9	9960957	GAA	GA	indel	MODIFIER	intergenic_region				8	5	0.875	0.0	-0.875	0.625	0.75	p99
+9	13158458	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os09g0385900			8	5	0.125	1.0	0.875	0.625	0.75	p99
+10	13142031	T	A	snp	MODIFIER	upstream_gene_variant	OsGELP106			8	4	0.125	1.0	0.875	0.625	0.875	p99
+11	279851	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os11g0106100			8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+11	338979	G	A	snp	MODIFIER	intergenic_region				8	7	0.875	0.0	-0.875	0.6071	0.7321	p99
+11	3153644	C	T	snp	MODIFIER	intron_variant	gene:Os11g0164900			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+11	23970559	C	T	snp	MODIFIER	intron_variant	gene:Os11g0616100			8	5	0.875	0.0	-0.875	0.625	0.75	p99
+11	26039561	A	T	snp	MODIFIER	intergenic_region				8	5	0.875	0.0	-0.875	0.625	0.75	p99
+11	26524006	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os11g0661000			4	8	1.0	0.125	-0.875	0.625	0.875	p99
+11	28643408	C	T	snp	MODIFIER	intergenic_region				8	5	0.875	0.0	-0.875	0.625	0.75	p99
+11	28658956	G	A	snp	MODIFIER	intergenic_region				13	8	1.0	0.125	-0.875	0.5192	0.6731	p99
+6	3315596	T	A	snp	MODIFIER	downstream_gene_variant	ROMT-16			14	17	0.9286	0.0588	-0.8697	0.4664	0.6092	p99
+6	4242338	T	G	snp	MODIFIER	intergenic_region				13	18	0.9231	0.0556	-0.8675	0.4573	0.5897	p99
+6	4389268	A	G	snp	MODIFIER	intron_variant	gene:Os06g0186900			13	18	0.9231	0.0556	-0.8675	0.4573	0.5897	p99
+6	4737440	G	A	snp	MODIFIER	intergenic_region				18	13	0.9444	0.0769	-0.8675	0.4573	0.5897	p99
+1	23358307	ATTT	ATT	indel	MODIFIER	intron_variant	OsFbox023			15	7	0.8667	0.0	-0.8667	0.5238	0.6667	p99
+4	327047	G	A	snp	MODIFIER	3_prime_UTR_variant	gene:Os04g0105000			15	6	0.1333	1.0	0.8667	0.5667	0.7	p99
+6	3433508	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168000			7	15	1.0	0.1333	-0.8667	0.5238	0.6667	p99
+6	3443792	T	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168400			15	9	0.8667	0.0	-0.8667	0.4889	0.6222	p99
+6	3550349	C	T	snp	MODIFIER	intergenic_region				15	8	0.8667	0.0	-0.8667	0.5417	0.6667	p99
+6	3588062	TTT	TTTTCTT	indel	MODIFIER	3_prime_UTR_variant	gene:Os06g0171500			15	11	0.8667	0.0	-0.8667	0.4848	0.6182	p99
+6	4374875	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			15	5	0.8667	0.0	-0.8667	0.6	0.7333	p99
+6	4500338	C	T	snp	MODIFIER	intergenic_region				14	15	1.0	0.1333	-0.8667	0.4524	0.5905	p99
+6	4563445	G	A	snp	MODIFIER	intergenic_region				15	12	0.8667	0.0	-0.8667	0.4833	0.6167	p99
+9	9175397	G	T	snp	MODIFIER	intergenic_region				15	11	0.8667	0.0	-0.8667	0.4848	0.6182	p99
+6	4799302	G	A	snp	MODIFIER	intron_variant	SUS2			16	14	0.9375	0.0714	-0.8661	0.4643	0.5893	p99
+6	3914854	C	T	snp	MODIFIER	intergenic_region				12	18	0.9167	0.0556	-0.8611	0.4722	0.5833	p99
+6	2692577	A	T	snp	MODIFIER	intron_variant	OsPRF2			12	17	0.9167	0.0588	-0.8578	0.4657	0.6225	p99
+6	4487151	A	C	snp	MODIFIER	intron_variant	OsGLR4.3			12	17	0.9167	0.0588	-0.8578	0.4657	0.6225	p99
+1	23739051	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os01g0603000			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+1	23746787	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os01g0603100			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+1	24262791	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os01g0612350			7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+1	24694443	G	A	snp	MODIFIER	intron_variant	gene:Os01g0619800			4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+1	24702957	G	A	snp	MODIFIER	downstream_gene_variant	OsWD40-19			14	5	0.8571	0.0	-0.8571	0.5857	0.7286	p99
+1	25140478	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os01g0629500			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+1	25307016	G	A	snp	MODIFIER	intergenic_region				4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+1	25485013	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os01g0635800			6	14	1.0	0.1429	-0.8571	0.5476	0.7143	p99
+1	29030021	T	A	snp	MODIFIER	intergenic_region				7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+1	39413556	T	C	snp	MODIFIER	downstream_gene_variant	OsEXO70FX14			5	7	1.0	0.1429	-0.8571	0.6571	0.8571	p99
+2	2999031	C	A	snp	MODIFIER	intron_variant	gene:Os02g0154600			4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+2	20078461	C	T	snp	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+2	20546015	G	A	snp	MODIFIER	intergenic_region				7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+2	21823225	A	G	snp	MODIFIER	intergenic_region				7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+2	24712960	T	C	snp	MODIFIER	intron_variant	OsSET10			7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+4	283445	T	C	snp	MODIFIER	intergenic_region				7	4	0.1429	1.0	0.8571	0.7143	0.8571	p99
+4	389692	T	A	snp	MODIFIER	intergenic_region				14	7	0.0	0.8571	0.8571	0.5714	0.6429	p99
+4	439513	T	G	snp	MODIFIER	intergenic_region				14	9	0.1429	1.0	0.8571	0.4921	0.6349	p99
+4	1751516	C	T	snp	MODIFIER	5_prime_UTR_variant	gene:Os04g0127750			7	6	0.1429	1.0	0.8571	0.5714	0.7143	p99
+4	1752518	T	A	snp	MODIFIER	5_prime_UTR_variant	gene:Os04g0127750			14	6	0.1429	1.0	0.8571	0.5476	0.7143	p99
+4	2015665	A	G	snp	MODIFIER	intergenic_region				7	7	0.0	0.8571	0.8571	0.5714	0.7143	p99
+4	2073915	A	G	snp	MODIFIER	intergenic_region				12	7	0.0	0.8571	0.8571	0.5476	0.6905	p99
+4	2388078	C	T	snp	MODIFIER	intergenic_region				7	5	0.1429	1.0	0.8571	0.6571	0.8571	p99
+4	2411227	C	T	snp	MODIFIER	intergenic_region				14	5	0.1429	1.0	0.8571	0.5857	0.7286	p99
+4	3307346	C	A	snp	MODIFIER	intergenic_region				7	4	0.1429	1.0	0.8571	0.7143	0.8571	p99
+4	3750894	A	T	snp	MODIFIER	intergenic_region				9	7	0.0	0.8571	0.8571	0.6032	0.746	p99
+4	3940283	T	C	snp	MODIFIER	intergenic_region				7	8	0.1429	1.0	0.8571	0.6071	0.7321	p99
+4	3961060	C	T	snp	MODIFIER	intergenic_region				8	7	0.0	0.8571	0.8571	0.6071	0.7321	p99
+4	4030534	A	G	snp	MODIFIER	intergenic_region				5	7	0.0	0.8571	0.8571	0.6571	0.8571	p99
+4	4150747	A	T	snp	MODIFIER	intergenic_region				5	7	0.0	0.8571	0.8571	0.6571	0.8571	p99
+4	4273567	T	C	snp	MODIFIER	upstream_gene_variant	OsEMF2a			7	8	0.1429	1.0	0.8571	0.6071	0.7321	p99
+4	6409950	GAAAAAA	GAAAAAAA	indel	MODIFIER	intergenic_region				8	7	0.0	0.8571	0.8571	0.6071	0.7321	p99
+4	6955064	C	T	snp	MODIFIER	intron_variant	gene:Os04g0202200			7	8	0.1429	1.0	0.8571	0.6071	0.7321	p99
+4	7039346	C	T	snp	MODIFIER	3_prime_UTR_variant	gene:Os04g0204200			7	5	0.1429	1.0	0.8571	0.6571	0.8571	p99
+4	17031471	C	A	snp	MODIFIER	intergenic_region				6	7	0.0	0.8571	0.8571	0.5714	0.7143	p99
+4	19982753	A	G	snp	MODIFIER	intergenic_region				7	4	0.1429	1.0	0.8571	0.7143	0.8571	p99
+4	20696272	A	C	snp	MODIFIER	intergenic_region				4	7	0.0	0.8571	0.8571	0.7143	0.8571	p99
+4	22466879	ATTTTTTTTTTTT	ATTTTTTTTTT	indel	MODIFIER	3_prime_UTR_variant	gene:Os04g0450900			14	4	0.1429	1.0	0.8571	0.6429	0.7857	p99
+4	22485617	A	G	snp	MODIFIER	intergenic_region				5	7	0.0	0.8571	0.8571	0.6571	0.8571	p99
+4	22547929	G	A	snp	MODIFIER	upstream_gene_variant	OsCRY1b			5	7	0.0	0.8571	0.8571	0.6571	0.8571	p99
+5	7867148	T	G	snp	MODIFIER	intergenic_region				7	5	0.1429	1.0	0.8571	0.6571	0.8571	p99
+6	2495803	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0147600			8	7	1.0	0.1429	-0.8571	0.6071	0.7321	p99
+6	2632094	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0151025			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	3309686	CAAAA	CAAAAAA	indel	MODIFIER	upstream_gene_variant	OsDREB1D			7	12	0.8571	0.0	-0.8571	0.5476	0.6905	p99
+6	3320400	ATTATATAGT	AT	indel	MODIFIER	intron_variant	OsFbox298			14	11	0.8571	0.0	-0.8571	0.4935	0.6234	p99
+6	3320546	T	G	snp	MODIFIER	intron_variant	OsFbox298			5	14	1.0	0.1429	-0.8571	0.5857	0.7286	p99
+6	3334998	T	A	snp	MODIFIER	intergenic_region				7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	3355200	CA	CAA	indel	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	3375589	CTTTTTTT	CTTTTTT	indel	MODIFIER	upstream_gene_variant	gene:Os06g0167100			14	8	0.8571	0.0	-0.8571	0.5357	0.6607	p99
+6	3392229	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0167150			7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	3402641	A	G	snp	MODIFIER	intergenic_region				7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	3418900	ATTTTT	ATTTTTT	indel	MODIFIER	downstream_gene_variant	P0680A03.27-1			14	6	0.8571	0.0	-0.8571	0.5476	0.7143	p99
+6	3430763	T	A	snp	MODIFIER	intron_variant	gene:Os06g0168000			10	14	1.0	0.1429	-0.8571	0.5	0.6429	p99
+6	3458265	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168700			9	7	1.0	0.1429	-0.8571	0.6032	0.746	p99
+6	3552962	T	A	snp	MODIFIER	intergenic_region				14	9	0.8571	0.0	-0.8571	0.4921	0.6349	p99
+6	3581495	A	C	snp	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	3590337	A	G	snp	MODIFIER	intron_variant	gene:Os06g0171600			14	7	1.0	0.1429	-0.8571	0.5714	0.6429	p99
+6	3590969	C	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			14	13	0.8571	0.0	-0.8571	0.4835	0.6264	p99
+6	3591730	C	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			11	7	1.0	0.1429	-0.8571	0.5325	0.6753	p99
+6	3593726	C	G	snp	MODIFIER	intron_variant	gene:Os06g0171600			13	7	1.0	0.1429	-0.8571	0.5495	0.6923	p99
+6	3745228	C	A	snp	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	3749869	C	T	snp	MODIFIER	intergenic_region				7	8	0.8571	0.0	-0.8571	0.6071	0.7321	p99
+6	3927010	TAAAAAAAAAAAA	TAAAAAAAAAAA	indel	MODIFIER	intron_variant	gene:Os06g0179000			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	3973694	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0180100			14	7	0.8571	0.0	-0.8571	0.5714	0.6429	p99
+6	4155556	T	G	snp	MODIFIER	intergenic_region				7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4161010	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183700			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	4166074	A	G	snp	MODIFIER	intron_variant	gene:Os06g0183700			14	12	0.8571	0.0	-0.8571	0.4762	0.5952	p99
+6	4184330	C	A	snp	MODIFIER	intergenic_region				7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4185297	A	G	snp	MODIFIER	intergenic_region				7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+6	4203852	G	A	snp	MODIFIER	upstream_gene_variant	DPL2			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4219559	A	G	snp	MODIFIER	upstream_gene_variant	BIP110			8	7	1.0	0.1429	-0.8571	0.6071	0.7321	p99
+6	4220179	T	C	snp	MODIFIER	upstream_gene_variant	BIP110			8	7	1.0	0.1429	-0.8571	0.6071	0.7321	p99
+6	4229015	A	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0184500			7	5	0.8571	0.0	-0.8571	0.6571	0.8571	p99
+6	4236598	AACCACCAC	AACCAC	indel	MODIFIER	intergenic_region				7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4237266	CAAAAAAA	CAAAAAAAA	indel	MODIFIER	intergenic_region				14	6	0.8571	0.0	-0.8571	0.5476	0.7143	p99
+6	4241763	TACCA	TACCAACCA	indel	MODIFIER	intergenic_region				4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+6	4242933	ACCC	ACC	indel	MODIFIER	intergenic_region				14	11	0.8571	0.0	-0.8571	0.4935	0.6234	p99
+6	4243452	T	C	snp	MODIFIER	intergenic_region				7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+6	4256229	T	C	snp	MODIFIER	intron_variant	OsABCC12			10	7	1.0	0.1429	-0.8571	0.5571	0.7	p99
+6	4256237	T	TTG	indel	MODIFIER	intron_variant	OsABCC12			9	7	1.0	0.1429	-0.8571	0.6032	0.746	p99
+6	4256563	C	T	snp	MODIFIER	intron_variant	OsABCC12			7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4260784	T	C	snp	MODIFIER	intron_variant	gene:Os06g0184733			7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4266319	G	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0184866			7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4309976	ATTTT	ATTT	indel	MODIFIER	intergenic_region				7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+6	4310100	C	A	snp	MODIFIER	intergenic_region				7	10	0.8571	0.0	-0.8571	0.5571	0.7	p99
+6	4323059	T	C	snp	MODIFIER	intron_variant	OsGpx4			4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+6	4335290	CTACTTAGTTAT	CT	indel	MODIFIER	upstream_gene_variant	gene:Os06g0186100			7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4367522	A	C	snp	MODIFIER	intron_variant	gene:Os06g0186500			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	4370798	CT	CTAGTAATATTTGTT	indel	MODIFIER	3_prime_UTR_variant	gene:Os06g0186500			7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4375013	A	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			14	9	0.8571	0.0	-0.8571	0.4921	0.6349	p99
+6	4398821	T	C	snp	MODIFIER	intron_variant	OsORC1			6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	4404701	A	G	snp	MODIFIER	intron_variant	OsUGlcAE5			7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4405030	A	G	snp	MODIFIER	intron_variant	OsUGlcAE5			5	7	1.0	0.1429	-0.8571	0.6571	0.8571	p99
+6	4412490	G	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0187300			7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+6	4421814	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0187500			7	12	0.8571	0.0	-0.8571	0.5476	0.6905	p99
+6	4426282	GCC	GC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0187700			7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+6	4427233	C	A	snp	MODIFIER	upstream_gene_variant	RSZ21A			14	12	0.8571	0.0	-0.8571	0.4762	0.5952	p99
+6	4443135	T	C	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0188100			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+6	4500972	A	C	snp	MODIFIER	intergenic_region				4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+6	4677775	AC	ACC	indel	MODIFIER	upstream_gene_variant	gene:Os06g0192800			14	14	0.8571	0.0	-0.8571	0.5	0.6429	p99
+6	4696970	TT	TTCT	indel	MODIFIER	upstream_gene_variant	OsUBC46			5	7	1.0	0.1429	-0.8571	0.6571	0.8571	p99
+6	4742144	GAAAAAAAAA	GAAAAAAAA	indel	MODIFIER	intergenic_region				8	7	1.0	0.1429	-0.8571	0.6071	0.7321	p99
+6	4783782	G	A	snp	MODIFIER	intergenic_region				7	11	0.8571	0.0	-0.8571	0.5325	0.6753	p99
+6	4797999	T	C	snp	MODIFIER	intron_variant	SUS2			11	14	1.0	0.1429	-0.8571	0.4935	0.6234	p99
+6	5048099	TTATATATATATATATATATATATAT	TTATATATATATATATATATATAT	indel	MODIFIER	downstream_gene_variant	gene:Os06g0199400			4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+6	5086710	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0200500			7	8	0.8571	0.0	-0.8571	0.6071	0.7321	p99
+6	5215896	ATTTTTTTT	ATTTTTTTTT	indel	MODIFIER	intron_variant	gene:Os06g0203400			7	8	0.8571	0.0	-0.8571	0.6071	0.7321	p99
+6	20632208	C	T	snp	MODIFIER	intergenic_region				7	8	0.1429	1.0	0.8571	0.6071	0.7321	p99
+7	13516482	GCCCCC	GCCCC	indel	MODIFIER	upstream_gene_variant	OsFBX234			7	5	0.8571	0.0	-0.8571	0.6571	0.8571	p99
+8	14890798	C	T	snp	MODIFIER	intergenic_region				4	7	0.0	0.8571	0.8571	0.7143	0.8571	p99
+8	21234396	A	G	snp	MODIFIER	5_prime_UTR_variant	gene:Os08g0437050			14	8	0.8571	0.0	-0.8571	0.5357	0.6607	p99
+9	9247476	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os09g0321000			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+9	9423572	GTC	GTCTC	indel	MODIFIER	5_prime_UTR_variant	gene:Os09g0322600			7	5	0.8571	0.0	-0.8571	0.6571	0.8571	p99
+9	9454129	A	G	snp	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+9	9488888	T	C	snp	MODIFIER	downstream_gene_variant	prx121			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+9	9554745	CAA	CA	indel	MODIFIER	intergenic_region				8	7	1.0	0.1429	-0.8571	0.6071	0.7321	p99
+9	9646682	C	A	snp	MODIFIER	upstream_gene_variant	OsRab11C2			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+9	9646895	A	C	snp	MODIFIER	downstream_gene_variant	P0706E03.7			14	7	0.8571	0.0	-0.8571	0.5714	0.6429	p99
+9	9788070	C	G	snp	MODIFIER	intergenic_region				7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+9	9931713	T	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0332100			7	6	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+9	11769240	T	A	snp	MODIFIER	intergenic_region				7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+10	12027052	A	G	snp	MODIFIER	intergenic_region				7	6	0.1429	1.0	0.8571	0.5714	0.7143	p99
+10	13776885	C	T	snp	MODIFIER	upstream_gene_variant	OsSUT3(t)			7	7	0.0	0.8571	0.8571	0.5714	0.7143	p99
+10	21661294	G	T	snp	MODIFIER	downstream_gene_variant	OsHyPRP14			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+10	22593257	T	C	snp	MODIFIER	downstream_gene_variant	Rir1b			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+10	22593616	C	T	snp	MODIFIER	downstream_gene_variant	Rir1b			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+10	23112181	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os10g0579500			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+11	17715898	A	G	snp	MODIFIER	intergenic_region				4	7	1.0	0.1429	-0.8571	0.7143	0.8571	p99
+11	24906042	C	T	snp	MODIFIER	intergenic_region				6	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+11	25043703	A	T	snp	MODIFIER	downstream_gene_variant	gene:Os11g0635500			7	8	0.8571	0.0	-0.8571	0.6071	0.7321	p99
+11	25159048	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os11g0637100			7	8	0.8571	0.0	-0.8571	0.6071	0.7321	p99
+11	25210125	C	T	snp	MODIFIER	intergenic_region				7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+11	25266037	G	T	snp	MODIFIER	upstream_gene_variant	Pi-kh			7	5	0.8571	0.0	-0.8571	0.6571	0.8571	p99
+11	25885919	C	G	snp	MODIFIER	downstream_gene_variant	gene:Os11g0649400			7	7	0.8571	0.0	-0.8571	0.5714	0.7143	p99
+11	26392891	C	T	snp	MODIFIER	intergenic_region				7	7	1.0	0.1429	-0.8571	0.5714	0.7143	p99
+11	26499505	T	C	snp	MODIFIER	intergenic_region				7	9	0.8571	0.0	-0.8571	0.6032	0.746	p99
+11	27586957	TA	T	indel	MODIFIER	intron_variant	gene:Os11g0682000			5	7	1.0	0.1429	-0.8571	0.6571	0.8571	p99
+12	23790599	C	T	snp	MODIFIER	intergenic_region				7	5	0.1429	1.0	0.8571	0.6571	0.8571	p99
+12	24694977	ATTTTTTTT	ATTTTTTT	indel	MODIFIER	intergenic_region				4	7	0.0	0.8571	0.8571	0.7143	0.8571	p99
+12	24741542	GAAAAAAAAA	GAAAAAAAA	indel	MODIFIER	upstream_gene_variant	gene:Os12g0590900			7	4	0.8571	0.0	-0.8571	0.7143	0.8571	p99
+6	4252768	A	C	snp	MODIFIER	intron_variant	OsABCC12			15	13	0.9333	0.0769	-0.8564	0.4564	0.5795	p99
+6	4719182	A	T	snp	MODIFIER	intergenic_region				15	13	0.9333	0.0769	-0.8564	0.4564	0.5795	p99
+6	4257009	G	A	snp	MODIFIER	intron_variant	OsABCC12			16	12	0.9375	0.0833	-0.8542	0.4583	0.6042	p99
+6	3423684	ATGT	ATGTGT	indel	MODIFIER	intergenic_region				14	13	0.9286	0.0769	-0.8516	0.4835	0.6264	p99
+6	3289080	T	C	snp	MODIFIER	intron_variant	gene:Os06g0164900			17	20	1.0	0.15	-0.85	0.4382	0.5735	p99
+6	3542391	C	G	snp	MODIFIER	intergenic_region				15	12	0.9333	0.0833	-0.85	0.4833	0.6167	p99
+6	4222978	T	G	snp	MODIFIER	upstream_gene_variant	gene:Os06g0184400			12	15	0.9167	0.0667	-0.85	0.4833	0.6167	p99
+6	4346265	T	C	snp	MODIFIER	downstream_gene_variant	OsSCP32			15	12	0.9333	0.0833	-0.85	0.4833	0.6167	p99
+6	4546186	A	G	snp	MODIFIER	intergenic_region				20	9	0.85	0.0	-0.85	0.4778	0.6278	p99
+6	4196864	T	C	snp	MODIFIER	intergenic_region				23	15	0.913	0.0667	-0.8464	0.4319	0.5623	p99
+1	24974001	C	A	snp	MODIFIER	intergenic_region				13	11	0.8462	0.0	-0.8462	0.4965	0.6364	p99
+1	26085742	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os01g0647200			13	8	0.8462	0.0	-0.8462	0.5192	0.6731	p99
+2	21660367	C	T	snp	MODIFIER	intergenic_region				7	13	1.0	0.1538	-0.8462	0.5495	0.6923	p99
+6	1380773	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os06g0125600			13	9	0.8462	0.0	-0.8462	0.5128	0.6581	p99
+6	2276709	C	A	snp	MODIFIER	intron_variant	FATB1			9	13	1.0	0.1538	-0.8462	0.5128	0.6581	p99
+6	2764300	C	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0153600			13	7	0.8462	0.0	-0.8462	0.5495	0.6923	p99
+6	3385161	C	T	snp	MODIFIER	intron_variant	gene:Os06g0167100			14	13	1.0	0.1538	-0.8462	0.4835	0.6264	p99
+6	3431501	C	T	snp	MODIFIER	intron_variant	gene:Os06g0168000			13	9	0.8462	0.0	-0.8462	0.5128	0.6581	p99
+6	3475626	G	A	snp	MODIFIER	intron_variant	gene:Os06g0169001			11	13	1.0	0.1538	-0.8462	0.4965	0.6364	p99
+6	3490043	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169600			13	7	0.8462	0.0	-0.8462	0.5495	0.6923	p99
+6	3588834	G	T	snp	MODIFIER	intron_variant	gene:Os06g0171600			13	10	0.8462	0.0	-0.8462	0.4923	0.6462	p99
+6	4167274	T	C	snp	MODIFIER	downstream_gene_variant	CHR702			9	13	1.0	0.1538	-0.8462	0.5128	0.6581	p99
+6	4351110	A	G	snp	MODIFIER	intron_variant	OsSCP32			13	8	0.8462	0.0	-0.8462	0.5192	0.6731	p99
+6	4375751	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os06g0186600			13	9	0.8462	0.0	-0.8462	0.5128	0.6581	p99
+6	4394341	TAG	TAGAG	indel	MODIFIER	intron_variant	OsORC1			13	9	0.8462	0.0	-0.8462	0.5128	0.6581	p99
+6	4398579	T	C	snp	MODIFIER	intron_variant	OsORC1			11	13	1.0	0.1538	-0.8462	0.4965	0.6364	p99
+6	4529651	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0189600			13	6	0.8462	0.0	-0.8462	0.5897	0.6923	p99
+6	4782954	T	C	snp	MODIFIER	intergenic_region				7	13	1.0	0.1538	-0.8462	0.5495	0.6923	p99
+6	4837281	T	TG	indel	MODIFIER	intergenic_region				7	13	1.0	0.1538	-0.8462	0.5495	0.6923	p99
+6	4870556	T	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0195900			13	13	0.9231	0.0769	-0.8462	0.4615	0.6154	p99
+6	4984942	C	A	snp	MODIFIER	intergenic_region				13	6	0.8462	0.0	-0.8462	0.5897	0.6923	p99
+9	9659935	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os09g0327400			13	6	0.8462	0.0	-0.8462	0.5897	0.6923	p99
+9	9942197	A	T	snp	MODIFIER	intergenic_region				13	8	0.8462	0.0	-0.8462	0.5192	0.6731	p99
+9	9956920	G	T	snp	MODIFIER	intergenic_region				13	5	0.8462	0.0	-0.8462	0.5692	0.7692	p99
+11	24661694	A	G	snp	MODIFIER	intergenic_region				13	4	0.8462	0.0	-0.8462	0.6154	0.7692	p99
+11	26346353	A	G	snp	MODIFIER	intergenic_region				13	8	0.8462	0.0	-0.8462	0.5192	0.6731	p99
+6	3588894	CA	CATA	indel	MODIFIER	intron_variant	gene:Os06g0171600			13	12	0.9231	0.0833	-0.8397	0.5064	0.609	p99
+6	4056740	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0181900			13	12	0.9231	0.0833	-0.8397	0.5064	0.609	p99
+6	4219227	C	T	snp	MODIFIER	upstream_gene_variant	BIP110			13	12	0.9231	0.0833	-0.8397	0.5064	0.609	p99
+9	9629045	A	G	snp	MODIFIER	upstream_gene_variant	gene:Os09g0326850			12	13	0.9167	0.0769	-0.8397	0.5064	0.609	p99
+6	4160851	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0183700			14	11	0.9286	0.0909	-0.8377	0.4935	0.6234	p99
+6	4252837	GTT	GTTT	indel	MODIFIER	intron_variant	OsABCC12			16	10	0.9375	0.1	-0.8375	0.4875	0.6375	p99
+1	1040645	A	G	snp	MODIFIER	intergenic_region				9	6	0.0	0.8333	0.8333	0.5556	0.7222	p99
+1	4883478	TAT	TATTCAGAAAAT	indel	MODIFIER	intron_variant	ONAC003			6	9	0.1667	1.0	0.8333	0.5556	0.7222	p99
+1	11085329	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os01g0301500			6	7	0.8333	0.0	-0.8333	0.5714	0.7143	p99
+1	23739187	T	G	snp	MODIFIER	downstream_gene_variant	gene:Os01g0603000			6	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+1	24970050	T	C	snp	MODIFIER	downstream_gene_variant	HSFC1A			6	8	0.8333	0.0	-0.8333	0.5833	0.75	p99
+1	24974818	A	G	snp	MODIFIER	intergenic_region				6	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+1	25029074	T	C	snp	MODIFIER	downstream_gene_variant	gene:Os01g0626900			12	4	0.8333	0.0	-0.8333	0.5833	0.75	p99
+1	25312345	G	A	snp	MODIFIER	intergenic_region				4	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+1	25769667	A	G	snp	MODIFIER	intergenic_region				6	5	0.8333	0.0	-0.8333	0.6333	0.8333	p99
+1	26114328	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os01g0647800			6	6	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+1	26196964	T	A	snp	MODIFIER	intergenic_region				5	6	1.0	0.1667	-0.8333	0.6333	0.8333	p99
+1	38394082	CTTTTTTTTTTTT	CTTTTTTTTTTT	indel	MODIFIER	intergenic_region				5	6	1.0	0.1667	-0.8333	0.6333	0.8333	p99
+1	39522945	A	G	snp	MODIFIER	upstream_gene_variant	PLA2			6	4	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+1	39824545	GTTT	GTT	indel	MODIFIER	upstream_gene_variant	gene:Os01g0913800			7	6	1.0	0.1667	-0.8333	0.5714	0.7143	p99
+2	2469550	G	A	snp	MODIFIER	intergenic_region				4	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+2	3887298	G	C	snp	MODIFIER	intergenic_region				5	6	0.0	0.8333	0.8333	0.6333	0.8333	p99
+2	18763394	C	T	snp	MODIFIER	intergenic_region				6	5	0.8333	0.0	-0.8333	0.6333	0.8333	p99
+2	20587230	A	G	snp	MODIFIER	downstream_gene_variant	OsPUB43			6	8	0.8333	0.0	-0.8333	0.5833	0.75	p99
+2	20652326	T	C	snp	MODIFIER	downstream_gene_variant	RPS10a			6	6	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+2	21852689	C	G	snp	MODIFIER	downstream_gene_variant	OsKS5			5	6	1.0	0.1667	-0.8333	0.6333	0.8333	p99
+2	24664805	G	A	snp	MODIFIER	upstream_gene_variant	gene:Os02g0620000			12	6	0.8333	0.0	-0.8333	0.5833	0.75	p99
+3	11502790	A	C	snp	MODIFIER	intergenic_region				12	5	0.1667	1.0	0.8333	0.5833	0.75	p99
+3	25625119	A	G	snp	MODIFIER	intron_variant	OSJNBa0075A22.22			12	11	0.1667	1.0	0.8333	0.4848	0.6515	p99
+3	26722228	TTATATATA	TTATATA	indel	MODIFIER	3_prime_UTR_variant	gene:Os03g0675500			8	6	0.0	0.8333	0.8333	0.5833	0.75	p99
+4	209369	GTTCT	GTTCTTCT	indel	MODIFIER	intergenic_region				8	6	0.0	0.8333	0.8333	0.5833	0.75	p99
+4	224681	C	T	snp	MODIFIER	upstream_gene_variant	eIF-3m			12	7	0.1667	1.0	0.8333	0.5476	0.6905	p99
+4	279633	T	G	snp	MODIFIER	intergenic_region				12	5	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	463042	T	G	snp	MODIFIER	upstream_gene_variant	ADC2			8	6	0.0	0.8333	0.8333	0.5833	0.75	p99
+4	493125	G	A	snp	MODIFIER	intergenic_region				10	6	0.0	0.8333	0.8333	0.5667	0.7333	p99
+4	688894	C	T	snp	MODIFIER	upstream_gene_variant	PIC22			12	5	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	692202	G	C	snp	MODIFIER	downstream_gene_variant	gene:Os04g0112100			12	4	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	701551	C	T	snp	MODIFIER	intergenic_region				7	6	0.0	0.8333	0.8333	0.5714	0.7143	p99
+4	1710755	A	G	snp	MODIFIER	downstream_gene_variant	OsSub37			6	6	0.0	0.8333	0.8333	0.6667	0.8333	p99
+4	1751963	T	C	snp	MODIFIER	5_prime_UTR_variant	gene:Os04g0127750			8	12	0.0	0.8333	0.8333	0.5417	0.6667	p99
+4	1887280	G	A	snp	MODIFIER	intergenic_region				7	6	0.0	0.8333	0.8333	0.5714	0.7143	p99
+4	2015265	C	T	snp	MODIFIER	intergenic_region				4	6	0.0	0.8333	0.8333	0.6667	0.8333	p99
+4	2043535	T	C	snp	MODIFIER	intergenic_region				9	6	0.0	0.8333	0.8333	0.5556	0.7222	p99
+4	2534020	G	C	snp	MODIFIER	non_coding_transcript_exon_variant	Os04t0137883-00-E1			10	6	0.0	0.8333	0.8333	0.5667	0.7333	p99
+4	2869369	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os04g0142100			6	4	0.1667	1.0	0.8333	0.6667	0.8333	p99
+4	3307453	A	AT	indel	MODIFIER	intergenic_region				12	4	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	3647962	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os04g0153200			6	6	0.1667	1.0	0.8333	0.6667	0.8333	p99
+4	3680975	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os04g0154000			12	6	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	4126505	C	T	snp	MODIFIER	intergenic_region				6	5	0.1667	1.0	0.8333	0.6333	0.8333	p99
+4	4143492	C	T	snp	MODIFIER	intergenic_region				6	6	0.1667	1.0	0.8333	0.6667	0.8333	p99
+4	4154891	CAA	CA	indel	MODIFIER	intergenic_region				6	6	0.0	0.8333	0.8333	0.6667	0.8333	p99
+4	4212098	C	G	snp	MODIFIER	intergenic_region				12	5	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	6660848	C	A	snp	MODIFIER	intergenic_region				7	6	0.0	0.8333	0.8333	0.5714	0.7143	p99
+4	6914620	A	G	snp	MODIFIER	intron_variant	gene:Os04g0201800			12	5	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	6949023	T	TG	indel	MODIFIER	intergenic_region				12	7	0.1667	1.0	0.8333	0.5476	0.6905	p99
+4	7568632	G	A	snp	MODIFIER	intergenic_region				5	12	0.0	0.8333	0.8333	0.5833	0.75	p99
+4	7694622	A	G	snp	MODIFIER	intergenic_region				6	8	0.1667	1.0	0.8333	0.5833	0.75	p99
+4	18766953	A	G	snp	MODIFIER	3_prime_UTR_variant	gene:Os04g0382550			11	6	0.0	0.8333	0.8333	0.5606	0.7424	p99
+4	18776639	GAAAAAAAAAA	GAAAAAAAA	indel	MODIFIER	downstream_gene_variant	gene:Os04g0382700			18	9	0.1667	1.0	0.8333	0.5	0.6111	p99
+4	22511608	ATTTTTTT	ATTTTTT	indel	MODIFIER	intergenic_region				9	6	0.0	0.8333	0.8333	0.5556	0.7222	p99
+4	23462863	T	C	snp	MODIFIER	upstream_gene_variant	OsPFK03			8	12	0.0	0.8333	0.8333	0.5417	0.6667	p99
+5	1970568	C	T	snp	MODIFIER	intron_variant	OsDRM3			6	6	0.0	0.8333	0.8333	0.6667	0.8333	p99
+5	7590548	T	C	snp	MODIFIER	intergenic_region				6	4	0.1667	1.0	0.8333	0.6667	0.8333	p99
+5	12777364	A	T	snp	MODIFIER	intergenic_region				6	5	0.8333	0.0	-0.8333	0.6333	0.8333	p99
+5	16551651	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os05g0350500			6	8	0.8333	0.0	-0.8333	0.5833	0.75	p99
+6	2661504	G	GA	indel	MODIFIER	3_prime_UTR_variant	OsRLCK196			6	13	0.8333	0.0	-0.8333	0.5897	0.6923	p99
+6	2731132	C	G	snp	MODIFIER	upstream_gene_variant	OsCEP10			9	6	1.0	0.1667	-0.8333	0.5556	0.7222	p99
+6	2742692	T	C	snp	MODIFIER	upstream_gene_variant	gene:Os06g0153200			12	8	0.8333	0.0	-0.8333	0.5417	0.6667	p99
+6	3299736	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0165300			5	6	1.0	0.1667	-0.8333	0.6333	0.8333	p99
+6	3304077	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0165300			9	6	1.0	0.1667	-0.8333	0.5556	0.7222	p99
+6	3313198	A	G	snp	MODIFIER	upstream_gene_variant	ROMT-16			8	6	1.0	0.1667	-0.8333	0.5833	0.75	p99
+6	3327509	GTTTTTTTTT	GTTTTTTTT	indel	MODIFIER	3_prime_UTR_variant	gene:Os06g0166100			6	10	0.8333	0.0	-0.8333	0.5667	0.7333	p99
+6	3335046	T	G	snp	MODIFIER	intergenic_region				6	9	0.8333	0.0	-0.8333	0.5556	0.7222	p99
+6	3376441	ATCCCGAGTTCCCGA	ATCCCGA	indel	MODIFIER	upstream_gene_variant	gene:Os06g0167100			12	6	0.8333	0.0	-0.8333	0.5833	0.75	p99
+6	3412572	G	A	snp	MODIFIER	intron_variant	P0680A03.27-1			4	6	1.0	0.1667	-0.8333	0.6667	0.8333	p99
+6	3415395	A	T	snp	MODIFIER	intron_variant	P0680A03.27-1			13	18	1.0	0.1667	-0.8333	0.4573	0.5897	p99
+6	3428350	C	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			6	15	0.8333	0.0	-0.8333	0.5667	0.7	p99
+6	3428457	C	A	snp	MODIFIER	upstream_gene_variant	gene:Os06g0168000			8	12	1.0	0.1667	-0.8333	0.5417	0.6667	p99
+6	3432937	G	A	snp	MODIFIER	intron_variant	gene:Os06g0168000			13	6	1.0	0.1667	-0.8333	0.5897	0.6923	p99
+6	3435129	AA	AAATA	indel	MODIFIER	downstream_gene_variant	gene:Os06g0168000			6	6	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+6	3435131	G	A	snp	MODIFIER	downstream_gene_variant	gene:Os06g0168000			6	6	0.8333	0.0	-0.8333	0.6667	0.8333	p99
+6	3435746	T	C	snp	MODIFIER	intergenic_region				8	12	1.0	0.1667	-0.8333	0.5417	0.6667	p99
+6	3459465	A	C	snp	MODIFIER	downstream_gene_variant	OsRLCK200			12	7	0.8333	0.0	-0.8333	0.5476	0.6905	p99
+6	3463017	T	C	snp	MODIFIER	intron_variant	OsRLCK200			12	12	1.0	0.1667	-0.8333	0.5	0.6667	p99
+6	3476870	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169001			12	6	1.0	0.1667	-0.8333	0.5833	0.75	p99
+6	3477710	A	G	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169001			5	12	1.0	0.1667	-0.8333	0.5833	0.75	p99
+6	3506828	A	T	snp	MODIFIER	upstream_gene_variant	gene:Os06g0169900			10	6	1.0	0.1667	-0.8333	0.5667	0.7333	p99
+6	3510982	C	T	snp	MODIFIER	downstream_gene_variant	gene:Os06g0169900			6	8	0.8333	0.0	-0.8333	0.5833	0.75	p99
+7	300574	GTATATATATATATATATATA	GTATATATATATATATATA	indel	HIGH	splice_donor_variant	gene:Os07g0105200			6	4	0.0	0.75	0.75	0.6667	0.8333	p95
+8	28085435	C	T	snp	HIGH	stop_gained	P0604E01.25	c.139C>T	p.Arg47*	6	5	0.8333	0.2	-0.6333	0.6333	0.8333	p95
+1	24592710	A	C	snp	HIGH	stop_lost	gene:Os01g0618300	c.2821T>G	p.*941Glu	8	4	0.625	0.0	-0.625	0.625	0.875	p95
+1	25071402	CAT	CATAT	indel	HIGH	frameshift_variant	gene:Os01g0627933	c.688_689insAT		8	8	0.75	0.125	-0.625	0.5	0.75	p95
+6	20582067	AG	AGG	indel	HIGH	frameshift_variant	OsPGL10	c.674_675insC		9	7	0.1111	0.7143	0.6032	0.6032	0.746	p95
+2	22116200	TGGGG	TGGGGG	indel	HIGH	frameshift_variant	OsEXO70FX6	c.999_1000insG		9	11	0.7778	0.1818	-0.596	0.5253	0.6869	p95
+1	25527848	A	C	snp	HIGH	stop_lost	CSB	c.1408T>G	p.*470Glu	17	7	0.7059	0.1429	-0.563	0.5294	0.6807	p95
+11	23294218	ATAATCTGTA	ATA	indel	HIGH	frameshift_variant	gene:Os11g0604600	c.976_978del		9	9	0.7778	0.2222	-0.5556	0.5556	0.6667	p95
+4	21289801	C	A	snp	HIGH	stop_gained	OsCslH3	c.1204G>T	p.Gly402*	15	10	0.0667	0.6	0.5333	0.5	0.6333	p95
+11	27796786	TATACTGACACA	TA	indel	HIGH	frameshift_variant	gene:Os11g0686500	c.2704_2713del		10	12	0.7	0.1667	-0.5333	0.5	0.65	p95
+1	25528463	ACCC	ACC	indel	HIGH	frameshift_variant	CSB	c.1037del		9	13	0.6667	0.1538	-0.5128	0.5128	0.6581	p95
+4	27949705	TCC	TCCC	indel	HIGH	frameshift_variant	Pl	c.1721_1722insG		23	9	0.1739	0.6667	0.4928	0.4783	0.6087	p95
+11	28121025	C	T	snp	HIGH	stop_gained	gene:Os11g0691050	c.230G>A	p.Trp77*	9	17	0.6667	0.1765	-0.4902	0.4902	0.6078	p95
+1	30667376	G	C	snp	MODERATE	missense_variant	OsUGT88C3	c.670G>C	p.Val224Leu	4	4	0.25	1.0	0.75	0.75	1.0	p95
+4	3297238	G	T	snp	MODERATE	missense_variant	OSJNBa0057M08.5	c.1125C>A	p.Asp375Glu	10	4	0.0	0.75	0.75	0.65	0.8	p95
+6	3413738	G	A	snp	MODERATE	missense_variant	P0680A03.27-1	c.1058G>A	p.Ser353Asn	4	7	0.75	0.0	-0.75	0.7143	0.8571	p95
+6	4327904	C	A	snp	MODERATE	missense_variant	gene:Os06g0185966	c.1174C>A	p.Gln392Lys	4	5	0.75	0.0	-0.75	0.75	0.8	p95
+6	4687918	A	C	snp	MODERATE	missense_variant	gene:Os06g0192900	c.442A>C	p.Asn148His	4	4	0.75	0.0	-0.75	0.75	1.0	p95
+6	20713384	A	C	snp	MODERATE	missense_variant	gene:Os06g0547500	c.8T>G	p.Leu3Arg	4	5	0.25	1.0	0.75	0.75	0.8	p95
+11	26985695	C	T	snp	MODERATE	missense_variant	gene:Os11g0668650	c.10G>A	p.Asp4Asn	4	9	0.75	0.0	-0.75	0.6667	0.7778	p95
+11	27381332	C	A	snp	MODERATE	missense_variant	gene:Os11g0677425	c.45G>T	p.Leu15Phe	8	4	1.0	0.25	-0.75	0.625	0.875	p95
+11	27487108	T	C	snp	MODERATE	missense_variant	OsGPAT3	c.143T>C	p.Phe48Ser	6	4	1.0	0.25	-0.75	0.6667	0.8333	p95
+5	2648592	C	G	snp	MODERATE	missense_variant	gene:Os05g0146100	c.373G>C	p.Ala125Pro	11	4	0.2727	1.0	0.7273	0.6364	0.8182	p95
+11	25222292	AATGATGATGATGATGA	AATGATGATGATGATGATGA	indel	MODERATE	disruptive_inframe_insertion	gene:Os11g0638200	c.1559_1560insATG		7	9	0.7143	0.0	-0.7143	0.6032	0.746	p95
+9	9946983	T	C	snp	MODERATE	missense_variant	OsABCG46	c.1531A>G	p.Asn511Asp	8	6	0.875	0.1667	-0.7083	0.5833	0.75	p95
+11	26985430	C	T	snp	MODERATE	missense_variant	gene:Os11g0668650	c.275G>A	p.Arg92Lys	6	8	0.8333	0.125	-0.7083	0.5833	0.75	p95
+11	27020390	A	G	snp	MODERATE	missense_variant	gene:Os11g0669100	c.1682A>G	p.Gln561Arg	7	6	0.8571	0.1667	-0.6905	0.5714	0.7143	p95
+7	24725935	C	T	snp	MODERATE	missense_variant	gene:Os07g0603900	c.1334C>T	p.Ala445Val	16	4	0.3125	1.0	0.6875	0.625	0.75	p95
+11	26975191	A	G	snp	MODERATE	missense_variant	gene:Os11g0668300	c.674A>G	p.Tyr225Cys	13	6	0.8462	0.1667	-0.6795	0.5897	0.6923	p95
+5	46089	G	A	snp	MODERATE	missense_variant	gene:Os05g0100500	c.422C>T	p.Ala141Val	5	8	0.2	0.875	0.675	0.625	0.75	p95
+6	3325015	T	G	snp	MODERATE	missense_variant	gene:Os06g0166100	c.1122T>G	p.Ile374Met	5	16	0.8	0.125	-0.675	0.5625	0.7375	p95
+6	3326150	C	T	snp	MODERATE	missense_variant	gene:Os06g0166100	c.2186C>T	p.Pro729Leu	8	5	0.875	0.2	-0.675	0.625	0.75	p95
+1	863960	A	G	snp	MODERATE	missense_variant	gene:Os01g0115950	c.145A>G	p.Lys49Glu	6	4	0.6667	0.0	-0.6667	0.6667	0.8333	p95
+1	23353956	C	A	snp	MODERATE	missense_variant	OsFbox022	c.392C>A	p.Ala131Asp	9	6	1.0	0.3333	-0.6667	0.5556	0.7222	p95
+1	25071906	G	T	snp	MODERATE	missense_variant	gene:Os01g0627933	c.1051G>T	p.Asp351Tyr	12	5	0.6667	0.0	-0.6667	0.5833	0.75	p95
+4	3684083	G	T	snp	MODERATE	missense_variant	gene:Os04g0154000	c.1966G>T	p.Ala656Ser	9	5	0.3333	1.0	0.6667	0.5778	0.7778	p95
+6	3343016	T	A	snp	MODERATE	missense_variant	OsIAA20	c.488A>T	p.Gln163Leu	9	6	1.0	0.3333	-0.6667	0.5556	0.7222	p95
+11	24078581	T	G	snp	MODERATE	missense_variant	gene:Os11g0618500	c.615A>C	p.Lys205Asn	9	6	0.6667	0.0	-0.6667	0.5556	0.7222	p95
+11	24303075	T	A	snp	MODERATE	missense_variant	OsCAD4	c.142T>A	p.Tyr48Asn	6	12	1.0	0.3333	-0.6667	0.5833	0.75	p95
+11	25628661	G	A	snp	MODERATE	missense_variant	gene:Os11g0645800	c.1477G>A	p.Glu493Lys	6	9	1.0	0.3333	-0.6667	0.5556	0.7222	p95
+11	27176058	T	C	snp	MODERATE	missense_variant	gene:Os11g0672600	c.589T>C	p.Trp197Arg	5	6	1.0	0.3333	-0.6667	0.6333	0.8333	p95
+9	9948559	A	C	snp	MODERATE	missense_variant	OsABCG46	c.482T>G	p.Val161Gly	7	5	0.8571	0.2	-0.6571	0.6571	0.8571	p95
+4	1202381	C	T	snp	MODERATE	missense_variant	OsSLPP1	c.326C>T	p.Thr109Ile	8	9	0.125	0.7778	0.6528	0.5417	0.6667	p95
+11	26976886	A	G	snp	MODERATE	missense_variant	gene:Os11g0668300	c.1693A>G	p.Thr565Ala	9	8	0.7778	0.125	-0.6528	0.5417	0.6667	p95
+11	26976349	C	T	snp	MODERATE	missense_variant	gene:Os11g0668300	c.1289C>T	p.Ala430Val	6	11	0.8333	0.1818	-0.6515	0.5606	0.7424	p95
+6	4314223	G	C	snp	MODERATE	missense_variant	gene:Os06g0185700	c.885G>C	p.Arg295Ser	4	10	0.75	0.1	-0.65	0.65	0.8	p95
+4	1331511	T	A	snp	MODERATE	missense_variant	gene:Os04g0122000	c.1151A>T	p.Asp384Val	14	5	0.3571	1.0	0.6429	0.5857	0.7286	p95
+6	8129879	C	T	snp	MODERATE	missense_variant	P0624H09.7-1	c.791G>A	p.Arg264His	8	9	0.25	0.8889	0.6389	0.5417	0.6667	p95
+1	24593028	T	C	snp	MODERATE	missense_variant	gene:Os01g0618300	c.2503A>G	p.Thr835Ala	11	6	0.6364	0.0	-0.6364	0.5606	0.7424	p95
+2	2607892	A	G	snp	MODERATE	missense_variant	gene:Os02g0147500	c.706A>G	p.Lys236Glu	11	8	0.3636	1.0	0.6364	0.5455	0.6932	p95
+11	26378391	C	A	snp	MODERATE	missense_variant	gene:Os11g0657900	c.2129G>T	p.Arg710Leu	8	11	1.0	0.3636	-0.6364	0.5455	0.6932	p95
+4	1284819	A	G	snp	MODERATE	missense_variant	OsSub35	c.2153A>G	p.His718Arg	7	9	0.1429	0.7778	0.6349	0.6032	0.746	p95
+1	24604173	G	A	snp	MODERATE	missense_variant	OsRH26	c.964G>A	p.Ala322Thr	6	10	0.8333	0.2	-0.6333	0.5667	0.7333	p95
+4	3469317	A	G	snp	MODERATE	missense_variant	gene:Os04g0150300	c.970A>G	p.Arg324Gly	5	6	0.2	0.8333	0.6333	0.6333	0.8333	p95
+1	39416551	T	C	snp	MODERATE	missense_variant	gene:Os01g0905400	c.1403A>G	p.Tyr468Cys	12	7	0.9167	0.2857	-0.631	0.5476	0.6905	p95
+4	2021499	C	G	snp	MODERATE	missense_variant	gene:Os04g0132300	c.314C>G	p.Pro105Arg	6	8	0.0	0.625	0.625	0.5833	0.75	p95
+9	9948822	C	G	snp	MODERATE	missense_variant	OsABCG46	c.319G>C	p.Gly107Arg	6	8	1.0	0.375	-0.625	0.5833	0.75	p95
+9	9946277	T	C	snp	MODERATE	missense_variant	OsABCG46	c.1700A>G	p.Tyr567Cys	17	7	0.7647	0.1429	-0.6218	0.5294	0.6807	p95
+3	15110297	G	C	snp	MODERATE	missense_variant	gene:Os03g0381100	c.457G>C	p.Glu153Gln	9	13	0.0	0.6154	0.6154	0.5128	0.6581	p95
+9	9649564	C	T	snp	MODERATE	missense_variant	P0706E03.7	c.784G>A	p.Val262Met	13	10	0.6154	0.0	-0.6154	0.4923	0.6462	p95
+4	925146	T	A	snp	MODERATE	missense_variant	OSJNBa0073L13.12	c.1637A>T	p.Gln546Leu	9	6	0.2222	0.8333	0.6111	0.5556	0.7222	p95
+4	685780	T	C	snp	MODERATE	missense_variant	PIC22	c.1811A>G	p.Gln604Arg	11	10	0.0909	0.7	0.6091	0.5182	0.6273	p95
+1	27318303	A	G	snp	MODERATE	missense_variant	gene:Os01g0667800	c.103T>C	p.Cys35Arg	14	8	0.8571	0.25	-0.6071	0.5357	0.6607	p95
+4	4871860	C	T	snp	MODERATE	missense_variant	gene:Os04g0171600	c.1273C>T	p.Arg425Trp	7	8	0.1429	0.75	0.6071	0.6071	0.7321	p95
+5	1242811	G	T	snp	MODERATE	missense_variant	gene:Os05g0122600	c.37G>T	p.Ala13Ser	8	7	0.25	0.8571	0.6071	0.6071	0.7321	p95
+11	28476409	G	A	snp	MODERATE	missense_variant	ACLA-2	c.613G>A	p.Val205Met	8	7	0.75	0.1429	-0.6071	0.6071	0.7321	p95
+1	23954342	A	G	snp	MODERATE	missense_variant	OsWD40-18	c.1781T>C	p.Ile594Thr	13	12	0.7692	0.1667	-0.6026	0.5064	0.609	p95
+11	28008019	T	C	snp	MODERATE	missense_variant	gene:Os11g0689500	c.929T>C	p.Leu310Pro	13	12	0.7692	0.1667	-0.6026	0.5064	0.609	p95
+4	3609986	C	T	snp	MODERATE	missense_variant	gene:Os04g0152500	c.1361G>A	p.Cys454Tyr	10	5	0.2	0.8	0.6	0.6	0.8	p95
+4	4217341	T	C	snp	MODERATE	missense_variant	OSJNBb0028M18.1	c.701T>C	p.Val234Ala	5	5	0.4	1.0	0.6	0.6	0.8	p95
+6	3594804	T	A	snp	MODERATE	missense_variant	gene:Os06g0171600	c.556A>T	p.Ile186Phe	12	5	1.0	0.4	-0.6	0.5833	0.75	p95
+7	1576451	A	G	snp	MODERATE	missense_variant	gene:Os07g0129800	c.1415T>C	p.Val472Ala	10	8	0.4	1.0	0.6	0.55	0.675	p95
+9	9645367	T	G	snp	MODERATE	missense_variant	gene:Os09g0327150	c.127T>G	p.Trp43Gly	5	5	0.6	0.0	-0.6	0.6	0.8	p95
+9	9657115	C	G	snp	MODERATE	missense_variant	gene:Os09g0327400	c.445G>C	p.Glu149Gln	10	6	0.6	0.0	-0.6	0.5667	0.7333	p95
+11	24096287	T	C	snp	MODERATE	missense_variant	gene:Os11g0618800	c.502A>G	p.Ser168Gly	5	5	0.6	0.0	-0.6	0.6	0.8	p95
+4	666759	A	G	snp	MODERATE	missense_variant	OsEXO70FX13	c.140T>C	p.Leu47Pro	9	11	0.2222	0.8182	0.596	0.5253	0.6869	p95
+4	1018084	A	C	snp	MODERATE	missense_variant	gene:Os04g0117200	c.588T>G	p.Asn196Lys	14	8	0.2857	0.875	0.5893	0.5357	0.6607	p95
+9	9448092	A	C	snp	MODERATE	missense_variant	gene:Os09g0323150	c.76A>C	p.Lys26Gln	17	13	0.5882	0.0	-0.5882	0.4751	0.5928	p95
+12	4029286	G	A	snp	MODERATE	missense_variant	gene:Os12g0179700	c.1181G>A	p.Gly394Asp	5	14	0.2	0.7857	0.5857	0.5857	0.7286	p95
+1	23673567	T	C	snp	MODERATE	missense_variant	OsCYP72A32	c.1333A>G	p.Lys445Glu	8	12	1.0	0.4167	-0.5833	0.5417	0.6667	p95
+6	1508002	G	A	snp	MODERATE	missense_variant	gene:Os06g0128400	c.744G>A	p.Met248Ile	20	6	0.75	0.1667	-0.5833	0.5333	0.6833	p95
+8	21055340	A	C	snp	MODERATE	missense_variant	MDH	c.791T>G	p.Met264Arg	12	9	0.9167	0.3333	-0.5833	0.5278	0.6667	p95
+4	1215913	T	C	snp	MODERATE	missense_variant	OsSub33	c.335T>C	p.Leu112Pro	9	5	0.2222	0.8	0.5778	0.5778	0.7778	p95
+8	21853142	T	G	snp	MODERATE	missense_variant	gene:Os08g0447500	c.1310A>C	p.Lys437Thr	10	9	0.8	0.2222	-0.5778	0.5667	0.6778	p95
+11	25635987	G	A	snp	MODERATE	missense_variant	gene:Os11g0645886	c.823G>A	p.Val275Met	22	5	0.7727	0.2	-0.5727	0.5455	0.6818	p95
+1	25363810	A	C	snp	MODERATE	missense_variant	X1	c.136A>C	p.Ser46Arg	19	8	0.9474	0.375	-0.5724	0.5066	0.6316	p95
+4	467086	C	A	snp	MODERATE	missense_variant	gene:Os04g0107650	c.13G>T	p.Gly5Cys	7	7	0.1429	0.7143	0.5714	0.5714	0.7143	p95
+4	20377050	G	T	snp	MODERATE	missense_variant	OSJNBa0073L04.8	c.1135G>T	p.Val379Leu	12	7	0.0	0.5714	0.5714	0.5476	0.6905	p95
+7	1640642	G	A	snp	MODERATE	missense_variant	gene:Os07g0131375	c.1243C>T	p.Pro415Ser	14	8	0.4286	1.0	0.5714	0.5357	0.6607	p95
+8	21198966	G	A	snp	MODERATE	missense_variant	gene:Os08g0436200	c.415G>A	p.Ala139Thr	7	6	0.5714	0.0	-0.5714	0.5714	0.7143	p95
+9	9663840	C	G	snp	MODERATE	missense_variant	gene:Os09g0327550	c.881G>C	p.Ser294Thr	14	7	0.5714	0.0	-0.5714	0.5714	0.6429	p95
+9	9947604	A	G	snp	MODERATE	missense_variant	OsABCG46	c.1127T>C	p.Leu376Pro	14	7	0.5714	0.0	-0.5714	0.5714	0.6429	p95
+11	27176056	G	A	snp	MODERATE	missense_variant	gene:Os11g0672600	c.587G>A	p.Arg196His	6	7	1.0	0.4286	-0.5714	0.5714	0.7143	p95
+1	23530100	C	T	snp	MODERATE	missense_variant	NCS6	c.967G>A	p.Val323Ile	11	8	0.8182	0.25	-0.5682	0.5455	0.6932	p95
+7	24623571	A	G	snp	MODERATE	missense_variant	gene:Os07g0602700	c.2314A>G	p.Ser772Gly	13	8	0.6923	0.125	-0.5673	0.5192	0.6731	p95
+4	1708563	C	T	snp	MODERATE	missense_variant	OsSub37	c.1133C>T	p.Thr378Ile	10	15	0.1	0.6667	0.5667	0.5	0.6333	p95
+4	6915721	C	T	snp	MODERATE	missense_variant	gene:Os04g0201800	c.995G>A	p.Ser332Asn	10	6	0.1	0.6667	0.5667	0.5667	0.7333	p95
+1	25370489	A	G	snp	MODERATE	missense_variant	OsCBSX10	c.841A>G	p.Arg281Gly	14	12	0.6429	0.0833	-0.5595	0.4762	0.5952	p95
+9	9672381	A	G	snp	MODERATE	missense_variant	Pi3	c.1214T>C	p.Ile405Thr	10	7	0.7	0.1429	-0.5571	0.5571	0.7	p95
+4	5112601	T	G	snp	MODERATE	missense_variant	gene:Os04g0174800	c.221A>C	p.Asp74Ala	9	9	0.2222	0.7778	0.5556	0.5556	0.6667	p95
+10	2524272	G	A	snp	MODERATE	missense_variant	OsWAK100	c.302G>A	p.Arg101Lys	18	15	0.4444	1.0	0.5556	0.4556	0.5889	p95
+11	257538	C	T	snp	MODERATE	missense_variant	gene:Os11g0105750	c.2531G>A	p.Gly844Asp	6	9	0.6667	0.1111	-0.5556	0.5556	0.7222	p95
+1	39416705	A	C	snp	MODERATE	missense_variant	gene:Os01g0905400	c.1249T>G	p.Ser417Ala	11	14	0.9091	0.3571	-0.5519	0.4935	0.6234	p95
+2	21897590	T	G	snp	MODERATE	missense_variant	OsKS6	c.97A>C	p.Ile33Leu	10	8	0.8	0.25	-0.55	0.55	0.675	p95
+10	22389675	G	T	snp	MODERATE	missense_variant	FRRP1	c.300G>T	p.Leu100Phe	8	10	0.75	0.2	-0.55	0.55	0.675	p95
+7	4731532	T	G	snp	MODERATE	missense_variant	gene:Os07g0188700	c.653T>G	p.Leu218Arg	13	7	0.3077	0.8571	0.5495	0.5495	0.6923	p95
+4	1330956	G	C	snp	MODERATE	missense_variant	gene:Os04g0122000	c.1706C>G	p.Thr569Arg	17	9	0.1176	0.6667	0.549	0.4902	0.6078	p95
+2	6470689	A	G	snp	MODERATE	missense_variant	gene:Os02g0215500	c.1741A>G	p.Lys581Glu	16	13	0.375	0.9231	0.5481	0.4567	0.5962	p95
+9	9628004	T	C	snp	MODERATE	missense_variant	OsRpn1a	c.2479T>C	p.Cys827Arg	18	7	0.8333	0.2857	-0.5476	0.5238	0.6667	p95
+3	23999431	G	C	snp	MODERATE	missense_variant	gene:Os03g0628900	c.162C>G	p.Ile54Met	15	8	0.3333	0.875	0.5417	0.5417	0.6667	p95
+11	25022946	A	G	snp	MODERATE	missense_variant	gene:Os11g0635300	c.1111A>G	p.Lys371Glu	8	9	0.875	0.3333	-0.5417	0.5417	0.6667	p95
+11	26378897	A	T	snp	MODERATE	missense_variant	gene:Os11g0657900	c.1623T>A	p.Asn541Lys	16	11	0.8125	0.2727	-0.5398	0.4773	0.6307	p95
+11	27736243	A	G	snp	MODERATE	missense_variant	gene:Os11g0685600	c.793A>G	p.Arg265Gly	8	13	1.0	0.4615	-0.5385	0.5192	0.6731	p95
+6	4380077	C	A	snp	MODERATE	missense_variant	gene:Os06g0186700	c.1556G>T	p.Cys519Phe	11	10	0.6364	0.1	-0.5364	0.5182	0.6273	p95
+4	227490	G	A	snp	MODERATE	missense_variant	OsRhmbd10	c.851C>T	p.Ser284Leu	11	7	0.1818	0.7143	0.5325	0.5325	0.6753	p95
+7	12578609	C	T	snp	MODERATE	missense_variant	OJ1723_B06.102-1	c.428G>A	p.Arg143Gln	11	7	0.8182	0.2857	-0.5325	0.5325	0.6753	p95
+8	28103426	C	T	snp	MODERATE	missense_variant	gene:Os08g0561250	c.8G>A	p.Ser3Asn	12	9	0.25	0.7778	0.5278	0.5278	0.6667	p95
+2	21856296	C	T	snp	MODERATE	missense_variant	OsKS5	c.775G>A	p.Ala259Thr	10	11	0.8	0.2727	-0.5273	0.5182	0.6273	p95
+5	1477126	C	T	snp	MODERATE	missense_variant	gene:Os05g0125600	c.1094C>T	p.Ala365Val	10	11	0.2	0.7273	0.5273	0.5182	0.6273	p95
+4	1740529	C	T	snp	MODERATE	missense_variant	OsSub39	c.236C>T	p.Pro79Leu	16	7	0.1875	0.7143	0.5268	0.5268	0.6875	p95
+4	685879	A	C	snp	MODERATE	missense_variant	PIC22	c.1712T>G	p.Leu571Arg	13	12	0.3077	0.8333	0.5256	0.5064	0.609	p95
+1	24811565	G	C	snp	MODERATE	missense_variant	IIP1	c.496G>C	p.Val166Leu	7	15	0.8571	0.3333	-0.5238	0.5238	0.6667	p95
+2	9997737	C	T	snp	MODERATE	missense_variant	RF2	c.233C>T	p.Thr78Ile	15	7	0.6667	0.1429	-0.5238	0.5238	0.6667	p95
+9	9654169	C	G	snp	MODERATE	missense_variant	gene:Os09g0327300	c.872C>G	p.Thr291Arg	12	15	0.5833	0.0667	-0.5167	0.4833	0.6167	p95
+10	2148201	G	T	snp	MODERATE	missense_variant	gene:Os10g0134500	c.1282G>T	p.Gly428Cys	9	13	0.3333	0.8462	0.5128	0.5128	0.6581	p95
+11	28010378	C	T	snp	MODERATE	missense_variant	gene:Os11g0689650	c.1331C>T	p.Pro444Leu	13	9	0.8462	0.3333	-0.5128	0.5128	0.6581	p95
+11	25149046	C	T	snp	MODERATE	missense_variant	U2AF65A	c.1609G>A	p.Val537Ile	14	12	0.9286	0.4167	-0.5119	0.4762	0.5952	p95
+1	25237456	T	C	snp	MODERATE	missense_variant	gene:Os01g0631200	c.679T>C	p.Phe227Leu	13	11	0.6923	0.1818	-0.5105	0.4965	0.6364	p95
+4	1706337	G	A	snp	MODERATE	missense_variant	OsSub37	c.139G>A	p.Val47Ile	14	18	0.2143	0.7222	0.5079	0.4524	0.5952	p95
+1	14810822	T	C	snp	MODERATE	missense_variant	gene:Os01g0363950	c.161A>G	p.Lys54Arg	13	12	0.0769	0.5833	0.5064	0.5064	0.609	p95
+11	25843963	T	C	snp	MODERATE	missense_variant	gene:Os11g0649000	c.2398A>G	p.Lys800Glu	13	12	0.9231	0.4167	-0.5064	0.5064	0.609	p95
+1	37849691	A	T	snp	MODERATE	missense_variant	OsXrn3	c.1157T>A	p.Leu386Gln	17	10	0.7059	0.2	-0.5059	0.4882	0.6235	p95
+8	21854036	A	C	snp	MODERATE	missense_variant	gene:Os08g0447500	c.416T>G	p.Leu139Arg	17	14	0.6471	0.1429	-0.5042	0.4664	0.6092	p95
+7	3186340	C	T	snp	MODERATE	missense_variant	gene:Os07g0159550	c.125C>T	p.Ala42Val	19	11	0.6842	0.1818	-0.5024	0.4641	0.6077	p95
+2	2959900	C	T	snp	MODERATE	missense_variant	LRK4	c.2179G>A	p.Asp727Asn	8	8	0.0	0.5	0.5	0.5	0.75	p95
+3	4289663	C	T	snp	MODERATE	missense_variant	gene:Os03g0181800	c.616C>T	p.Pro206Ser	10	10	0.2	0.7	0.5	0.5	0.7	p95
+4	241727	A	C	snp	MODERATE	missense_variant	YK28	c.1448T>G	p.Ile483Ser	8	8	0.125	0.625	0.5	0.5	0.75	p95
+4	612553	A	C	snp	MODERATE	missense_variant	gene:Os04g0110400	c.712A>C	p.Ile238Leu	12	12	0.25	0.75	0.5	0.5	0.6667	p95
+4	1042898	G	A	snp	MODERATE	missense_variant	gene:Os04g0117500	c.97G>A	p.Asp33Asn	8	8	0.125	0.625	0.5	0.5	0.75	p95
+4	3609662	C	T	snp	MODERATE	missense_variant	gene:Os04g0152500	c.1685G>A	p.Arg562Lys	8	8	0.5	1.0	0.5	0.5	0.75	p95
+4	6956284	G	T	snp	MODERATE	missense_variant	OsLecRK2	c.1641C>A	p.Asn547Lys	12	12	0.1667	0.6667	0.5	0.5	0.6667	p95
+4	23125532	G	T	snp	MODERATE	missense_variant	gene:Os04g0463100	c.4C>A	p.His2Asn	18	9	0.2778	0.7778	0.5	0.5	0.6111	p95
+5	20381117	C	T	snp	MODERATE	missense_variant	OsCYP51H8	c.1472C>T	p.Ala491Val	14	14	0.1429	0.6429	0.5	0.5	0.6429	p95
+6	5213799	A	C	snp	MODERATE	missense_variant	gene:Os06g0203400	c.1082T>G	p.Val361Gly	8	8	0.875	0.375	-0.5	0.5	0.75	p95
+10	2208588	T	C	snp	MODERATE	missense_variant	gene:Os10g0135650	c.166A>G	p.Ile56Val	8	8	0.5	1.0	0.5	0.5	0.75	p95
+11	26378008	C	T	snp	MODERATE	missense_variant	gene:Os11g0657900	c.2512G>A	p.Val838Ile	8	8	0.875	0.375	-0.5	0.5	0.75	p95
+11	26546288	A	G	snp	MODERATE	missense_variant	OsDjC78	c.2185A>G	p.Asn729Asp	16	8	0.875	0.375	-0.5	0.5	0.625	p95
+11	27584187	T	C	snp	MODERATE	missense_variant	gene:Os11g0682000	c.1700A>G	p.His567Arg	10	10	0.8	0.3	-0.5	0.5	0.7	p95
+11	27605733	A	G	snp	MODERATE	missense_variant	gene:Os11g0682600	c.55T>C	p.Trp19Arg	11	12	1.0	0.5	-0.5	0.4848	0.6515	p95
+11	27735959	A	T	snp	MODERATE	missense_variant	gene:Os11g0685600	c.509A>T	p.His170Leu	16	12	1.0	0.5	-0.5	0.4583	0.6042	p95
+4	3657317	A	G	snp	MODERATE	missense_variant	gene:Os04g0153475	c.10A>G	p.Ile4Val	10	13	0.2	0.6923	0.4923	0.4923	0.6462	p95
+7	25520665	T	G	snp	MODERATE	missense_variant	gene:Os07g0618400	c.1227T>G	p.Phe409Leu	13	10	0.3077	0.8	0.4923	0.4923	0.6462	p95
+1	25062003	A	G	snp	MODERATE	missense_variant	gene:Os01g0627800	c.554A>G	p.His185Arg	12	17	0.6667	0.1765	-0.4902	0.4657	0.6225	p95
+11	26302001	G	A	snp	MODERATE	missense_variant	gene:Os11g0657000	c.412G>A	p.Val138Met	18	10	0.8889	0.4	-0.4889	0.4778	0.6222	p95
+1	24569503	G	T	snp	MODERATE	missense_variant	gene:Os01g0617800	c.408C>A	p.Asp136Glu	15	11	0.6667	0.1818	-0.4848	0.4848	0.6182	p95
+2	24647910	C	T	snp	MODERATE	missense_variant	OsRFPH2-15	c.280G>A	p.Gly94Arg	15	12	0.7333	0.25	-0.4833	0.4833	0.6167	p95
+5	2648065	A	G	snp	MODERATE	missense_variant	gene:Os05g0146100	c.610T>C	p.Cys204Arg	18	12	0.2778	0.75	0.4722	0.4722	0.5833	p95
+11	27789443	G	C	snp	MODERATE	missense_variant	OsWRKY41	c.2222C>G	p.Thr741Arg	16	13	0.625	0.1538	-0.4712	0.4567	0.5962	p95
+2	4000036	G	T	snp	MODERATE	missense_variant	CYP97B4	c.1134G>T	p.Gln378His	15	15	0.3333	0.8	0.4667	0.4667	0.6	p95
+5	2000693	C	T	snp	MODERATE	missense_variant	gene:Os05g0134300	c.1010G>A	p.Arg337His	16	17	0.1875	0.6471	0.4596	0.4559	0.5772	p95
+5	949547	T	C	snp	MODERATE	missense_variant	gene:Os05g0117864	c.2386A>G	p.Ser796Gly	12	16	0.1667	0.625	0.4583	0.4583	0.6042	p95
