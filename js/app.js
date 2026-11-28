@@ -587,26 +587,58 @@
           renderPlotsOnly();
         }
       });
+      let wheelRafPending = false;
       ch.addEventListener("wheel", (e) => {
         if (!ch._hitState || !dataset) return;
         e.preventDefault();
         const hs = ch._hitState;
-        const rect = ch.getBoundingClientRect();
-        const frac = Math.min(1, Math.max(0, (e.clientX - rect.left - hs.padL) / hs.plotW));
-        const anchor = hs.xStart + frac * (hs.xEnd - hs.xStart);
-        const factor = e.deltaY > 0 ? 1.25 : 0.78;
-        const nextSpan = Math.max(500, Math.min(hs.chromLen, (hs.xEnd - hs.xStart) * factor));
-        if (nextSpan >= hs.chromLen * 0.99) {
-          state.zoomRange = null;
-        } else {
-          let ns = anchor - frac * nextSpan;
-          let ne = ns + nextSpan;
-          if (ns < 0) { ns = 0; ne = nextSpan; }
-          if (ne > hs.chromLen) { ne = hs.chromLen; ns = Math.max(0, hs.chromLen - nextSpan); }
+        const chromLen = hs.chromLen || 1;
+        const curStart = state.zoomRange ? state.zoomRange[0] : 0;
+        const curEnd = state.zoomRange ? state.zoomRange[1] : chromLen;
+        const curSpan = Math.max(500, curEnd - curStart);
+
+        const norm = (val) => (e.deltaMode === 1 ? val * 18 : e.deltaMode === 2 ? val * 240 : val);
+        const dy = norm(e.deltaY);
+        const dx = norm(e.deltaX);
+
+        if ((Math.abs(dx) > Math.abs(dy) || e.shiftKey) && state.zoomRange) {
+          const panPx = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+          const shiftBp = (panPx / Math.max(1, hs.plotW)) * curSpan * 0.85;
+          let ns = curStart + shiftBp;
+          let ne = ns + curSpan;
+          if (ns < 0) { ns = 0; ne = curSpan; }
+          if (ne > chromLen) { ne = chromLen; ns = Math.max(0, chromLen - curSpan); }
           state.zoomRange = [ns, ne];
+        } else if (dy !== 0) {
+          const rect = ch.getBoundingClientRect();
+          const frac = Math.min(1, Math.max(0, (e.clientX - rect.left - hs.padL) / Math.max(1, hs.plotW)));
+          const anchor = curStart + frac * curSpan;
+          const clampedDy = Math.max(-60, Math.min(60, dy));
+          const factor = Math.exp(clampedDy * 0.0032);
+          const nextSpan = Math.max(500, Math.min(chromLen, curSpan * factor));
+          if (nextSpan >= chromLen * 0.992) {
+            state.zoomRange = null;
+          } else {
+            let ns = anchor - frac * nextSpan;
+            let ne = ns + nextSpan;
+            if (ns < 0) { ns = 0; ne = nextSpan; }
+            if (ne > chromLen) { ne = chromLen; ns = Math.max(0, chromLen - nextSpan); }
+            state.zoomRange = [ns, ne];
+          }
+        } else {
+          return;
         }
-        renderPlotsOnly();
-        if (state.syncZoom) renderTablesOnly();
+
+        if (!wheelRafPending) {
+          wheelRafPending = true;
+          requestAnimationFrame(() => {
+            wheelRafPending = false;
+            $("zoom-range-badge").textContent = fmtRange(state.zoomRange, chromLen);
+            GenomeView.drawChrExplorer($("chr-canvas"), $("chr-legend"), dataset, analysis, state);
+            renderGeneTrackOnly();
+            if (state.syncZoom) renderTablesOnly();
+          });
+        }
       }, { passive: false });
     }
 

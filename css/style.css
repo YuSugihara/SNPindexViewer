@@ -510,7 +510,7 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--signal);
   background: var(--signal-soft);
 }
-.overview-canvas { width: 100%; height: 102px; display: block; cursor: pointer; }
+.overview-canvas { width: 100%; height: 152px; display: block; cursor: pointer; }
 
 /* Main Split Grid */
 .split-body {

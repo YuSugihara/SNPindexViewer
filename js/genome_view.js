@@ -333,7 +333,7 @@
   function renderOverviewToCtx(ctx, w, h, dataset, analysis, state) {
     const pal = themeColors();
     const metricMeta = getMetricMeta(dataset, state.metric || "delta");
-    const pad = { l: 42, r: 10, t: 6, b: 19 };
+    const pad = { l: 48, r: 12, t: 8, b: 22 };
     const plotW = Math.max(100, w - pad.l - pad.r);
     const plotH = Math.max(50, h - pad.t - pad.b);
 
@@ -370,7 +370,7 @@
       }
     }
 
-    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, false, true);
+    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, false, false);
 
     for (const reg of regions) {
       const xBase = pad.l + reg.x0;
@@ -432,7 +432,7 @@
 
   function drawOverview(canvas, dataset, analysis, state) {
     if (!canvas) return;
-    const { ctx, w, h } = resizeHiDpiCanvas(canvas, 102);
+    const { ctx, w, h } = resizeHiDpiCanvas(canvas, 152);
     canvas._chrRegions = renderOverviewToCtx(ctx, w, h, dataset, analysis, state);
   }
 
