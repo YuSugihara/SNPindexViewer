@@ -1,4 +1,4 @@
-/* Main application controller & UI wiring for SNPindexViewer */
+/* Main application controller & split-pane workbench wiring for SNPindexViewer */
 (function (root) {
   "use strict";
 
@@ -7,8 +7,11 @@
 
   let dataset = null;
   let analysis = null;
+  let chrResizeObserver = null;
+
   const state = {
     view: "explorer",
+    dockTab: "candidates",
     selectedChrom: null,
     metric: "delta",
     windowKb: 1000,
@@ -21,13 +24,11 @@
     brush: null,
     selectedVariant: null,
     selectedGene: null,
-    tab: "intervals",
     varSig: "p99",
     varTypeFilter: "ALL",
     syncZoom: false,
     search: "",
-    sortKey: "pos",
-    sortDir: "asc",
+    sortKey: "impact",
     page: 0,
   };
 
@@ -54,21 +55,56 @@
     el.classList.toggle("is-error", Boolean(isError));
   }
 
-  function fmtRange(range, chromLen) {
-    if (!range) return `Full chromosome (0 – ${(chromLen / 1e6).toFixed(2)} Mb)`;
-    const spanKb = ((range[1] - range[0]) / 1000).toFixed(1);
-    return `${Math.round(range[0]).toLocaleString("en-US")} – ${Math.round(range[1]).toLocaleString("en-US")} bp (${spanKb} kb)`;
-  }
-
   function esc(s) {
     return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function fmtRange(range, chromLen) {
+    if (!range) return `Full Chr (0–${(chromLen / 1e6).toFixed(2)} Mb)`;
+    const spanKb = ((range[1] - range[0]) / 1000).toFixed(1);
+    return `${Math.round(range[0]).toLocaleString("en-US")}–${Math.round(range[1]).toLocaleString("en-US")} bp (${spanKb} kb)`;
+  }
+
+  function switchMainView(viewName) {
+    state.view = viewName;
+    document.querySelectorAll("#main-view-seg .seg-btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.view === viewName);
+    });
+    $("view-explorer").hidden = viewName !== "explorer";
+    $("qc-scroll-wrap").hidden = viewName !== "qc";
+    if (viewName === "explorer" && dataset && analysis) {
+      requestAnimationFrame(renderPlotsOnly);
+    }
+  }
+
+  function switchDockTab(tabName) {
+    state.dockTab = tabName;
+    document.querySelectorAll("#dock-tabs .dock-tab-btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.dock === tabName);
+    });
+    $("dock-candidates").hidden = tabName !== "candidates";
+    $("dock-inspector").hidden = tabName !== "inspector";
+    $("dock-tune").hidden = tabName !== "tune";
+  }
+
+  function updateTuneBadge() {
+    if (!dataset) return;
+    const d = dataset.defaults;
+    const modified =
+      state.windowKb !== d.windowKb ||
+      state.stepKb !== d.stepKb ||
+      state.minDepth !== d.minDepth ||
+      state.maxDepth !== d.maxDepth ||
+      state.includeIndels !== d.includeIndels;
+    const dot = $("tune-modified-dot");
+    if (dot) dot.hidden = !modified;
   }
 
   function updateInspector(v) {
     const el = $("variant-inspector");
     if (!el || !dataset) return;
     if (!v) {
-      el.innerHTML = '<p class="muted small-note">Hover over points for live values, drag horizontally to brush-zoom, wheel to zoom, or click a variant / gene model to inspect.</p>';
+      el.innerHTML = '<p class="muted small-note">Click any variant point on the plot or any row in <strong>Candidates</strong> to inspect alleles, depth, and annotations.</p>';
       return;
     }
     const qtl = dataset.tool === "qtlseq";
@@ -86,7 +122,7 @@
       <div class="insp-row"><span>Type</span><strong>${esc(v.variant.toUpperCase())} <span class="sig-pill sig-${sig}">${sig}</span></strong></div>
       ${v.ref && v.alt ? `<div class="insp-row"><span>Alleles</span><strong class="mono">${esc(v.ref)} → ${esc(v.alt)}</strong></div>` : ""}
       ${v.cultivarGt ? `<div class="insp-row"><span>Cultivar GT</span><span class="mono">${esc(v.cultivarGt)}</span></div>` : ""}
-      ${v.impact ? `<div class="insp-row"><span>Impact</span><strong class="impact-${esc(v.impact)}">${esc(v.impact)}</strong></div>` : ""}
+      ${v.impact ? `<div class="insp-row"><span>Impact</span><span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span></div>` : ""}
       ${v.effect ? `<div class="insp-row"><span>Effect</span><span class="mono">${esc(v.effect)}</span></div>` : ""}
       ${v.gene ? `<div class="insp-row"><span>Gene</span><strong class="mono">${esc(v.gene)}</strong></div>` : ""}
       ${v.hgvsC || v.hgvsP ? `<div class="insp-row"><span>HGVS</span><span class="mono">${esc(v.hgvsC)} ${esc(v.hgvsP)}</span></div>` : ""}
@@ -98,70 +134,126 @@
 
   function updateGeneInspector(g) {
     const el = $("gene-inspector");
+    const gvWrap = $("gene-variants-wrap");
+    const gvList = $("gene-variants-list");
     if (!el || !dataset) return;
     if (!g) {
-      el.hidden = true;
-      el.innerHTML = "";
+      el.innerHTML = '<p class="muted small-note">Zoom below 8 Mb and click any gene track bar to inspect gene coordinates and overlapping candidate mutations.</p>';
+      if (gvWrap) gvWrap.hidden = true;
       return;
     }
     const overlap = (analysis ? analysis.filtered : []).filter(
-      (v) => v.chrom === g.chrom && v.pos >= g.start && v.pos <= g.end && (v.impact === "HIGH" || v.impact === "MODERATE")
+      (v) => v.chrom === g.chrom && v.pos >= g.start && v.pos <= g.end
     );
-    el.hidden = false;
+    const highMod = overlap.filter((v) => v.impact === "HIGH" || v.impact === "MODERATE");
     el.innerHTML = `
-      <div class="insp-row"><span>Selected Gene</span><strong class="mono">${esc(g.name || g.id)}</strong></div>
+      <div class="insp-row"><span>Gene Name</span><strong class="mono">${esc(g.name || g.id)}</strong></div>
       <div class="insp-row"><span>Gene ID</span><span class="mono">${esc(g.id)}</span></div>
       <div class="insp-row"><span>Coordinates</span><span class="mono">${esc(g.chrom)}:${Number(g.start).toLocaleString("en-US")}–${Number(g.end).toLocaleString("en-US")} (${esc(g.strand)})</span></div>
-      <div class="insp-row"><span>Features</span><span class="mono">${(g.exons || []).length} exons/CDS</span></div>
-      <div class="insp-row"><span>HIGH / MOD hits</span><strong>${overlap.length}</strong></div>
+      <div class="insp-row"><span>Length</span><span class="mono">${((g.end - g.start + 1) / 1000).toFixed(2)} kb · ${(g.exons || []).length} exons/CDS</span></div>
+      <div class="insp-row"><span>Variants Inside</span><strong>${overlap.length} (${highMod.length} HIGH/MOD)</strong></div>
     `;
+    if (gvWrap && gvList) {
+      if (overlap.length > 0) {
+        gvWrap.hidden = false;
+        gvList.innerHTML = overlap.slice(0, 20).map((v, idx) => {
+          const val = TableView.variantMetricVal(v, dataset);
+          const imp = v.impact ? `<span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span>` : "";
+          return `<div class="cand-item" data-gv-idx="${idx}">
+            <div class="cand-line1">
+              <span class="mono"><strong>${esc(v.chrom)}:${Number(v.pos).toLocaleString("en-US")}</strong> ${imp}</span>
+              <strong class="mono">${val.toFixed(3)}</strong>
+            </div>
+            <div class="cand-line2">
+              <span class="mono">${v.ref && v.alt ? `${esc(v.ref)}→${esc(v.alt)}` : esc(v.variant)}</span>
+              <span>${esc(v.hgvsP || v.effect || "—")}</span>
+            </div>
+          </div>`;
+        }).join("");
+        gvList.querySelectorAll(".cand-item").forEach((node) => {
+          node.addEventListener("click", () => {
+            const v = overlap[Number(node.dataset.gvIdx)];
+            if (v) {
+              state.selectedVariant = v;
+              updateInspector(v);
+              renderPlotsOnly();
+            }
+          });
+        });
+      } else {
+        gvWrap.hidden = true;
+      }
+    }
+  }
+
+  function renderChrPills() {
+    const wrap = $("chr-pills");
+    if (!wrap || !dataset) return;
+    const prim = (dataset.primaryChroms && dataset.primaryChroms.length ? dataset.primaryChroms : dataset.chroms).slice(0, 24);
+    const peakSet = new Set((analysis ? analysis.intervals : []).map((iv) => iv.chrom));
+    wrap.innerHTML = prim.map((c) => {
+      const cls = [
+        "chr-pill",
+        c === state.selectedChrom ? "is-active" : "",
+        peakSet.has(c) ? "has-peak" : "",
+      ].filter(Boolean).join(" ");
+      return `<button type="button" class="${cls}" data-chr="${esc(c)}">${esc(c)}</button>`;
+    }).join("");
+    wrap.querySelectorAll(".chr-pill").forEach((btn) => {
+      btn.addEventListener("click", () => selectChromosome(btn.dataset.chr));
+    });
+  }
+
+  function selectChromosome(chrom, zoomRange) {
+    if (!dataset || !chrom) return;
+    state.selectedChrom = chrom;
+    state.zoomRange = zoomRange || null;
+    state.selectedGene = null;
+    $("chr-select").value = chrom;
+    updateGeneInspector(null);
+    renderChrPills();
+    renderPlotsOnly();
+    if (state.syncZoom) renderTablesOnly();
   }
 
   function renderTablesOnly() {
     if (!dataset || !analysis) return;
-    $("badge-n-intervals").textContent = analysis.intervals.length;
+    $("badge-n-intervals").textContent = String(analysis.intervals.length);
     const rows = TableView.getVisibleVariants(analysis.filtered, dataset, state);
-    $("badge-n-variants").textContent = rows.length;
+    $("badge-n-cands").textContent = String(rows.length);
 
-    TableView.renderIntervals($("intervals-tbody"), analysis.intervals, dataset, (iv) => {
-      state.selectedChrom = iv.chrom;
-      $("chr-select").value = iv.chrom;
+    TableView.renderPeaks($("peaks-list"), analysis.intervals, dataset, (iv) => {
       const len = dataset.chromLengths[iv.chrom] || iv.end;
       const pad = Math.max(250_000, Math.round((iv.end - iv.start) * 0.25));
-      state.zoomRange = [Math.max(0, iv.start - pad), Math.min(len, iv.end + pad)];
-      renderPlotsOnly();
-      renderTablesOnly();
+      selectChromosome(iv.chrom, [Math.max(0, iv.start - pad), Math.min(len, iv.end + pad)]);
     });
 
-    TableView.renderVariantsTable(
-      $("variants-tbody"), $("page-info"), $("var-count-label"), rows, dataset, state,
+    TableView.renderCandidateList(
+      $("candidates-list"), $("page-info"), $("var-count-label"), rows, dataset, state,
       (v) => {
         state.selectedVariant = v;
-        state.selectedChrom = v.chrom;
-        $("chr-select").value = v.chrom;
         const len = dataset.chromLengths[v.chrom] || v.pos + 50000;
         const half = Math.max(40_000, state.windowKb * 120);
-        state.zoomRange = [Math.max(0, v.pos - half), Math.min(len, v.pos + half)];
         updateInspector(v);
-        renderPlotsOnly();
+        selectChromosome(v.chrom, [Math.max(0, v.pos - half), Math.min(len, v.pos + half)]);
         renderTablesOnly();
       }
     );
+  }
+
+  function renderGeneTrackOnly() {
+    if (!dataset || !analysis) return;
+    GeneTrack.drawGeneTrack($("gene-canvas"), $("gene-track-status"), dataset, analysis, state, renderGeneTrackOnly);
   }
 
   function renderPlotsOnly() {
     if (!dataset || !analysis) return;
     const len = dataset.chromLengths[state.selectedChrom] || 1;
     const metricLabel = GenomeView.getMetricMeta(dataset, state.metric).label;
-    $("chr-explorer-title").textContent = `Chromosome Explorer — ${state.selectedChrom} (${metricLabel})`;
+    $("chr-explorer-title").textContent = `Chr ${state.selectedChrom} · ${metricLabel}`;
     $("zoom-range-badge").textContent = fmtRange(state.zoomRange, len);
     GenomeView.drawOverview($("overview-canvas"), dataset, analysis, state);
     GenomeView.drawChrExplorer($("chr-canvas"), $("chr-legend"), dataset, analysis, state);
-    GeneTrack.drawGeneTrack($("gene-canvas"), $("gene-track-status"), dataset, analysis, state, renderGeneTrackOnly);
-  }
-
-  function renderGeneTrackOnly() {
-    if (!dataset || !analysis) return;
     GeneTrack.drawGeneTrack($("gene-canvas"), $("gene-track-status"), dataset, analysis, state, renderGeneTrackOnly);
   }
 
@@ -170,24 +262,13 @@
     analysis = Analysis.runAnalysis(dataset, state);
     const nPrim = (dataset.primaryChroms || dataset.chroms).length;
     const nOther = (dataset.otherChroms || []).length;
-    const contigTxt = nOther > 0 ? `${nPrim} primary + ${nOther} other contigs` : `${dataset.chroms.length} contigs`;
-    $("overview-summary-badge").textContent = `${contigTxt} · ${analysis.filtered.length.toLocaleString("en-US")} filtered variants · ${analysis.intervals.length} p95 intervals`;
+    const contigTxt = nOther > 0 ? `${nPrim}+${nOther} contigs` : `${dataset.chroms.length} contigs`;
+    $("overview-summary-badge").textContent = `${contigTxt} · ${analysis.filtered.length.toLocaleString("en-US")} vars · ${analysis.intervals.length} peaks`;
+    updateTuneBadge();
+    renderChrPills();
     renderPlotsOnly();
     renderTablesOnly();
     QcView.renderQcPanel($("view-qc"), dataset, analysis, (msg) => showToast(msg));
-  }
-
-  function switchMainView(viewName) {
-    state.view = viewName;
-    document.querySelectorAll("#main-view-seg .seg-btn").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.view === viewName);
-    });
-    $("view-explorer").hidden = viewName !== "explorer";
-    $("threshold-controls").hidden = viewName !== "explorer";
-    $("view-qc").hidden = viewName !== "qc";
-    if (viewName === "explorer" && dataset && analysis) {
-      renderPlotsOnly();
-    }
   }
 
   function populateRunUI(ds, uiOverrides) {
@@ -220,50 +301,56 @@
     $("input-max-dp").value = String(state.maxDepth);
     $("chk-indels").checked = state.includeIndels;
     $("select-impact").value = state.impactFilter;
-    $("impact-ctrl-group").hidden = !ds.hasImpact;
+    $("select-impact").hidden = !ds.hasImpact;
     $("metric-ctrl-group").hidden = ds.tool !== "qtlseq";
     $("select-metric").value = state.metric;
-
-    const qtl = ds.tool === "qtlseq";
-    $("th-iv-peak").textContent = qtl ? "Peak Mean ΔSNP" : "Peak Mean SNP-index";
-    $("th-var-depth").textContent = qtl ? "B1 / B2 DP" : "Depth";
-    $("th-var-val").textContent = qtl ? "ΔSNP-index" : "SNP-index";
 
     const sel = $("chr-select");
     sel.innerHTML = ds.chroms.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
     sel.value = state.selectedChrom;
 
     const toolLabel = ds.tool === "qtlseq" ? "QTL-seq" : (ds.tool === "mutmap_plus" ? "MutMap+" : "MutMap");
-    $("run-title").textContent = ds.name || "snpindex_run";
-    $("header-dataset-pill").textContent = `${toolLabel} · ${ds.name || "run"}`;
+    $("header-dataset-pill").textContent = `${toolLabel} ${ds.version} · ${ds.name || "run"}`;
     $("header-dataset-pill").hidden = false;
-    $("btn-export-html").hidden = false;
+    $("topbar-center").hidden = false;
+    $("export-menu-top").hidden = false;
     $("btn-load-gff").hidden = false;
     if (!document.getElementById("snpindex-embedded-data")) {
       $("btn-load-other").hidden = false;
     }
 
-    const badges = [
-      `<span class="meta-badge is-primary">${toolLabel} ${esc(ds.version)}</span>`,
-      `<span class="meta-badge">${ds.variants.length.toLocaleString("en-US")} variants</span>`,
-    ];
-    if (ds.hasImpact) badges.push('<span class="meta-badge">Annotated</span>');
-    if (ds.gffSource || ds.apiGffAvailable) badges.push(`<span class="meta-badge">GFF: ${esc(ds.gffSource || "linked")}</span>`);
-    $("run-badges").innerHTML = badges.join("");
+    const qcWarnCount = ds.qc && ds.qc.diagnostics && Array.isArray(ds.qc.diagnostics.warnings)
+      ? ds.qc.diagnostics.warnings.length : 0;
+    const qcDot = $("qc-status-dot");
+    if (qcDot) {
+      qcDot.hidden = !(ds.qc || ds.summary);
+      qcDot.className = `status-dot ${qcWarnCount > 0 ? "is-warn" : "is-ok"}`;
+    }
 
+    const tuneNote = $("tune-summary-note");
+    if (tuneNote) {
+      tuneNote.textContent = `Pipeline defaults: -w ${ds.defaults.windowKb} kb, -s ${ds.defaults.stepKb} kb, depth ${ds.defaults.minDepth}–${ds.defaults.maxDepth}×${ds.defaults.includeIndels ? ", INDELs ON" : ""}. Live edits recompute in browser memory only.`;
+    }
+
+    document.body.classList.add("is-workbench");
     $("loader-panel").hidden = true;
     $("workspace").hidden = false;
     updateInspector(null);
     updateGeneInspector(null);
     switchMainView("explorer");
+    switchDockTab("candidates");
     recomputeAndRender();
 
-    // If peak candidate interval exists and caller didn't override chrom, jump-focus peak chrom cleanly
     if ((!uiOverrides || !uiOverrides.selectedChrom) && analysis && analysis.intervals.length > 0) {
       const topIv = analysis.intervals[0];
-      state.selectedChrom = topIv.chrom;
-      $("chr-select").value = topIv.chrom;
-      renderPlotsOnly();
+      selectChromosome(topIv.chrom, null);
+    }
+
+    if (!chrResizeObserver && typeof ResizeObserver === "function" && $("chr-canvas-wrap")) {
+      chrResizeObserver = new ResizeObserver(() => {
+        if (dataset && analysis && state.view === "explorer") renderPlotsOnly();
+      });
+      chrResizeObserver.observe($("chr-canvas-wrap"));
     }
   }
 
@@ -405,12 +492,7 @@
         const x = e.clientX - rect.left;
         const hit = ov._chrRegions.find((r) => x >= r.x0 && x <= r.x1);
         if (hit && hit.chrom !== state.selectedChrom) {
-          state.selectedChrom = hit.chrom;
-          state.zoomRange = null;
-          state.selectedGene = null;
-          $("chr-select").value = hit.chrom;
-          updateGeneInspector(null);
-          renderPlotsOnly();
+          selectChromosome(hit.chrom, null);
         }
       });
       ov.addEventListener("mousemove", (e) => {
@@ -422,7 +504,7 @@
         tip.hidden = false;
         tip.style.left = `${e.clientX + 12}px`;
         tip.style.top = `${e.clientY + 12}px`;
-        tip.innerHTML = `<strong>${esc(hit.chrom)}</strong> · ${(hit.spanBp / 1e6).toFixed(2)} Mb (click to inspect)`;
+        tip.innerHTML = `<strong>Chr ${esc(hit.chrom)}</strong> · ${(hit.spanBp / 1e6).toFixed(2)} Mb (click to inspect)`;
       });
       ov.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
     }
@@ -464,7 +546,9 @@
         if (best) {
           state.selectedVariant = best;
           updateInspector(best);
+          switchDockTab("inspector");
           renderPlotsOnly();
+          renderTablesOnly();
         } else {
           renderPlotsOnly();
         }
@@ -536,6 +620,7 @@
         if (hit) {
           state.selectedGene = hit.g;
           updateGeneInspector(hit.g);
+          switchDockTab("inspector");
           renderGeneTrackOnly();
         }
       });
@@ -545,6 +630,7 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
         const hit = gn._geneHitState.hits.find((h) => mx >= h.x0 - 3 && mx <= h.x1 + 3 && my >= h.y0 && my <= h.y1);
+        gn.style.cursor = hit ? "pointer" : "default";
         if (!hit) { tip.hidden = true; return; }
         tip.hidden = false;
         tip.style.left = `${e.clientX + 12}px`;
@@ -598,7 +684,10 @@
     });
 
     $("btn-load-other")?.addEventListener("click", () => {
+      document.body.classList.remove("is-workbench");
       $("workspace").hidden = true;
+      $("topbar-center").hidden = true;
+      $("export-menu-top").hidden = true;
       $("loader-panel").hidden = false;
       setStatus("");
     });
@@ -618,15 +707,11 @@
     document.querySelectorAll("#main-view-seg .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchMainView(btn.dataset.view));
     });
-
-    $("chr-select")?.addEventListener("change", (e) => {
-      state.selectedChrom = e.target.value;
-      state.zoomRange = null;
-      state.selectedGene = null;
-      updateGeneInspector(null);
-      renderPlotsOnly();
-      if (state.syncZoom) renderTablesOnly();
+    document.querySelectorAll("#dock-tabs .dock-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchDockTab(btn.dataset.dock));
     });
+
+    $("chr-select")?.addEventListener("change", (e) => selectChromosome(e.target.value, null));
     $("select-metric")?.addEventListener("change", (e) => {
       state.metric = e.target.value;
       renderPlotsOnly();
@@ -664,7 +749,6 @@
 
     $("btn-pan-left")?.addEventListener("click", () => {
       if (!dataset || !state.zoomRange) return;
-      const len = dataset.chromLengths[state.selectedChrom] || 1;
       const [s, e] = state.zoomRange;
       const step = (e - s) * 0.25;
       const ns = Math.max(0, s - step);
@@ -708,17 +792,13 @@
       if (state.syncZoom) renderTablesOnly();
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state.tab = btn.dataset.tab;
-        $("panel-intervals").hidden = state.tab !== "intervals";
-        $("panel-variants").hidden = state.tab !== "variants";
-      });
-    });
     $("var-search")?.addEventListener("input", (e) => {
       state.search = e.target.value;
+      state.page = 0;
+      renderTablesOnly();
+    });
+    $("select-sort")?.addEventListener("change", (e) => {
+      state.sortKey = e.target.value;
       state.page = 0;
       renderTablesOnly();
     });
@@ -741,14 +821,6 @@
       state.page = 0;
       renderTablesOnly();
     });
-    document.querySelectorAll("#variants-table th[data-sort]").forEach((th) => {
-      th.addEventListener("click", () => {
-        const k = th.dataset.sort;
-        state.sortDir = state.sortKey === k && state.sortDir === "asc" ? "desc" : "asc";
-        state.sortKey = k;
-        renderTablesOnly();
-      });
-    });
     $("btn-prev-page")?.addEventListener("click", () => {
       if (state.page > 0) { state.page--; renderTablesOnly(); }
     });
@@ -757,11 +829,18 @@
       renderTablesOnly();
     });
 
+    const dlCsv = () => dataset && analysis && Exporter.exportFilteredDelimited(dataset, TableView.getVisibleVariants(analysis.filtered, dataset, state), ",", "csv");
+    const dlTsv = () => dataset && analysis && Exporter.exportFilteredDelimited(dataset, TableView.getVisibleVariants(analysis.filtered, dataset, state), "\t", "tsv");
+    $("btn-dl-csv")?.addEventListener("click", dlCsv);
+    $("btn-dl-tsv")?.addEventListener("click", dlTsv);
+    $("exp-variants-csv")?.addEventListener("click", dlCsv);
+    $("exp-variants-tsv")?.addEventListener("click", dlTsv);
+
     $("exp-chr-png")?.addEventListener("click", () => {
       if (!dataset || !analysis) return;
       const ch = $("chr-canvas");
       const rect = ch.getBoundingClientRect();
-      Exporter.exportCanvas2xPng(Math.max(800, rect.width), 320, (ctx, w, h) => {
+      Exporter.exportCanvas2xPng(Math.max(800, rect.width), Math.max(300, rect.height), (ctx, w, h) => {
         GenomeView.renderChrToCtx(ctx, w, h, dataset, analysis, state);
       }, `${dataset.name}_${state.selectedChrom}.png`);
     });
@@ -772,18 +851,12 @@
       if (!dataset || !analysis) return;
       const ov = $("overview-canvas");
       const rect = ov.getBoundingClientRect();
-      Exporter.exportCanvas2xPng(Math.max(1000, rect.width), 235, (ctx, w, h) => {
+      Exporter.exportCanvas2xPng(Math.max(1000, rect.width), 220, (ctx, w, h) => {
         GenomeView.renderOverviewToCtx(ctx, w, h, dataset, analysis, state);
       }, `${dataset.name}_manhattan.png`);
     });
     $("exp-overview-svg")?.addEventListener("click", () => {
       if (dataset && analysis) Exporter.downloadText(`${dataset.name}_manhattan.svg`, GenomeView.buildOverviewSvg(dataset, analysis, state), "image/svg+xml");
-    });
-    $("exp-variants-csv")?.addEventListener("click", () => {
-      if (dataset && analysis) Exporter.exportFilteredDelimited(dataset, TableView.getVisibleVariants(analysis.filtered, dataset, state), ",", "csv");
-    });
-    $("exp-variants-tsv")?.addEventListener("click", () => {
-      if (dataset && analysis) Exporter.exportFilteredDelimited(dataset, TableView.getVisibleVariants(analysis.filtered, dataset, state), "\t", "tsv");
     });
     $("exp-window-tsv")?.addEventListener("click", () => dataset && analysis && Exporter.exportWindowTsv(dataset, analysis));
     $("exp-intervals-tsv")?.addEventListener("click", () => dataset && analysis && Exporter.exportIntervalsTsv(dataset, analysis));

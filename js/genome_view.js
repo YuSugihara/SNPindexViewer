@@ -1,4 +1,4 @@
-/* Interactive Genome-wide Manhattan Plot & Zoomable Chromosome Explorer (Okabe-Ito Publication Palette) */
+/* Interactive Genome Minimap & Dynamic-Height Chromosome Explorer (Okabe-Ito Palette) */
 (function (root) {
   "use strict";
 
@@ -11,7 +11,7 @@
     dotBulk1: "#56B4E9",
     dotBulk2: "#E69F00",
     high: "#7B2C6F",
-    moderate: "#475569",
+    moderate: "#334155",
     baseline: "#334155",
   };
 
@@ -20,13 +20,13 @@
     const get = (v, fb) => (cs.getPropertyValue(v) || "").trim() || fb;
     return {
       surface: get("--surface", "#ffffff"),
-      surfaceSub: get("--surface-sub", "#f8fafc"),
-      ink: get("--ink", "#0f172a"),
-      muted: get("--ink-muted", "#475569"),
-      border: get("--border", "#e2e8f0"),
-      borderStrong: get("--border-strong", "#cbd5e1"),
-      accent: get("--accent", "#0f766e"),
-      grid: get("--grid-line", "#e8edf2"),
+      surfaceSub: get("--surface-sub", "#fafbfc"),
+      ink: get("--ink", "#181d24"),
+      muted: get("--ink-muted", "#525e6e"),
+      border: get("--border", "#e3e7ed"),
+      borderStrong: get("--border-strong", "#cbd3de"),
+      signal: get("--signal", "#d55e00"),
+      grid: get("--grid-line", "#edf0f4"),
       ...PALETTE,
     };
   }
@@ -35,12 +35,13 @@
     const dpr = Math.max(window.devicePixelRatio || 1, 1);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(320, Math.round(rect.width || (canvas.parentElement && canvas.parentElement.clientWidth) || 900));
-    const h = cssHeight || Math.max(160, Math.round(rect.height || 230));
+    const h = cssHeight;
+    canvas.style.height = `${h}px`;
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h, dpr };
+    return { ctx, w, h };
   }
 
   function getMetricMeta(dataset, metric) {
@@ -133,7 +134,7 @@
     const allSpans = otherSpan > 0 ? [...spans, otherSpan] : spans;
     const totalRaw = allSpans.reduce((a, b) => a + b, 0) || 1;
     const nSlots = allSpans.length;
-    const gapPx = nSlots > 1 ? Math.min(6, Math.max(2, plotW * 0.005)) : 0;
+    const gapPx = nSlots > 1 ? Math.min(5, Math.max(2, plotW * 0.004)) : 0;
     const usableW = Math.max(50, plotW - gapPx * Math.max(0, nSlots - 1));
 
     let xCursor = 0;
@@ -164,7 +165,7 @@
       ctx.save();
       ctx.beginPath();
       ctx.arc(x, y, 6.5, 0, Math.PI * 2);
-      ctx.strokeStyle = "#0f172a";
+      ctx.strokeStyle = "#181d24";
       ctx.lineWidth = 2;
       ctx.fillStyle = "#fde047";
       ctx.fill();
@@ -183,18 +184,18 @@
       ctx.stroke();
     } else if (v.impact === "MODERATE") {
       ctx.strokeStyle = modColor;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(x - 3.5, y);
-      ctx.lineTo(x + 3.5, y);
-      ctx.moveTo(x, y - 3.5);
-      ctx.lineTo(x, y + 3.5);
+      ctx.moveTo(x - 3.4, y);
+      ctx.lineTo(x + 3.4, y);
+      ctx.moveTo(x, y - 3.4);
+      ctx.lineTo(x, y + 3.4);
       ctx.stroke();
     } else {
       ctx.fillStyle = baseColor;
-      ctx.globalAlpha = 0.62;
+      ctx.globalAlpha = 0.58;
       ctx.beginPath();
-      ctx.arc(x, y, 2.0, 0, Math.PI * 2);
+      ctx.arc(x, y, 1.9, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
     }
@@ -236,7 +237,6 @@
     ctx.fillStyle = fillStyle;
     const drawSide = (sign) => {
       let inPeak = false;
-      ctx.beginPath();
       for (let i = 0; i < wins.length; i++) {
         const w = wins[i];
         const mv = metricMeta.winVal(w);
@@ -277,38 +277,42 @@
     ctx.restore();
   }
 
-  function drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal) {
-    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+  function drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, showYTitle, compact) {
+    ctx.font = compact
+      ? '10px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif'
+      : '10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    for (const tick of metricMeta.ticks) {
+    const ticks = compact && !metricMeta.twoSided ? [0.0, 0.5, 1.0] : metricMeta.ticks;
+    for (const tick of ticks) {
       const y = yScale(tick);
       ctx.save();
       const isBase = Math.abs(tick - metricMeta.baseline) < 1e-6;
       ctx.strokeStyle = isBase ? pal.baseline : pal.grid;
       if (isBase) ctx.setLineDash([4, 3]);
-      ctx.lineWidth = isBase ? 1.1 : 0.8;
+      ctx.lineWidth = isBase ? 1.0 : 0.8;
       ctx.beginPath();
       ctx.moveTo(pad.l, y);
       ctx.lineTo(pad.l + plotW, y);
       ctx.stroke();
       ctx.restore();
       ctx.fillStyle = pal.muted;
-      ctx.fillText(tick.toFixed(metricMeta.twoSided ? 1 : 2), pad.l - 7, y);
+      ctx.fillText(tick.toFixed(metricMeta.twoSided ? 1 : (compact ? 1 : 2)), pad.l - 6, y);
     }
 
-    ctx.save();
-    ctx.translate(15, pad.t + plotH / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.textAlign = "center";
-    ctx.fillStyle = pal.ink;
-    ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-    ctx.fillText(metricMeta.label, 0, 0);
-    ctx.restore();
+    if (showYTitle) {
+      ctx.save();
+      ctx.translate(15, pad.t + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = "center";
+      ctx.fillStyle = pal.ink;
+      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+      ctx.fillText(metricMeta.label, 0, 0);
+      ctx.restore();
+    }
   }
 
   function drawFourSidedFrame(ctx, pad, plotW, plotH, pal) {
-    // Subtle top/right, stronger left/bottom (#22272E)
     ctx.strokeStyle = pal.borderStrong;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -318,7 +322,7 @@
     ctx.stroke();
 
     ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 1.15;
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.moveTo(pad.l, pad.t);
     ctx.lineTo(pad.l, pad.t + plotH);
@@ -329,9 +333,9 @@
   function renderOverviewToCtx(ctx, w, h, dataset, analysis, state) {
     const pal = themeColors();
     const metricMeta = getMetricMeta(dataset, state.metric || "delta");
-    const pad = { l: 58, r: 18, t: 16, b: 36 };
+    const pad = { l: 42, r: 10, t: 6, b: 19 };
     const plotW = Math.max(100, w - pad.l - pad.r);
-    const plotH = Math.max(80, h - pad.t - pad.b);
+    const plotH = Math.max(50, h - pad.t - pad.b);
 
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = pal.surface;
@@ -348,11 +352,11 @@
         ctx.fillRect(xStart, pad.t, bandW, plotH);
       }
       if (!reg.isOther && reg.chrom === state.selectedChrom) {
-        ctx.fillStyle = "rgba(15, 118, 110, 0.08)";
+        ctx.fillStyle = "rgba(213, 94, 0, 0.06)";
         ctx.fillRect(xStart, pad.t, bandW, plotH);
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(xStart + 0.5, pad.t + 0.5, Math.max(1, bandW - 1), plotH - 1);
+        // Clean vermilion top selection bar instead of teal box
+        ctx.fillStyle = pal.signal;
+        ctx.fillRect(xStart, pad.t, bandW, 2.5);
       }
       if (reg.isOther && reg.idx > 0) {
         ctx.save();
@@ -366,7 +370,7 @@
       }
     }
 
-    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal);
+    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, false, true);
 
     for (const reg of regions) {
       const xBase = pad.l + reg.x0;
@@ -374,7 +378,7 @@
       if (reg.isOther) {
         const vars = reg.otherVars || [];
         const nO = vars.length || 1;
-        const stride = nO > 1500 ? Math.ceil(nO / 1500) : 1;
+        const stride = nO > 800 ? Math.ceil(nO / 800) : 1;
         for (let i = 0; i < nO; i += stride) {
           const v = vars[i];
           const x = xBase + ((i + 0.5) / nO) * bw;
@@ -383,7 +387,7 @@
       } else {
         const xMap = (bp) => xBase + (Math.min(Math.max(bp, 0), reg.spanBp) / reg.spanBp) * bw;
         const vars = analysis.byChr.get(reg.chrom) || [];
-        const stride = vars.length > 2200 ? Math.ceil(vars.length / 2200) : 1;
+        const stride = vars.length > 1500 ? Math.ceil(vars.length / 1500) : 1;
         for (let i = 0; i < vars.length; i += stride) {
           const v = vars[i];
           drawVariantDot(ctx, xMap(v.pos), yScale(metricMeta.varVal(v)), v, metricMeta.dotColor, pal.high, pal.moderate, false);
@@ -394,26 +398,26 @@
           drawPeakFill(ctx, wins, (bp) => xMap(bp), yScale, metricMeta, pal.peakFill);
           if (metricMeta.showCI) {
             if (metricMeta.twoSided) {
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(Math.abs(u.meanP99)), pal.p99, 1.3);
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(-Math.abs(u.meanP99)), pal.p99, 1.3);
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(Math.abs(u.meanP95)), pal.p95, 1.15, [4, 3]);
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(-Math.abs(u.meanP95)), pal.p95, 1.15, [4, 3]);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(Math.abs(u.meanP99)), pal.p99, 1.15);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(-Math.abs(u.meanP99)), pal.p99, 1.15);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(Math.abs(u.meanP95)), pal.p95, 1.0, [3, 2.5]);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(-Math.abs(u.meanP95)), pal.p95, 1.0, [3, 2.5]);
             } else {
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(u.meanP99), pal.p99, 1.3);
-              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(u.meanP95), pal.p95, 1.15, [4, 3]);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(u.meanP99), pal.p99, 1.15);
+              drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(u.meanP95), pal.p95, 1.0, [3, 2.5]);
             }
           }
-          drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(metricMeta.winVal(u)), pal.mean, 2.1, null, pal.surface);
+          drawLineSeries(ctx, wins, (u) => xMap(u.pos), (u) => yScale(metricMeta.winVal(u)), pal.mean, 1.85, null, pal.surface);
         }
       }
 
-      ctx.fillStyle = !reg.isOther && reg.chrom === state.selectedChrom ? pal.accent : pal.ink;
+      ctx.fillStyle = !reg.isOther && reg.chrom === state.selectedChrom ? pal.signal : pal.ink;
       ctx.font = !reg.isOther && reg.chrom === state.selectedChrom
-        ? '700 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif'
-        : '500 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+        ? '700 10px "SF Mono", ui-monospace, monospace'
+        : '500 10px "SF Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(reg.chrom, xBase + bw / 2, pad.t + plotH + 8);
+      ctx.fillText(reg.chrom, xBase + bw / 2, pad.t + plotH + 4);
     }
 
     drawFourSidedFrame(ctx, pad, plotW, plotH, pal);
@@ -428,7 +432,7 @@
 
   function drawOverview(canvas, dataset, analysis, state) {
     if (!canvas) return;
-    const { ctx, w, h } = resizeHiDpiCanvas(canvas, 235);
+    const { ctx, w, h } = resizeHiDpiCanvas(canvas, 102);
     canvas._chrRegions = renderOverviewToCtx(ctx, w, h, dataset, analysis, state);
   }
 
@@ -447,13 +451,12 @@
     ctx.fillStyle = pal.surface;
     ctx.fillRect(0, 0, w, h);
 
-    const pad = { l: 58, r: 18, t: 14, b: 32 };
+    const pad = { l: 58, r: 34, t: 10, b: 28 };
     const plotW = Math.max(120, w - pad.l - pad.r);
     const plotH = Math.max(120, h - pad.t - pad.b);
     const yScale = (val) => pad.t + ((metricMeta.yMax - val) / (metricMeta.yMax - metricMeta.yMin)) * plotH;
     const xScale = (pos) => pad.l + ((pos - xStart) / span) * plotW;
 
-    // Vertical gridlines matching bottom ticks
     ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 0.8;
     for (let i = 1; i < 6; i++) {
@@ -464,7 +467,7 @@
       ctx.stroke();
     }
 
-    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal);
+    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, true, false);
 
     ctx.save();
     ctx.beginPath();
@@ -504,13 +507,26 @@
       }
     }
     drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(metricMeta.winVal(u)), pal.mean, 2.7, null, pal.surface);
+
+    // Subtle vertical crosshair when a variant is selected
+    if (state.selectedVariant && state.selectedVariant.chrom === chrom && state.selectedVariant.pos >= xStart && state.selectedVariant.pos <= xEnd) {
+      const sx = xScale(state.selectedVariant.pos);
+      ctx.strokeStyle = "rgba(213, 94, 0, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(sx, pad.t);
+      ctx.lineTo(sx, pad.t + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.restore();
 
     drawFourSidedFrame(ctx, pad, plotW, plotH, pal);
 
     const bottomY = pad.t + plotH;
     ctx.fillStyle = pal.muted;
-    ctx.font = '11px "SF Mono", ui-monospace, Menlo, monospace';
+    ctx.font = '10.5px "SF Mono", ui-monospace, Menlo, monospace';
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     for (let i = 0; i <= 6; i++) {
@@ -528,10 +544,10 @@
     if (state.brush && state.brush.active) {
       const bx0 = Math.max(pad.l, Math.min(state.brush.startX, state.brush.curX));
       const bx1 = Math.min(pad.l + plotW, Math.max(state.brush.startX, state.brush.curX));
-      ctx.fillStyle = "rgba(15, 118, 110, 0.16)";
+      ctx.fillStyle = "rgba(213, 94, 0, 0.12)";
       ctx.fillRect(bx0, pad.t, bx1 - bx0, plotH);
-      ctx.strokeStyle = pal.accent;
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = pal.signal;
+      ctx.lineWidth = 1.1;
       ctx.strokeRect(bx0, pad.t, bx1 - bx0, plotH);
     }
 
@@ -540,9 +556,16 @@
 
   function drawChrExplorer(canvas, legendEl, dataset, analysis, state) {
     if (!canvas) return;
-    canvas.style.height = "320px";
-    const { ctx, w, h } = resizeHiDpiCanvas(canvas, 320);
-    canvas._hitState = renderChrToCtx(ctx, w, h, dataset, analysis, state);
+    const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : 300;
+    const targetH = Math.min(520, Math.max(210, parentH || 300));
+    const dpr = Math.max(window.devicePixelRatio || 1, 1);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(320, Math.round(rect.width || (canvas.parentElement && canvas.parentElement.clientWidth) || 900));
+    canvas.width = w * dpr;
+    canvas.height = targetH * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas._hitState = renderChrToCtx(ctx, w, targetH, dataset, analysis, state);
 
     if (legendEl) {
       const pal = themeColors();
@@ -558,7 +581,7 @@
       items.push(`<span class="legend-item"><span class="legend-dot" style="background:${metricMeta.dotColor}"></span>Variant</span>`);
       if (dataset.hasImpact) {
         items.push(`<span class="legend-item"><strong style="color:${pal.high}">×</strong> HIGH</span>`);
-        items.push(`<span class="legend-item"><strong style="color:${pal.moderate}">+</strong> MODERATE</span>`);
+        items.push(`<span class="legend-item"><strong style="color:${pal.moderate}">+</strong> MOD</span>`);
       }
       legendEl.innerHTML = items.join("");
     }
@@ -592,7 +615,7 @@
     const yScale = (v) => pad.t + ((metricMeta.yMax - v) / (metricMeta.yMax - metricMeta.yMin)) * plotH;
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif">`,
-      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Genome-wide ${svgEsc(metricMeta.label)} (${svgEsc(dataset.name)})</text>`,
+      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Genome-wide ${svgEsc(metricMeta.label)} (${svgEsc(dataset.name)})</text>`,
     ];
 
     for (const reg of regions) {
@@ -603,9 +626,9 @@
     for (const tk of metricMeta.ticks) {
       const y = yScale(tk).toFixed(1);
       const isBase = Math.abs(tk - metricMeta.baseline) < 1e-6;
-      const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#e8edf2"';
+      const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#edf0f4"';
       parts.push(`<line x1="${pad.l}" y1="${y}" x2="${pad.l + plotW}" y2="${y}"${dash} stroke-width="1"/>`);
-      parts.push(`<text x="${pad.l - 8}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#475569">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
+      parts.push(`<text x="${pad.l - 8}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
     }
 
     for (const reg of regions) {
@@ -652,9 +675,9 @@
           parts.push(`<path d="${polylinePath(wins.map((u) => [xMap(u.pos), yScale(metricMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.1"/>`);
         }
       }
-      parts.push(`<text x="${(xBase + bw / 2).toFixed(1)}" y="${pad.t + plotH + 18}" text-anchor="middle" font-size="11" fill="#0f172a">${svgEsc(reg.chrom)}</text>`);
+      parts.push(`<text x="${(xBase + bw / 2).toFixed(1)}" y="${pad.t + plotH + 18}" text-anchor="middle" font-size="11" fill="#181d24">${svgEsc(reg.chrom)}</text>`);
     }
-    parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd5e1"/></svg>`);
+    parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd3de"/></svg>`);
     return parts.join("\n");
   }
 
@@ -677,14 +700,14 @@
 
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif">`,
-      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Chr ${svgEsc(chrom)} — ${svgEsc(metricMeta.label)} (${Math.round(xStart).toLocaleString("en-US")}..${Math.round(xEnd).toLocaleString("en-US")} bp)</text>`,
+      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Chr ${svgEsc(chrom)} — ${svgEsc(metricMeta.label)} (${Math.round(xStart).toLocaleString("en-US")}..${Math.round(xEnd).toLocaleString("en-US")} bp)</text>`,
     ];
     for (const tk of metricMeta.ticks) {
       const yv = yMap(tk).toFixed(1);
       const isBase = Math.abs(tk - metricMeta.baseline) < 1e-6;
-      const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#e8edf2"';
+      const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#edf0f4"';
       parts.push(`<line x1="${pad.l}" y1="${yv}" x2="${pad.l + plotW}" y2="${yv}"${dash} stroke-width="1"/>`);
-      parts.push(`<text x="${pad.l - 8}" y="${yv}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#475569">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
+      parts.push(`<text x="${pad.l - 8}" y="${yv}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
     }
     const stride = chromVars.length > 5000 ? Math.ceil(chromVars.length / 5000) : 1;
     for (let i = 0; i < chromVars.length; i++) {
@@ -715,7 +738,7 @@
       parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(metricMeta.winVal(u))]))}" fill="none" stroke="#ffffff" stroke-width="4.2"/>`);
       parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(metricMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.6"/>`);
     }
-    parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd5e1"/></svg>`);
+    parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd3de"/></svg>`);
     return parts.join("\n");
   }
 

@@ -1,8 +1,9 @@
-/* Candidate Loci Intervals and Sortable/Paginated Variants Table for SNPindexViewer */
+/* High-density Split-Dock Peak Cards and Scannable Candidate List for SNPindexViewer */
 (function (root) {
   "use strict";
 
   const PAGE_SIZE = 50;
+  const IMPACT_RANK = { HIGH: 4, MODERATE: 3, LOW: 2, MODIFIER: 1 };
 
   function esc(s) {
     return String(s ?? "")
@@ -31,36 +32,33 @@
     return val >= th;
   }
 
-  function renderIntervals(tbody, intervals, dataset, onSelectInterval) {
-    if (!tbody) return;
+  function renderPeaks(container, intervals, dataset, onSelectInterval) {
+    if (!container) return;
     if (!intervals.length) {
-      tbody.innerHTML = '<tr><td colspan="10" class="muted">No sliding windows exceeded the p95 threshold under current filters.</td></tr>';
+      container.innerHTML = '<div class="small-note muted">No windows exceeded p95 under current filters.</div>';
       return;
     }
-    tbody.innerHTML = intervals
-      .map((iv, idx) => {
-        const spanKb = ((iv.end - iv.start + 1) / 1000).toFixed(1);
-        const badge = iv.isP99
-          ? '<span class="sig-pill sig-p99">p99</span>'
-          : '<span class="sig-pill sig-p95">p95</span>';
-        return `<tr data-iv-idx="${idx}">
-          <td class="mono">${esc(iv.chrom)} ${badge}</td>
-          <td class="mono">${fmtNum(iv.start)}</td>
-          <td class="mono">${fmtNum(iv.end)}</td>
-          <td class="mono">${spanKb}</td>
-          <td class="mono">${fmtNum(iv.peakPos)}</td>
-          <td class="mono"><strong>${iv.peakVal.toFixed(4)}</strong></td>
-          <td class="mono">${iv.peakP99.toFixed(4)}</td>
-          <td class="mono">${iv.p99Snps}</td>
-          <td class="mono">${iv.p95Snps}</td>
-          <td class="mono">${iv.highMod}</td>
-        </tr>`;
-      })
-      .join("");
+    const metricShort = isQtl(dataset) ? "ΔIdx" : "Idx";
+    container.innerHTML = intervals.slice(0, 12).map((iv, idx) => {
+      const spanMb = ((iv.end - iv.start + 1) / 1e6).toFixed(2);
+      const badge = iv.isP99
+        ? '<span class="sig-pill sig-p99">p99</span>'
+        : '<span class="sig-pill sig-p95">p95</span>';
+      return `<button type="button" class="peak-card ${iv.isP99 ? "is-p99" : ""}" data-iv-idx="${idx}">
+        <div class="peak-top">
+          <strong class="mono">Chr ${esc(iv.chrom)}: ${(iv.start / 1e6).toFixed(2)}–${(iv.end / 1e6).toFixed(2)} Mb</strong>
+          <span>${badge} <strong class="mono">${metricShort} ${iv.peakVal.toFixed(3)}</strong></span>
+        </div>
+        <div class="peak-meta">
+          <span>Span ${spanMb} Mb · Peak ${(iv.peakPos / 1e6).toFixed(2)} Mb</span>
+          <span>${iv.highMod} HIGH/MOD · ${iv.p99Snps} p99 SNPs</span>
+        </div>
+      </button>`;
+    }).join("");
 
-    tbody.querySelectorAll("tr[data-iv-idx]").forEach((tr) => {
-      tr.addEventListener("click", () => {
-        const iv = intervals[Number(tr.dataset.ivIdx)];
+    container.querySelectorAll(".peak-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const iv = intervals[Number(btn.dataset.ivIdx)];
         if (iv && onSelectInterval) onSelectInterval(iv);
       });
     });
@@ -89,23 +87,32 @@
       out.push(v);
     }
 
-    const key = state.sortKey || "pos";
-    const dir = state.sortDir === "desc" ? -1 : 1;
+    const key = state.sortKey || "impact";
     out.sort((a, b) => {
-      let av = a[key];
-      let bv = b[key];
-      if (key === "value") {
-        av = qtl ? Math.abs(a.delta) : a.snpIndex;
-        bv = qtl ? Math.abs(b.delta) : b.snpIndex;
+      if (key === "impact") {
+        const ra = IMPACT_RANK[a.impact] || 0;
+        const rb = IMPACT_RANK[b.impact] || 0;
+        if (rb !== ra) return rb - ra;
+        const va = qtl ? Math.abs(a.delta) : a.snpIndex;
+        const vb = qtl ? Math.abs(b.delta) : b.snpIndex;
+        return vb - va || a.pos - b.pos;
       }
-      if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir;
-      return String(av ?? "").localeCompare(String(bv ?? "")) * dir;
+      if (key === "value") {
+        const va = qtl ? Math.abs(a.delta) : a.snpIndex;
+        const vb = qtl ? Math.abs(b.delta) : b.snpIndex;
+        return vb - va || a.pos - b.pos;
+      }
+      if (key === "depth") {
+        return b.depth - a.depth || a.pos - b.pos;
+      }
+      const chCmp = String(a.chrom).localeCompare(String(b.chrom), undefined, { numeric: true });
+      return chCmp !== 0 ? chCmp : a.pos - b.pos;
     });
     return out;
   }
 
-  function renderVariantsTable(tbody, pageInfoEl, countLabelEl, rows, dataset, state, onSelectVariant) {
-    if (!tbody) return;
+  function renderCandidateList(container, pageInfoEl, countLabelEl, rows, dataset, state, onSelectVariant) {
+    if (!container) return;
     const qtl = isQtl(dataset);
     const total = rows.length;
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -115,51 +122,51 @@
     const start = state.page * PAGE_SIZE;
     const slice = rows.slice(start, start + PAGE_SIZE);
 
-    if (countLabelEl) countLabelEl.textContent = `${fmtNum(total)} matching variants`;
-    if (pageInfoEl) pageInfoEl.textContent = `Page ${state.page + 1} of ${totalPages} (${fmtNum(total)} rows)`;
+    if (countLabelEl) countLabelEl.textContent = `${fmtNum(total)} matches`;
+    if (pageInfoEl) pageInfoEl.textContent = `Page ${state.page + 1}/${totalPages}`;
 
     if (!slice.length) {
-      tbody.innerHTML = '<tr><td colspan="10" class="muted">No variants match the active filters.</td></tr>';
+      container.innerHTML = '<div class="small-note muted" style="padding:12px 4px">No variants match the active filters.</div>';
       return;
     }
 
-    tbody.innerHTML = slice
-      .map((v, idx) => {
-        const isP99 = isVariantSig(v, dataset, "p99");
-        const isP95 = isVariantSig(v, dataset, "p95");
-        const sigBadge = isP99
-          ? '<span class="sig-pill sig-p99">p99</span>'
-          : isP95
-            ? '<span class="sig-pill sig-p95">p95</span>'
-            : '<span class="sig-pill sig-ns">ns</span>';
-        const imp = v.impact || "—";
-        const impCls = v.impact ? `impact-${esc(v.impact)}` : "muted";
-        const dpStr = qtl ? `${v.bulk1Depth} / ${v.bulk2Depth}` : `${v.depth}`;
-        const valNum = variantMetricVal(v, dataset);
-        const metaParts = [];
-        if (v.ref && v.alt) metaParts.push(`${v.ref}→${v.alt}`);
-        if (v.gene) metaParts.push(v.gene);
-        if (v.hgvsP) metaParts.push(v.hgvsP);
-        else if (v.effect) metaParts.push(v.effect);
-        const isSel = state.selectedVariant && state.selectedVariant.chrom === v.chrom && state.selectedVariant.pos === v.pos;
-        return `<tr data-row-idx="${start + idx}" class="${isSel ? "is-selected" : ""}">
-          <td class="mono">${esc(v.chrom)}</td>
-          <td class="mono">${fmtNum(v.pos)}</td>
-          <td>${esc(v.variant)}</td>
-          <td class="${impCls}">${esc(imp)}</td>
-          <td class="mono">${dpStr}</td>
-          <td class="mono"><strong>${valNum.toFixed(4)}</strong></td>
-          <td class="mono">${v.p95.toFixed(4)}</td>
-          <td class="mono">${v.p99.toFixed(4)}</td>
-          <td>${sigBadge}</td>
-          <td class="mono">${esc(metaParts.join(" · ") || "—")}</td>
-        </tr>`;
-      })
-      .join("");
+    container.innerHTML = slice.map((v, idx) => {
+      const isP99 = isVariantSig(v, dataset, "p99");
+      const isP95 = isVariantSig(v, dataset, "p95");
+      const sigBadge = isP99
+        ? '<span class="sig-pill sig-p99">p99</span>'
+        : isP95
+          ? '<span class="sig-pill sig-p95">p95</span>'
+          : '<span class="sig-pill sig-ns">ns</span>';
+      const impBadge = v.impact ? `<span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span>` : "";
+      const valNum = variantMetricVal(v, dataset);
+      const dpStr = qtl ? `B1:${v.bulk1Depth}/B2:${v.bulk2Depth}` : `DP:${v.depth}`;
+      const primaryTitle = v.gene ? esc(v.gene) : `${esc(v.chrom)}:${fmtNum(v.pos)}`;
+      const alleleTxt = v.ref && v.alt ? `${esc(v.ref)}→${esc(v.alt)}` : esc(v.variant);
+      const effTxt = v.hgvsP ? `${esc(v.effect || "")} (${esc(v.hgvsP)})` : esc(v.effect || "intergenic/unannotated");
+      const isSel = state.selectedVariant && state.selectedVariant.chrom === v.chrom && state.selectedVariant.pos === v.pos;
 
-    tbody.querySelectorAll("tr[data-row-idx]").forEach((tr) => {
-      tr.addEventListener("click", () => {
-        const v = rows[Number(tr.dataset.rowIdx)];
+      return `<div class="cand-item ${isSel ? "is-selected" : ""}" data-row-idx="${start + idx}">
+        <div class="cand-line1">
+          <div class="cand-locus">
+            <span class="cand-gene">${primaryTitle}</span>
+            ${impBadge}
+          </div>
+          <div class="cand-score">
+            ${sigBadge}
+            <strong class="mono">${valNum.toFixed(3)}</strong>
+          </div>
+        </div>
+        <div class="cand-line2">
+          <span class="mono">${esc(v.chrom)}:${fmtNum(v.pos)} · ${alleleTxt}</span>
+          <span>${effTxt} · <span class="mono">${dpStr}</span></span>
+        </div>
+      </div>`;
+    }).join("");
+
+    container.querySelectorAll(".cand-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        const v = rows[Number(el.dataset.rowIdx)];
         if (v && onSelectVariant) onSelectVariant(v);
       });
     });
@@ -168,9 +175,9 @@
   root.SNPindexViewer = root.SNPindexViewer || {};
   root.SNPindexViewer.TableView = {
     PAGE_SIZE,
-    renderIntervals,
+    renderPeaks,
     getVisibleVariants,
-    renderVariantsTable,
+    renderCandidateList,
     isVariantSig,
     variantMetricVal,
   };

@@ -172,7 +172,7 @@
         <div class="qc-kpi"><span>Total VCF Records</span><strong class="mono">${fmtInt(totalVcf)}</strong></div>
         <div class="qc-kpi"><span>Kept Variants</span><strong class="mono">${fmtInt(keptVars)}</strong>${keptSnps !== null ? `<small class="muted">${fmtInt(keptSnps)} SNPs · ${fmtInt(keptIndels)} INDELs</small>` : ""}</div>
         <div class="qc-kpi"><span>Sliding Windows</span><strong class="mono">${fmtInt(analysis.allWindows.length)}</strong><small class="muted">Active live view</small></div>
-        <div class="qc-kpi"><span>Candidate Loci</span><strong class="mono">${fmtInt(analysis.intervals.length)}</strong><small class="muted">${analysis.intervals.filter((i) => i.isP99).length} reaching p99</small></div>
+        <div class="qc-kpi"><span>Candidate Loci</span><strong class="mono">${fmtInt(analysis.intervals.length)}</strong><small class="muted">${analysis.intervals.filter((i) => i.isP99).length} regions reaching p99</small></div>
       </div>
 
       <article class="card">

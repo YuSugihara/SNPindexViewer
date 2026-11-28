@@ -164,6 +164,7 @@
 
   function detectCandidateIntervals(dataset, windowsByChr, byChr) {
     const qtl = isQtlseq(dataset);
+    const minWinVariants = dataset.variants.length >= 1000 ? 3 : 1;
     const intervals = [];
 
     for (const chrom of dataset.chroms) {
@@ -172,7 +173,10 @@
       let cur = null;
 
       for (const w of wins) {
-        if (!Number.isFinite(w.meanIdx)) continue;
+        if (!Number.isFinite(w.meanIdx) || w.n < minWinVariants) {
+          if (cur) { intervals.push(cur); cur = null; }
+          continue;
+        }
         const metric = qtl ? Math.abs(w.meanIdx) : w.meanIdx;
         const th95 = qtl ? Math.abs(w.meanP95) : w.meanP95;
         const th99 = qtl ? Math.abs(w.meanP99) : w.meanP99;
