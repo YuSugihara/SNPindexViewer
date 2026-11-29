@@ -61,7 +61,7 @@ def copy_scrubbed_json(src, dst, out_name):
 
 
 def build_mutmap_demo():
-    src_name = "out_mutmap_hit1917_pl1"
+    src_name = "out_v3_mutmap_hit1917_pl1"
     src_dir = os.path.join(BENCH, src_name)
     dst_dir = os.path.join(DEMOS_DIR, "mutmap_hit1917_pl1")
     os.makedirs(dst_dir, exist_ok=True)
@@ -79,7 +79,7 @@ def build_mutmap_demo():
 
 
 def build_qtlseq_demo():
-    src_name = "out_qtlseq_nor_hit_ril"
+    src_name = "out_v3_qtlseq_nor_hit_ril"
     src_dir = os.path.join(BENCH, src_name)
     dst_dir = os.path.join(DEMOS_DIR, "qtlseq_nor_hit_ril")
     os.makedirs(dst_dir, exist_ok=True)

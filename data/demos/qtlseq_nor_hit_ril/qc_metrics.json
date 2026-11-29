@@ -1,7 +1,7 @@
 {
   "ref_len_bp": 375049285,
   "n_contigs": 63,
-  "median_chr_bp": 29828028,
+  "median_chr_bp": 29958434,
   "fastq": [
     {
       "mode": "fastp",
@@ -26,7 +26,9 @@
       "adapter_trimmed_rate": 0.0054,
       "fastp_dup_rate": 0.0248,
       "est_raw_coverage": 12.47,
-      "est_trimmed_coverage": 11.89
+      "est_trimmed_coverage": 11.89,
+      "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15",
+      "trim_reason": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 96.2%"
     },
     {
       "mode": "fastp",
@@ -51,7 +53,9 @@
       "adapter_trimmed_rate": 0.0032,
       "fastp_dup_rate": 0.0235,
       "est_raw_coverage": 11.58,
-      "est_trimmed_coverage": 10.15
+      "est_trimmed_coverage": 10.15,
+      "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15",
+      "trim_reason": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 89.5%"
     }
   ],
   "bam": {
@@ -174,16 +178,17 @@
     "step": 50,
     "min_contig_len": 1000000,
     "seed": 42,
-    "trim": false,
-    "trim_params": null
+    "trim": true,
+    "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15"
   },
   "auto_parameter_reasons": {
     "min_depth": "auto from lowest sample VCF median depth 7.0x",
     "max_depth": "auto from max sample VCF median 9.0x / p99 26.0x",
-    "window": "auto from median chr 29.83 Mb & 199.5 variants/Mb",
+    "window": "auto from contig N50 29.96 Mb & 198.5 variants/Mb",
     "step": "auto (~window/20 for -w 1000 kb)",
     "min_contig_len": "auto: 12/63 contigs >= 0.5% of 375.0 Mb genome (51 smaller grouped in Other)",
-    "seed": "user-specified (default 42)"
+    "seed": "user-specified (default 42)",
+    "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 89.5%"
   },
   "filter_summary": {
     "total_vcf_records": 226357,

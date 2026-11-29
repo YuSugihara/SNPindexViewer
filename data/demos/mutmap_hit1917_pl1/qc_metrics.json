@@ -1,7 +1,7 @@
 {
   "ref_len_bp": 375049285,
   "n_contigs": 63,
-  "median_chr_bp": 29828028,
+  "median_chr_bp": 29958434,
   "fastq": [
     {
       "mode": "fastp",
@@ -26,7 +26,9 @@
       "adapter_trimmed_rate": 0.004,
       "fastp_dup_rate": 0.0811,
       "est_raw_coverage": 15.06,
-      "est_trimmed_coverage": 13.1
+      "est_trimmed_coverage": 13.1,
+      "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15",
+      "trim_reason": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 79.6%"
     },
     {
       "mode": "fastp",
@@ -51,7 +53,9 @@
       "adapter_trimmed_rate": 0.0055,
       "fastp_dup_rate": 0.0118,
       "est_raw_coverage": 13.96,
-      "est_trimmed_coverage": 11.64
+      "est_trimmed_coverage": 11.64,
+      "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15",
+      "trim_reason": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 87.5%"
     }
   ],
   "bam": {
@@ -133,20 +137,21 @@
   "resolved_parameters": {
     "min_depth": 4,
     "max_depth": 50,
-    "window": 3000,
-    "step": 200,
+    "window": 2000,
+    "step": 100,
     "min_contig_len": 1000000,
     "seed": 42,
-    "trim": false,
-    "trim_params": null
+    "trim": true,
+    "trim_params": "-q 20 -l 50 --cut_front --cut_tail --cut_window_size 4 --cut_mean_quality 15"
   },
   "auto_parameter_reasons": {
     "min_depth": "auto from lowest sample VCF median depth 8.0x",
     "max_depth": "auto from max sample VCF median 9.0x / p99 25.0x",
-    "window": "auto from median chr 29.83 Mb & 3.2 variants/Mb",
-    "step": "auto (~window/20 for -w 3000 kb)",
+    "window": "auto from contig N50 29.96 Mb & 3.2 variants/Mb",
+    "step": "auto (~window/20 for -w 2000 kb)",
     "min_contig_len": "auto: 12/63 contigs >= 0.5% of 375.0 Mb genome (51 smaller grouped in Other)",
-    "seed": "user-specified (default 42)"
+    "seed": "user-specified (default 42)",
+    "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 87.5%"
   },
   "filter_summary": {
     "total_vcf_records": 116948,
@@ -196,14 +201,14 @@
     }
   },
   "window": {
-    "window_kb": 3000,
-    "n_windows": 1696,
-    "n_nonempty_windows": 1693,
-    "pct_empty_windows": 0.18,
-    "mean_variants_per_window": 9.4,
-    "median_variants_per_window": 9.0,
-    "p10_variants_per_window": 5.0,
-    "p90_variants_per_window": 14.0,
+    "window_kb": 2000,
+    "n_windows": 3490,
+    "n_nonempty_windows": 3464,
+    "pct_empty_windows": 0.74,
+    "mean_variants_per_window": 6.3,
+    "median_variants_per_window": 6.0,
+    "p10_variants_per_window": 3.0,
+    "p90_variants_per_window": 10.0,
     "index_column": "SNPindex",
     "index_mean": 0.52,
     "index_median": 0.5,
