@@ -724,13 +724,11 @@
     $("btn-demo-mutmap")?.addEventListener("click", () => {
       loadUrlDemo("data/demos/mutmap_hit1917_pl1", "mutmap_hit1917_pl1", {
         selectedChrom: "10",
-        zoomRange: [17_000_000, 23_500_000],
       });
     });
     $("btn-demo-qtlseq")?.addEventListener("click", () => {
       loadUrlDemo("data/demos/qtlseq_nor_hit_ril", "qtlseq_nor_hit_ril", {
         selectedChrom: "6",
-        zoomRange: [1_400_000, 6_100_000],
       });
     });
 
