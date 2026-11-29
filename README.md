@@ -68,3 +68,8 @@ If you use **MutMap**, **QTL-seq**, or **SNPindexViewer**, please cite:
 - Yu Sugihara, Lester Young, Hiroki Yaegashi, Satoshi Natsume, Daniel J. Shea, Hiroki Takagi, Helen Booker, Hideki Innan, Ryohei Terauchi, Akira Abe (2022). [High performance pipeline for MutMap and QTL-seq](https://doi.org/10.7717/peerj.13170). *PeerJ*, 10:e13170.
 - Akira Abe et al. (2012). [Genome sequencing reveals agronomically important loci in rice using MutMap](https://www.nature.com/articles/nbt.2095). *Nature Biotechnology*, 30:174–179.
 - Hiroki Takagi et al. (2013). [QTL-seq: rapid mapping of quantitative trait loci in rice by whole genome resequencing of DNA from two bulked populations](https://doi.org/10.1111/tpj.12105). *The Plant Journal*, 74:174–183.
+
+---
+
+## Development Note
+SNPindexViewer was developed with AI-assisted coding tools. All visualization logic, interactive reanalysis calculations, unit tests, and benchmark validations on published rice WGS datasets were reviewed and verified by the author.
