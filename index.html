@@ -6,7 +6,7 @@
   <title>SNPindexViewer — MutMap &amp; QTL-seq Genomics Workbench</title>
   <meta name="description" content="Editorial split-pane genomics workbench and local CLI viewer for MutMap, MutMap+, and QTL-seq: Okabe-Ito SNP-index / delta-SNP-index plots, aligned GFF3 gene/exon track, ranked causal candidates, and QC provenance.">
   <meta name="theme-color" content="#181d24">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -178,9 +178,12 @@
             <span class="minimap-title">Genome Minimap</span>
             <div class="chr-pills" id="chr-pills"></div>
           </div>
+          <span class="mobile-scroll-hint">← Swipe horizontally →</span>
           <span class="small-note muted mono" id="overview-summary-badge"></span>
         </div>
-        <canvas id="overview-canvas" class="overview-canvas"></canvas>
+        <div class="minimap-scroll">
+          <canvas id="overview-canvas" class="overview-canvas"></canvas>
+        </div>
       </section>
 
       <!-- Main Split: Plot+Gene (Left) | Candidates/Inspector/Tune Dock (Right) -->
@@ -208,18 +211,22 @@
             </div>
           </div>
 
-          <div class="chr-canvas-wrap" id="chr-canvas-wrap">
-            <canvas id="chr-canvas" class="chr-canvas"></canvas>
-          </div>
+          <div class="locus-scroll-frame">
+            <div class="locus-scroll-inner">
+              <div class="chr-canvas-wrap" id="chr-canvas-wrap">
+                <canvas id="chr-canvas" class="chr-canvas"></canvas>
+              </div>
 
-          <div class="plot-legend" id="chr-legend"></div>
+              <div class="plot-legend" id="chr-legend"></div>
 
-          <div class="gene-track-section">
-            <div class="gene-track-header">
-              <span><strong>GFF3 Gene Track</strong> <span class="muted" id="gene-track-status"></span></span>
-              <button type="button" class="btn btn-subtle btn-xs" id="btn-inline-gff">Load GFF3/GTF</button>
+              <div class="gene-track-section">
+                <div class="gene-track-header">
+                  <span><strong>GFF3 Gene Track</strong> <span class="muted" id="gene-track-status"></span></span>
+                  <button type="button" class="btn btn-subtle btn-xs" id="btn-inline-gff">Load GFF3/GTF</button>
+                </div>
+                <canvas id="gene-canvas" class="gene-canvas"></canvas>
+              </div>
             </div>
-            <canvas id="gene-canvas" class="gene-canvas"></canvas>
           </div>
         </section>
 

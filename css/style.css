@@ -493,7 +493,23 @@ code, .mono { font-family: var(--font-mono); }
   color: var(--signal);
   background: var(--signal-soft);
 }
+.minimap-scroll { width: 100%; }
+.mobile-scroll-hint { display: none; }
 .overview-canvas { width: 100%; height: 152px; display: block; cursor: pointer; }
+.locus-scroll-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.locus-scroll-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
 
 /* Main Split Grid */
 .split-body {
@@ -961,3 +977,267 @@ code, .mono { font-family: var(--font-mono); }
   font-weight: 600;
 }
 .toast.is-error { background: var(--coral); color: #fff; }
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: clip;
+  }
+
+  /* ── 2-row Topbar (brand + compact actions on row 1, full-width segmented nav on row 2) ── */
+  .topbar {
+    height: auto;
+    min-height: 46px;
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .brand-cluster {
+    order: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .header-dataset-pill {
+    display: none;
+  }
+  .topbar-actions {
+    order: 2;
+    margin-left: auto;
+    gap: 6px;
+  }
+  #btn-load-gff,
+  .topbar-actions .nav-link {
+    display: none;
+  }
+  .topbar-actions .btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .export-menu-list {
+    right: 0;
+    left: auto;
+    max-width: calc(100vw - 24px);
+  }
+  .topbar-center {
+    order: 3;
+    width: 100%;
+    position: static;
+    transform: none;
+  }
+  .segmented {
+    width: 100%;
+    display: flex;
+  }
+  .segmented .seg-btn {
+    flex: 1 1 0;
+    min-height: 34px;
+    text-align: center;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+
+  /* ── Landing Screen ── */
+  .landing-wrap {
+    grid-template-columns: 1fr;
+    padding: 16px 12px 28px;
+    gap: 16px;
+  }
+  .editorial-panel {
+    padding: 18px 16px;
+  }
+  .hero-lead {
+    font-size: 14px;
+  }
+  .dropzone {
+    padding: 18px 14px;
+  }
+  .loader-actions {
+    flex-direction: column;
+  }
+  .loader-actions .btn {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+  }
+  .cli-snippet {
+    font-size: 11px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .specimens-panel {
+    padding: 16px 14px;
+  }
+  .demo-card {
+    padding: 12px;
+  }
+
+  /* ── Minimap & Chr Pills ── */
+  .minimap-strip {
+    padding: 8px 10px;
+  }
+  .minimap-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .minimap-left {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chr-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    gap: 5px;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+  .chr-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .chr-pill {
+    flex: 0 0 auto;
+    min-height: 30px;
+    padding: 4px 10px;
+  }
+  .mobile-scroll-hint {
+    display: inline-block;
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  .minimap-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .minimap-scroll .overview-canvas {
+    min-width: 680px;
+    width: 100%;
+    height: 156px;
+  }
+
+  /* ── Workbench Split & Wide Locus + Gene Scroll Frame ── */
+  .split-body {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .plot-pane {
+    padding: 8px 10px 10px;
+    width: 100%;
+    min-width: 0;
+  }
+  .locus-toolbar {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  .track-pill {
+    min-height: 34px;
+    padding: 5px 10px;
+  }
+  .zoom-group .btn-xs {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 4px 10px;
+  }
+  .select-compact {
+    min-height: 34px;
+  }
+  .locus-scroll-frame {
+    flex: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .locus-scroll-inner {
+    flex: none;
+    min-width: 680px;
+    width: 100%;
+  }
+  .chr-canvas-wrap {
+    flex: none;
+    height: 270px;
+    min-height: 270px;
+  }
+  .chr-canvas-wrap.is-tracks-2 {
+    height: 340px;
+    min-height: 340px;
+  }
+  .chr-canvas-wrap.is-tracks-3 {
+    height: 420px;
+    min-height: 420px;
+  }
+  .gene-canvas {
+    height: 144px;
+  }
+  .plot-legend,
+  .gene-track-header {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 20px);
+  }
+  .plot-legend {
+    padding: 6px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Dock (Candidates / Inspector / Tune) ── */
+  .dock-pane {
+    width: 100%;
+    min-width: 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    height: auto;
+  }
+  .dock-tabs {
+    display: flex;
+  }
+  .dock-tab-btn {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 8px 6px;
+  }
+  .dock-scroll {
+    max-height: 420px;
+    padding: 10px 12px;
+  }
+  .cand-item {
+    padding: 10px;
+  }
+  .dock-footer {
+    padding: 10px 12px;
+  }
+
+  /* ── QC & Provenance View ── */
+  .qc-scroll-wrap {
+    padding: 14px 12px 24px;
+  }
+  .qc-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* ── Modal ── */
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88vh;
+  }
+}

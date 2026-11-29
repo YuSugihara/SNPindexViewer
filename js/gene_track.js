@@ -114,7 +114,8 @@
     const span = Math.max(1, xEnd - xStart);
 
     const pad = { l: 58, r: 34, t: 8, b: 10 };
-    const { ctx, w, h } = resizeCanvas(canvas, 128);
+    const cssH = Math.round(canvas.getBoundingClientRect().height || canvas.clientHeight) || 128;
+    const { ctx, w, h } = resizeCanvas(canvas, cssH);
     const plotW = Math.max(120, w - pad.l - pad.r);
     const plotH = h - pad.t - pad.b;
 

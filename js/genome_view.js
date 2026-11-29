@@ -627,6 +627,10 @@
   function drawChrExplorer(canvas, legendEl, dataset, analysis, state) {
     if (!canvas) return;
     const tracks = getActiveTracks(dataset, state);
+    if (canvas.parentElement) {
+      canvas.parentElement.classList.toggle("is-tracks-2", tracks.length === 2);
+      canvas.parentElement.classList.toggle("is-tracks-3", tracks.length === 3);
+    }
     const minH = tracks.length === 3 ? 280 : (tracks.length === 2 ? 240 : 210);
     const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : 300;
     const targetH = Math.min(560, Math.max(minH, parentH || minH));
