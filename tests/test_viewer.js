@@ -97,7 +97,7 @@ function loadDemoMap(name) {
   assert(!peakBox.innerHTML.includes("<img src=x"), "Peaks failed to escape chrom");
 })();
 
-// 2. H3: MutMap+ recognition, two-sided y-axis & dual negative/positive peaks
+// 2. H3 + M5: MutMap+ recognition, two-sided y-axis & positive-only peak calling
 (function testMutMapPlus() {
   const snpLines = [];
   for (let i = 0; i < 15; i++) {
@@ -119,8 +119,9 @@ function loadDemoMap(name) {
     windowKb: 500, stepKb: 50, minDepth: 4, maxDepth: 100, includeIndels: false, impactFilter: "ALL",
   });
   const chrs = new Set(res.intervals.map((iv) => iv.chrom));
-  assert(chrs.has("chr1") && chrs.has("chr2"), `Expected both chr1 (+0.67) and chr2 (-0.77) peaks, got ${[...chrs]}`);
-  assert.strictEqual(TableView.isVariantSig(ds.variants[1], ds, "p99"), true);
+  assert(chrs.has("chr1") && !chrs.has("chr2"), `Expected positive chr1 (+0.67) only, got ${[...chrs]}`);
+  assert.strictEqual(TableView.isVariantSig(ds.variants[0], ds, "p99"), true);
+  assert.strictEqual(TableView.isVariantSig(ds.variants[1], ds, "p99"), false);
 })();
 
 // 3. M2: Python parity on rebuilt demos + small >=20 variant fixture
@@ -444,6 +445,74 @@ function loadDemoMap(name) {
   assert.strictEqual(c1Genes[1].id, "G_lnc");
   assert.strictEqual(c1Genes[1].name, "LNC;1");
   assert.strictEqual(c1Genes[1].exons.length, 1);
+
+  // Overview x-axis label layout: short horizontal chromosomes vs 41 long contigs
+  const shortRegs = Array.from({ length: 12 }, (_, i) => ({
+    chrom: String(i + 1), spanBp: 30_000_000, x0: i * 70, x1: (i + 1) * 70 - 3, idx: i, isOther: false,
+  }));
+  const shortPlan = GenomeView.planOverviewXLabels(shortRegs, 48, 840, "10", new Set(["10"]));
+  assert.strictEqual(shortPlan.rotated, false);
+  assert.strictEqual(shortPlan.items.length, 12);
+
+  const longRegs = Array.from({ length: 41 }, (_, i) => ({
+    chrom: `bctg${String(i + 1).padStart(8, "0")}`, spanBp: 9_000_000, x0: i * 20, x1: (i + 1) * 20 - 2, idx: i, isOther: false,
+  }));
+  const longPlan = GenomeView.planOverviewXLabels(longRegs, 48, 840, "bctg00000006", new Set(["bctg00000006"]));
+  assert.strictEqual(longPlan.rotated, true);
+  assert(longPlan.padBottom >= 50, "Rotated overview should reserve bottom label padding");
+  assert(longPlan.items.some((it) => it.reg.chrom === "bctg00000006"), "Selected contig must always be labeled");
+  for (let i = 1; i < longPlan.items.length; i++) {
+    assert(Math.abs(longPlan.items[i].cx - longPlan.items[i - 1].cx) >= 15, "Rotated labels must not overlap");
+  }
+
+  // M1, M4, M5, M6, Horizontal Other(6) regressions
+  // Horizontal Other(6) right-edge alignment stays horizontal on 12 chromosomes
+  const riceWithOther = [
+    ...Array.from({ length: 12 }, (_, i) => ({
+      chrom: String(i + 1), spanBp: 30_000_000, x0: i * 100, x1: (i + 1) * 100 - 3, idx: i, isOther: false,
+    })),
+    { chrom: "Other (6)", spanBp: 5_000_000, x0: 1200, x1: 1230, idx: 12, isOther: true },
+  ];
+  const ricePlan = GenomeView.planOverviewXLabels(riceWithOther, 48, 1230, "10", new Set(["10"]));
+  assert.strictEqual(ricePlan.rotated, false, "12 chrs + Other(6) should remain horizontal");
+  assert.strictEqual(ricePlan.items[ricePlan.items.length - 1].align, "right");
+
+  // M1 + M4 + M5: impactFilter only filters table rows, iv.highMod includes indels, mutmap_plus is positive-only
+  const mDs = {
+    tool: "mutmap_plus",
+    hasImpact: true,
+    chroms: ["chr1", "chr2"],
+    chromLengths: { chr1: 200000, chr2: 200000 },
+    variants: [
+      { chrom: "chr1", pos: 10000, variant: "snp", impact: "MODIFIER", depth: 20, snpIndex: 0.70, p95: 0.40, p99: 0.55 },
+      { chrom: "chr1", pos: 20000, variant: "snp", impact: "MODIFIER", depth: 20, snpIndex: 0.72, p95: 0.40, p99: 0.55 },
+      { chrom: "chr1", pos: 30000, variant: "snp", impact: "MODIFIER", depth: 20, snpIndex: 0.68, p95: 0.40, p99: 0.55 },
+      { chrom: "chr1", pos: 35000, variant: "indel", impact: "HIGH", depth: 20, snpIndex: 0.75, p95: 0.40, p99: 0.55 },
+      { chrom: "chr2", pos: 10000, variant: "snp", impact: "HIGH", depth: 20, snpIndex: -0.80, p95: 0.40, p99: 0.55 },
+      { chrom: "chr2", pos: 20000, variant: "snp", impact: "MODIFIER", depth: 20, snpIndex: -0.78, p95: 0.40, p99: 0.55 },
+      { chrom: "chr2", pos: 30000, variant: "snp", impact: "MODIFIER", depth: 20, snpIndex: -0.82, p95: 0.40, p99: 0.55 },
+    ],
+  };
+  const anAll = Analysis.runAnalysis(mDs, { minDepth: 5, maxDepth: 50, includeIndels: false, impactFilter: "ALL", windowKb: 100, stepKb: 20 });
+  const anHigh = Analysis.runAnalysis(mDs, { minDepth: 5, maxDepth: 50, includeIndels: false, impactFilter: "HIGH", windowKb: 100, stepKb: 20 });
+  assert.strictEqual(anAll.intervals.length, 1, "M5: MutMap+ should ignore negative chr2 interval");
+  assert.strictEqual(anAll.intervals[0].chrom, "chr1");
+  assert.strictEqual(anAll.intervals[0].highMod, 1, "M4: iv.highMod must count HIGH indel even with includeIndels: false");
+  assert.strictEqual(anHigh.intervals.length, anAll.intervals.length, "M1: impactFilter must not alter sliding window intervals");
+  assert.strictEqual(anHigh.allWindows.length, anAll.allWindows.length, "M1: impactFilter must not alter windows");
+  const visHigh = TableView.getVisibleVariants(anAll.filtered, mDs, { impactFilter: "HIGH", varSig: "all", sortKey: "impact" });
+  assert.strictEqual(visHigh.length, 1, "M1+M5: table impact filter + positive MutMap+ variant check");
+
+  // M6: Exporter.scrubLocalPaths removes whitespace-containing paths in command / reproducible_command
+  const dirty = {
+    summary: {
+      command: ["mutmap", "-o", "/Users/yu sugihara/My Project/out dir", "-r", "/Volumes/Data Drive/ref.fa"],
+      reproducible_command: 'mutmap -r "/Users/yu sugihara/My Project/ref.fa" -o "/Users/yu sugihara/My Project/out dir"',
+    },
+  };
+  const cleanStr = JSON.stringify(Exporter.scrubLocalPaths(dirty));
+  assert(!cleanStr.includes("yu sugihara") && !cleanStr.includes("My Project"), `M6 path leaked: ${cleanStr}`);
+  assert(cleanStr.includes("out dir") && cleanStr.includes("ref.fa"), "M6 basenames should be preserved");
 })();
 
 console.log("ALL_VIEWER_NODE_TESTS_OK");

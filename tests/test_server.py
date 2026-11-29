@@ -104,6 +104,17 @@ class TestLocalServer(unittest.TestCase):
                 urllib.request.urlopen(f"http://127.0.0.1:{self.port}{blocked}")
             self.assertIn(ctx.exception.code, (403, 404))
 
+        # do_HEAD enforces Host check and returns 501 on valid Host
+        c_head_bad = http.client.HTTPConnection("127.0.0.1", self.port)
+        c_head_bad.request("HEAD", "/js/app.js", headers={"Host": "attacker.example"})
+        self.assertEqual(c_head_bad.getresponse().status, 403)
+        c_head_bad.close()
+
+        c_head_ok = http.client.HTTPConnection("127.0.0.1", self.port)
+        c_head_ok.request("HEAD", "/js/app.js", headers={"Host": f"127.0.0.1:{self.port}"})
+        self.assertEqual(c_head_ok.getresponse().status, 501)
+        c_head_ok.close()
+
     def test_symlink_escape_invalid_gff_and_truncation(self):
         outside = os.path.join(self.tmpdir.name, "outside_secret.txt")
         with open(outside, "w") as fh:
@@ -220,16 +231,19 @@ class TestLocalServer(unittest.TestCase):
                 "chr1\tEnsembl\tncRNA_gene\t200\t300\t.\t+\t.\tID=gene:G_nc;Name=LNC%3B1\n"
                 "chr1\tEnsembl\tlnc_RNA\t200\t300\t.\t+\t.\tID=tx_nc;Parent=gene:G_nc\n"
                 "chr1\tEnsembl\texon\t200\t300\t.\t+\t.\tParent=tx_nc\n"
+                "chr1\tTAIR\tprotein_coding_gene\t320\t380\t.\t+\t.\tID=gene:AT1G01;Name=PCG1\n"
+                "chr1\tTAIR\tmRNA\t320\t380\t.\t+\t.\tID=tx_at;Parent=gene:AT1G01\n"
+                "chr1\tTAIR\texon\t320\t380\t.\t+\t.\tParent=tx_at\n"
                 "##FASTA\n"
                 ">chr1\n"
                 "chr1\tBAD\tgene\t400\t500\t.\t+\t.\tID=Ignored\n"
             )
         rep = report_module.parse_gff_file(robust_gff)
         c1 = rep.get("chr1", [])
-        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in c1], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1)])
+        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in c1], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1), ("AT1G01", "PCG1", 1)])
         lazy = LazyGffIndex(robust_gff)
         q = lazy.query("chr1", 1, 1000)
-        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in q["genes"]], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1)])
+        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in q["genes"]], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1), ("AT1G01", "PCG1", 1)])
 
 
 if __name__ == "__main__":
