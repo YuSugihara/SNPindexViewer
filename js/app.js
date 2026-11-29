@@ -14,6 +14,7 @@
     dockTab: "candidates",
     selectedChrom: null,
     metric: "delta",
+    qtlTracks: { bulk1: true, bulk2: true, delta: true },
     windowKb: 1000,
     stepKb: 50,
     minDepth: 4,
@@ -246,10 +247,22 @@
     GeneTrack.drawGeneTrack($("gene-canvas"), $("gene-track-status"), dataset, analysis, state, renderGeneTrackOnly);
   }
 
+  function syncTrackButtons() {
+    document.querySelectorAll("#metric-ctrl-group .track-pill").forEach((btn) => {
+      const active = Boolean(state.qtlTracks && state.qtlTracks[btn.dataset.track]);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function renderPlotsOnly() {
     if (!dataset || !analysis) return;
     const len = dataset.chromLengths[state.selectedChrom] || 1;
-    const metricLabel = GenomeView.getMetricMeta(dataset, state.metric).label;
+    const tracks = GenomeView.getActiveTracks(dataset, state);
+    const shortName = (t) => (t.key === "bulk1" ? "Bulk 1" : (t.key === "bulk2" ? "Bulk 2" : t.label));
+    const metricLabel = tracks.length > 1
+      ? tracks.map(shortName).join(" + ")
+      : tracks[0].label;
     $("chr-explorer-title").textContent = `Chr ${state.selectedChrom} · ${metricLabel}`;
     $("zoom-range-badge").textContent = fmtRange(state.zoomRange, len);
     GenomeView.drawOverview($("overview-canvas"), dataset, analysis, state);
@@ -281,6 +294,9 @@
     state.includeIndels = (uiOverrides && uiOverrides.includeIndels !== undefined) ? Boolean(uiOverrides.includeIndels) : Boolean(ds.defaults.includeIndels);
     state.impactFilter = (uiOverrides && uiOverrides.impactFilter) || "ALL";
     state.metric = (uiOverrides && uiOverrides.metric) || "delta";
+    state.qtlTracks = (uiOverrides && uiOverrides.qtlTracks)
+      ? Object.assign({ bulk1: true, bulk2: true, delta: true }, uiOverrides.qtlTracks)
+      : { bulk1: true, bulk2: true, delta: true };
 
     const availChroms = ds.primaryChroms && ds.primaryChroms.length ? ds.primaryChroms : ds.chroms;
     state.selectedChrom = (uiOverrides && uiOverrides.selectedChrom && ds.chroms.includes(uiOverrides.selectedChrom))
@@ -303,7 +319,7 @@
     $("select-impact").value = state.impactFilter;
     $("select-impact").hidden = !ds.hasImpact;
     $("metric-ctrl-group").hidden = ds.tool !== "qtlseq";
-    $("select-metric").value = state.metric;
+    syncTrackButtons();
 
     const sel = $("chr-select");
     sel.innerHTML = ds.chroms.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -573,11 +589,14 @@
         if (!best) { tip.hidden = true; return; }
         const val = TableView.variantMetricVal(best, dataset);
         const metricLabel = GenomeView.getMetricMeta(dataset, state.metric).label;
+        const valSummary = dataset.tool === "qtlseq"
+          ? `Δ=${best.delta.toFixed(3)}, B1=${best.bulk1Idx.toFixed(3)}, B2=${best.bulk2Idx.toFixed(3)}`
+          : `${metricLabel}=${val.toFixed(3)}`;
         const extra = [best.impact, best.gene, best.hgvsP].filter(Boolean).join(" · ");
         tip.hidden = false;
         tip.style.left = `${e.clientX + 12}px`;
         tip.style.top = `${e.clientY + 12}px`;
-        tip.innerHTML = `<strong class="mono">${esc(best.chrom)}:${best.pos}</strong> · ${metricLabel}=${val.toFixed(3)} (DP=${best.depth})${extra ? `<br><span>${esc(extra)}</span>` : ""}`;
+        tip.innerHTML = `<strong class="mono">${esc(best.chrom)}:${best.pos}</strong> · ${valSummary} (DP=${best.depth})${extra ? `<br><span>${esc(extra)}</span>` : ""}`;
       });
       ch.addEventListener("mouseleave", () => {
         if (tip) tip.hidden = true;
@@ -744,9 +763,19 @@
     });
 
     $("chr-select")?.addEventListener("change", (e) => selectChromosome(e.target.value, null));
-    $("select-metric")?.addEventListener("change", (e) => {
-      state.metric = e.target.value;
-      renderPlotsOnly();
+    document.querySelectorAll("#metric-ctrl-group .track-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.track;
+        if (!key || !state.qtlTracks) return;
+        const activeCount = Object.values(state.qtlTracks).filter(Boolean).length;
+        if (state.qtlTracks[key] && activeCount <= 1) {
+          showToast("At least one track must remain visible.");
+          return;
+        }
+        state.qtlTracks[key] = !state.qtlTracks[key];
+        syncTrackButtons();
+        renderPlotsOnly();
+      });
     });
     $("slider-window")?.addEventListener("input", (e) => {
       state.windowKb = Number(e.target.value);
@@ -872,7 +901,9 @@
       if (!dataset || !analysis) return;
       const ch = $("chr-canvas");
       const rect = ch.getBoundingClientRect();
-      Exporter.exportCanvas2xPng(Math.max(800, rect.width), Math.max(300, rect.height), (ctx, w, h) => {
+      const tracks = GenomeView.getActiveTracks(dataset, state);
+      const minH = tracks.length === 3 ? 520 : (tracks.length === 2 ? 420 : 320);
+      Exporter.exportCanvas2xPng(Math.max(800, rect.width), Math.max(minH, rect.height), (ctx, w, h) => {
         GenomeView.renderChrToCtx(ctx, w, h, dataset, analysis, state);
       }, `${dataset.name}_${state.selectedChrom}.png`);
     });

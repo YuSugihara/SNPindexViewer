@@ -106,6 +106,48 @@
     };
   }
 
+  function getActiveTracks(dataset, state) {
+    if (!dataset || dataset.tool !== "qtlseq") {
+      return [getMetricMeta(dataset, (state && state.metric) || "delta")];
+    }
+    const qt = state && state.qtlTracks;
+    if (!qt) {
+      return [
+        getMetricMeta(dataset, "bulk1"),
+        getMetricMeta(dataset, "bulk2"),
+        getMetricMeta(dataset, "delta"),
+      ];
+    }
+    const keys = ["bulk1", "bulk2", "delta"].filter((k) => Boolean(qt[k]));
+    return (keys.length ? keys : ["delta"]).map((k) => getMetricMeta(dataset, k));
+  }
+
+  function getOverviewMetricKey(dataset, state) {
+    if (!dataset || dataset.tool !== "qtlseq") return "delta";
+    const qt = state && state.qtlTracks;
+    if (!qt || qt.delta) return "delta";
+    const active = getActiveTracks(dataset, state);
+    return active.length ? active[0].key : "delta";
+  }
+
+  function computeTrackBands(tracks, topY, totalH, gap) {
+    const n = tracks.length;
+    if (n <= 1) return [{ meta: tracks[0], top: topY, height: totalH }];
+    const availH = Math.max(90, totalH - gap * (n - 1));
+    const hasDelta = tracks.some((t) => t.key === "delta");
+    const weights = n === 3
+      ? tracks.map((t) => (t.key === "delta" ? 0.42 : 0.29))
+      : (hasDelta ? tracks.map((t) => (t.key === "delta" ? 0.56 : 0.44)) : [0.5, 0.5]);
+    const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+    let curY = topY;
+    return tracks.map((meta, idx) => {
+      const h = (availH * weights[idx]) / wSum;
+      const band = { meta, top: curY, height: h };
+      curY += h + gap;
+      return band;
+    });
+  }
+
   function computeManhattanLayout(dataset, analysis, plotW) {
     const chroms = (dataset.primaryChroms && dataset.primaryChroms.length ? dataset.primaryChroms : dataset.chroms).slice(0, 50);
     const otherChroms = dataset.otherChroms || [];
@@ -283,7 +325,7 @@
       : '10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    const ticks = compact && !metricMeta.twoSided ? [0.0, 0.5, 1.0] : metricMeta.ticks;
+    const ticks = compact ? (metricMeta.twoSided ? [-1.0, 0.0, 1.0] : [0.0, 0.5, 1.0]) : metricMeta.ticks;
     for (const tick of ticks) {
       const y = yScale(tick);
       ctx.save();
@@ -332,7 +374,7 @@
 
   function renderOverviewToCtx(ctx, w, h, dataset, analysis, state) {
     const pal = themeColors();
-    const metricMeta = getMetricMeta(dataset, state.metric || "delta");
+    const metricMeta = getMetricMeta(dataset, getOverviewMetricKey(dataset, state));
     const pad = { l: 48, r: 12, t: 8, b: 22 };
     const plotW = Math.max(100, w - pad.l - pad.r);
     const plotH = Math.max(50, h - pad.t - pad.b);
@@ -438,7 +480,7 @@
 
   function renderChrToCtx(ctx, w, h, dataset, analysis, state) {
     const pal = themeColors();
-    const metricMeta = getMetricMeta(dataset, state.metric || "delta");
+    const tracks = getActiveTracks(dataset, state);
     const chrom = state.selectedChrom;
     const chromLen = dataset.chromLengths[chrom] || 1;
     const xStart = state.zoomRange ? state.zoomRange[0] : 0;
@@ -453,78 +495,106 @@
 
     const pad = { l: 58, r: 34, t: 10, b: 28 };
     const plotW = Math.max(120, w - pad.l - pad.r);
-    const plotH = Math.max(120, h - pad.t - pad.b);
-    const yScale = (val) => pad.t + ((metricMeta.yMax - val) / (metricMeta.yMax - metricMeta.yMin)) * plotH;
+    const totalPlotH = Math.max(120, h - pad.t - pad.b);
+    const gap = tracks.length > 1 ? 10 : 0;
+    const bands = computeTrackBands(tracks, pad.t, totalPlotH, gap);
     const xScale = (pos) => pad.l + ((pos - xStart) / span) * plotW;
 
-    ctx.strokeStyle = pal.grid;
-    ctx.lineWidth = 0.8;
-    for (let i = 1; i < 6; i++) {
-      const px = pad.l + (plotW * i) / 6;
-      ctx.beginPath();
-      ctx.moveTo(px, pad.t);
-      ctx.lineTo(px, pad.t + plotH);
-      ctx.stroke();
-    }
-
-    drawCrispAxesAndGrid(ctx, pad, plotW, plotH, yScale, metricMeta, pal, true, false);
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(pad.l, pad.t, plotW, plotH);
-    ctx.clip();
-
     const visWins = chromWins.filter((u) => u.pos >= xStart - span * 0.2 && u.pos <= xEnd + span * 0.2);
-    drawPeakFill(ctx, visWins, xScale, yScale, metricMeta, pal.peakFill);
-
-    const hits = [];
     const visVars = [];
     for (let i = 0; i < chromVars.length; i++) {
       const v = chromVars[i];
       if (v.pos >= xStart && v.pos <= xEnd) visVars.push(v);
     }
     const stride = visVars.length > 6000 ? Math.ceil(visVars.length / 6000) : 1;
-    for (let i = 0; i < visVars.length; i++) {
-      const v = visVars[i];
-      const isSpecial = v.impact === "HIGH" || v.impact === "MODERATE";
-      const isSel = state.selectedVariant && state.selectedVariant.chrom === v.chrom && state.selectedVariant.pos === v.pos;
-      if (!isSpecial && !isSel && i % stride !== 0) continue;
-      const vx = xScale(v.pos);
-      const vy = yScale(metricMeta.varVal(v));
-      drawVariantDot(ctx, vx, vy, v, metricMeta.dotColor, pal.high, pal.moderate, isSel);
-      hits.push({ x: vx, y: vy, v });
-    }
+    const hits = [];
 
-    if (metricMeta.showCI) {
-      if (metricMeta.twoSided) {
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(Math.abs(u.meanP99)), pal.p99, 1.6);
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(-Math.abs(u.meanP99)), pal.p99, 1.6);
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(Math.abs(u.meanP95)), pal.p95, 1.4, [5, 4]);
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(-Math.abs(u.meanP95)), pal.p95, 1.4, [5, 4]);
-      } else {
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(u.meanP99), pal.p99, 1.6);
-        drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(u.meanP95), pal.p95, 1.4, [5, 4]);
+    for (const band of bands) {
+      const mMeta = band.meta;
+      const subPad = { l: pad.l, r: pad.r, t: band.top, b: 0 };
+      const subH = band.height;
+      const yScale = (val) => band.top + ((mMeta.yMax - val) / (mMeta.yMax - mMeta.yMin)) * subH;
+      const compact = subH < 105;
+
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 0.8;
+      for (let i = 1; i < 6; i++) {
+        const px = pad.l + (plotW * i) / 6;
+        ctx.beginPath();
+        ctx.moveTo(px, band.top);
+        ctx.lineTo(px, band.top + subH);
+        ctx.stroke();
       }
-    }
-    drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(metricMeta.winVal(u)), pal.mean, 2.7, null, pal.surface);
 
-    // Subtle vertical crosshair when a variant is selected
-    if (state.selectedVariant && state.selectedVariant.chrom === chrom && state.selectedVariant.pos >= xStart && state.selectedVariant.pos <= xEnd) {
-      const sx = xScale(state.selectedVariant.pos);
-      ctx.strokeStyle = "rgba(213, 94, 0, 0.35)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 3]);
+      drawCrispAxesAndGrid(ctx, subPad, plotW, subH, yScale, mMeta, pal, tracks.length === 1, compact);
+
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(sx, pad.t);
-      ctx.lineTo(sx, pad.t + plotH);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.rect(pad.l, band.top, plotW, subH);
+      ctx.clip();
+
+      drawPeakFill(ctx, visWins, xScale, yScale, mMeta, pal.peakFill);
+
+      for (let i = 0; i < visVars.length; i++) {
+        const v = visVars[i];
+        const isSpecial = v.impact === "HIGH" || v.impact === "MODERATE";
+        const isSel = state.selectedVariant && state.selectedVariant.chrom === v.chrom && state.selectedVariant.pos === v.pos;
+        if (!isSpecial && !isSel && i % stride !== 0) continue;
+        const vx = xScale(v.pos);
+        const vy = yScale(mMeta.varVal(v));
+        drawVariantDot(ctx, vx, vy, v, mMeta.dotColor, pal.high, pal.moderate, isSel);
+        hits.push({ x: vx, y: vy, v, trackKey: mMeta.key, trackLabel: mMeta.label });
+      }
+
+      if (mMeta.showCI) {
+        if (mMeta.twoSided) {
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(Math.abs(u.meanP99)), pal.p99, 1.6);
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(-Math.abs(u.meanP99)), pal.p99, 1.6);
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(Math.abs(u.meanP95)), pal.p95, 1.4, [5, 4]);
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(-Math.abs(u.meanP95)), pal.p95, 1.4, [5, 4]);
+        } else {
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(u.meanP99), pal.p99, 1.6);
+          drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(u.meanP95), pal.p95, 1.4, [5, 4]);
+        }
+      }
+      drawLineSeries(ctx, visWins, (u) => xScale(u.pos), (u) => yScale(mMeta.winVal(u)), pal.mean, 2.4, null, pal.surface);
+
+      if (state.selectedVariant && state.selectedVariant.chrom === chrom && state.selectedVariant.pos >= xStart && state.selectedVariant.pos <= xEnd) {
+        const sx = xScale(state.selectedVariant.pos);
+        ctx.strokeStyle = "rgba(213, 94, 0, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(sx, band.top);
+        ctx.lineTo(sx, band.top + subH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (tracks.length > 1) {
+        ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+        const badgeText = mMeta.label;
+        const badgeW = Math.ceil(ctx.measureText(badgeText).width) + 20;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.fillRect(pad.l + 6, band.top + 4, badgeW, 17);
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(pad.l + 6, band.top + 4, badgeW, 17);
+        ctx.fillStyle = mMeta.key === "delta" ? pal.mean : mMeta.dotColor;
+        ctx.beginPath();
+        ctx.arc(pad.l + 14, band.top + 12.5, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pal.ink;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(badgeText, pad.l + 20, band.top + 12.5);
+      }
+      ctx.restore();
+
+      drawFourSidedFrame(ctx, subPad, plotW, subH, pal);
     }
-    ctx.restore();
 
-    drawFourSidedFrame(ctx, pad, plotW, plotH, pal);
-
-    const bottomY = pad.t + plotH;
+    const bottomY = pad.t + totalPlotH;
     ctx.fillStyle = pal.muted;
     ctx.font = '10.5px "SF Mono", ui-monospace, Menlo, monospace';
     ctx.textAlign = "center";
@@ -545,10 +615,10 @@
       const bx0 = Math.max(pad.l, Math.min(state.brush.startX, state.brush.curX));
       const bx1 = Math.min(pad.l + plotW, Math.max(state.brush.startX, state.brush.curX));
       ctx.fillStyle = "rgba(213, 94, 0, 0.12)";
-      ctx.fillRect(bx0, pad.t, bx1 - bx0, plotH);
+      ctx.fillRect(bx0, pad.t, bx1 - bx0, totalPlotH);
       ctx.strokeStyle = pal.signal;
       ctx.lineWidth = 1.1;
-      ctx.strokeRect(bx0, pad.t, bx1 - bx0, plotH);
+      ctx.strokeRect(bx0, pad.t, bx1 - bx0, totalPlotH);
     }
 
     return { padL: pad.l, padR: pad.r, plotW, padT: pad.t, bottomY, xStart, xEnd, chromLen, hits, w };
@@ -556,8 +626,10 @@
 
   function drawChrExplorer(canvas, legendEl, dataset, analysis, state) {
     if (!canvas) return;
+    const tracks = getActiveTracks(dataset, state);
+    const minH = tracks.length === 3 ? 280 : (tracks.length === 2 ? 240 : 210);
     const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : 300;
-    const targetH = Math.min(520, Math.max(210, parentH || 300));
+    const targetH = Math.min(560, Math.max(minH, parentH || minH));
     const dpr = Math.max(window.devicePixelRatio || 1, 1);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(320, Math.round(rect.width || (canvas.parentElement && canvas.parentElement.clientWidth) || 900));
@@ -569,16 +641,24 @@
 
     if (legendEl) {
       const pal = themeColors();
-      const metricMeta = getMetricMeta(dataset, state.metric || "delta");
+      const hasCI = tracks.some((t) => t.showCI);
+      const titleSuffix = tracks.length === 1 ? tracks[0].label : "Window mean";
       const items = [
-        `<span class="legend-item"><span class="legend-swatch" style="background:${pal.mean}"></span>Mean ${metricMeta.label}</span>`,
+        `<span class="legend-item"><span class="legend-swatch" style="background:${pal.mean}"></span>${tracks.length === 1 ? `Mean ${titleSuffix}` : titleSuffix}</span>`,
       ];
-      if (metricMeta.showCI) {
+      if (hasCI) {
         items.push(`<span class="legend-item"><span class="legend-swatch-fill" style="background:${pal.peakFill};border:1px solid ${pal.mean}"></span>Peak (&gt;p95)</span>`);
         items.push(`<span class="legend-item"><span class="legend-swatch-dash" style="border-color:${pal.p95}"></span>p95</span>`);
         items.push(`<span class="legend-item"><span class="legend-swatch" style="background:${pal.p99}"></span>p99</span>`);
       }
-      items.push(`<span class="legend-item"><span class="legend-dot" style="background:${metricMeta.dotColor}"></span>Variant</span>`);
+      if (tracks.length > 1) {
+        for (const t of tracks) {
+          const shortLbl = t.key === "bulk1" ? "Bulk 1" : (t.key === "bulk2" ? "Bulk 2" : "ΔSNP-index");
+          items.push(`<span class="legend-item"><span class="legend-dot" style="background:${t.dotColor}"></span>${shortLbl}</span>`);
+        }
+      } else {
+        items.push(`<span class="legend-item"><span class="legend-dot" style="background:${tracks[0].dotColor}"></span>Variant</span>`);
+      }
       if (dataset.hasImpact) {
         items.push(`<span class="legend-item"><strong style="color:${pal.high}">×</strong> HIGH</span>`);
         items.push(`<span class="legend-item"><strong style="color:${pal.moderate}">+</strong> MOD</span>`);
@@ -606,7 +686,7 @@
   }
 
   function buildOverviewSvg(dataset, analysis, state) {
-    const metricMeta = getMetricMeta(dataset, (state && state.metric) || "delta");
+    const metricMeta = getMetricMeta(dataset, getOverviewMetricKey(dataset, state));
     const w = 1200, h = 340;
     const pad = { l: 68, r: 24, t: 34, b: 48 };
     const plotW = w - pad.l - pad.r;
@@ -682,63 +762,75 @@
   }
 
   function buildChrSvg(dataset, analysis, state) {
-    const metricMeta = getMetricMeta(dataset, state.metric || "delta");
+    const tracks = getActiveTracks(dataset, state);
     const chrom = state.selectedChrom;
     const chromLen = dataset.chromLengths[chrom] || 1;
     const xStart = state.zoomRange ? state.zoomRange[0] : 0;
     const xEnd = state.zoomRange ? state.zoomRange[1] : chromLen;
     const span = Math.max(1, xEnd - xStart);
-    const w = 1000, h = 360;
+    const w = 1000;
+    const h = tracks.length === 3 ? 520 : (tracks.length === 2 ? 440 : 360);
     const pad = { l: 68, r: 24, t: 34, b: 44 };
     const plotW = w - pad.l - pad.r;
-    const plotH = h - pad.t - pad.b;
+    const totalPlotH = h - pad.t - pad.b;
+    const gap = tracks.length > 1 ? 14 : 0;
+    const bands = computeTrackBands(tracks, pad.t, totalPlotH, gap);
     const xMap = (pos) => pad.l + ((pos - xStart) / span) * plotW;
-    const yMap = (val) => pad.t + ((metricMeta.yMax - val) / (metricMeta.yMax - metricMeta.yMin)) * plotH;
 
     const chromVars = (analysis.byChr.get(chrom) || []).filter((v) => v.pos >= xStart && v.pos <= xEnd);
     const chromWins = (analysis.windowsByChr.get(chrom) || []).filter((u) => u.pos >= xStart - span * 0.2 && u.pos <= xEnd + span * 0.2);
+    const titleLabel = tracks.map((t) => t.label).join(" + ");
 
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif">`,
-      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Chr ${svgEsc(chrom)} — ${svgEsc(metricMeta.label)} (${Math.round(xStart).toLocaleString("en-US")}..${Math.round(xEnd).toLocaleString("en-US")} bp)</text>`,
+      `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Chr ${svgEsc(chrom)} — ${svgEsc(titleLabel)} (${Math.round(xStart).toLocaleString("en-US")}..${Math.round(xEnd).toLocaleString("en-US")} bp)</text>`,
     ];
-    for (const tk of metricMeta.ticks) {
-      const yv = yMap(tk).toFixed(1);
-      const isBase = Math.abs(tk - metricMeta.baseline) < 1e-6;
-      const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#edf0f4"';
-      parts.push(`<line x1="${pad.l}" y1="${yv}" x2="${pad.l + plotW}" y2="${yv}"${dash} stroke-width="1"/>`);
-      parts.push(`<text x="${pad.l - 8}" y="${yv}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
-    }
     const stride = chromVars.length > 5000 ? Math.ceil(chromVars.length / 5000) : 1;
-    for (let i = 0; i < chromVars.length; i++) {
-      const v = chromVars[i];
-      if (v.impact !== "HIGH" && v.impact !== "MODERATE" && i % stride !== 0) continue;
-      const vx = xMap(v.pos).toFixed(1);
-      const vy = yMap(metricMeta.varVal(v)).toFixed(1);
-      if (v.impact === "HIGH") {
-        parts.push(`<path d="M${Number(vx) - 3.5},${Number(vy) - 3.5} L${Number(vx) + 3.5},${Number(vy) + 3.5} M${Number(vx) + 3.5},${Number(vy) - 3.5} L${Number(vx) - 3.5},${Number(vy) + 3.5}" stroke="${PALETTE.high}" stroke-width="1.8"/>`);
-      } else if (v.impact === "MODERATE") {
-        parts.push(`<path d="M${Number(vx) - 3.5},${vy} L${Number(vx) + 3.5},${vy} M${vx},${Number(vy) - 3.5} L${vx},${Number(vy) + 3.5}" stroke="${PALETTE.moderate}" stroke-width="1.5"/>`);
-      } else {
-        parts.push(`<circle cx="${vx}" cy="${vy}" r="1.9" fill="${metricMeta.dotColor}" opacity="0.6"/>`);
+    for (const band of bands) {
+      const mMeta = band.meta;
+      const yMap = (val) => band.top + ((mMeta.yMax - val) / (mMeta.yMax - mMeta.yMin)) * band.height;
+      const ticks = band.height < 110 ? (mMeta.twoSided ? [-1.0, 0.0, 1.0] : [0.0, 0.5, 1.0]) : mMeta.ticks;
+      for (const tk of ticks) {
+        const yv = yMap(tk).toFixed(1);
+        const isBase = Math.abs(tk - mMeta.baseline) < 1e-6;
+        const dash = isBase ? ' stroke-dasharray="4 3" stroke="#334155"' : ' stroke="#edf0f4"';
+        parts.push(`<line x1="${pad.l}" y1="${yv}" x2="${pad.l + plotW}" y2="${yv}"${dash} stroke-width="1"/>`);
+        parts.push(`<text x="${pad.l - 8}" y="${yv}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(mMeta.twoSided ? 1 : 2)}</text>`);
       }
-    }
-    if (chromWins.length) {
-      if (metricMeta.showCI) {
-        if (metricMeta.twoSided) {
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(Math.abs(u.meanP99))]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(-Math.abs(u.meanP99))]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(Math.abs(u.meanP95))]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(-Math.abs(u.meanP95))]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+      for (let i = 0; i < chromVars.length; i++) {
+        const v = chromVars[i];
+        if (v.impact !== "HIGH" && v.impact !== "MODERATE" && i % stride !== 0) continue;
+        const vx = xMap(v.pos).toFixed(1);
+        const vy = yMap(mMeta.varVal(v)).toFixed(1);
+        if (v.impact === "HIGH") {
+          parts.push(`<path d="M${Number(vx) - 3.5},${Number(vy) - 3.5} L${Number(vx) + 3.5},${Number(vy) + 3.5} M${Number(vx) + 3.5},${Number(vy) - 3.5} L${Number(vx) - 3.5},${Number(vy) + 3.5}" stroke="${PALETTE.high}" stroke-width="1.8"/>`);
+        } else if (v.impact === "MODERATE") {
+          parts.push(`<path d="M${Number(vx) - 3.5},${vy} L${Number(vx) + 3.5},${vy} M${vx},${Number(vy) - 3.5} L${vx},${Number(vy) + 3.5}" stroke="${PALETTE.moderate}" stroke-width="1.5"/>`);
         } else {
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(u.meanP99)]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
-          parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(u.meanP95)]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+          parts.push(`<circle cx="${vx}" cy="${vy}" r="1.9" fill="${mMeta.dotColor}" opacity="0.6"/>`);
         }
       }
-      parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(metricMeta.winVal(u))]))}" fill="none" stroke="#ffffff" stroke-width="4.2"/>`);
-      parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(metricMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.6"/>`);
+      if (chromWins.length) {
+        if (mMeta.showCI) {
+          if (mMeta.twoSided) {
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(Math.abs(u.meanP99))]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(-Math.abs(u.meanP99))]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(Math.abs(u.meanP95))]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(-Math.abs(u.meanP95))]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+          } else {
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(u.meanP99)]))}" fill="none" stroke="${PALETTE.p99}" stroke-width="1.6"/>`);
+            parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(u.meanP95)]))}" fill="none" stroke="${PALETTE.p95}" stroke-width="1.4" stroke-dasharray="5 4"/>`);
+          }
+        }
+        parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(mMeta.winVal(u))]))}" fill="none" stroke="#ffffff" stroke-width="4.2"/>`);
+        parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(mMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.6"/>`);
+      }
+      if (tracks.length > 1) {
+        parts.push(`<text x="${pad.l + 8}" y="${band.top + 14}" font-size="11" font-weight="700" fill="#181d24">${svgEsc(mMeta.label)}</text>`);
+      }
+      parts.push(`<rect x="${pad.l}" y="${band.top.toFixed(1)}" width="${plotW}" height="${band.height.toFixed(1)}" fill="none" stroke="#cbd3de"/>`);
     }
-    parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd3de"/></svg>`);
+    parts.push("</svg>");
     return parts.join("\n");
   }
 
@@ -746,6 +838,7 @@
   root.SNPindexViewer.GenomeView = {
     PALETTE,
     getMetricMeta,
+    getActiveTracks,
     drawOverview,
     drawChrExplorer,
     buildOverviewSvg,

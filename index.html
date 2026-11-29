@@ -195,12 +195,10 @@
             <div class="pane-controls">
               <strong id="chr-explorer-title" style="font-size:12.5px">Chromosome</strong>
               <select id="chr-select" class="select-compact" aria-label="Chromosome selector"></select>
-              <div id="metric-ctrl-group" class="pane-controls" hidden>
-                <select id="select-metric" class="select-compact" aria-label="Metric selector">
-                  <option value="delta">ΔSNP-index</option>
-                  <option value="bulk1">Bulk 1 SNP-index</option>
-                  <option value="bulk2">Bulk 2 SNP-index</option>
-                </select>
+              <div id="metric-ctrl-group" class="track-toggle-group" hidden aria-label="QTL-seq tracks">
+                <button type="button" class="track-pill is-active" data-track="bulk1" aria-pressed="true" title="Toggle Bulk 1 SNP-index track"><span class="track-dot" style="background:#56B4E9"></span>Bulk 1</button>
+                <button type="button" class="track-pill is-active" data-track="bulk2" aria-pressed="true" title="Toggle Bulk 2 SNP-index track"><span class="track-dot" style="background:#E69F00"></span>Bulk 2</button>
+                <button type="button" class="track-pill is-active" data-track="delta" aria-pressed="true" title="Toggle ΔSNP-index track"><span class="track-dot" style="background:#D55E00"></span>ΔSNP-index</button>
               </div>
               <span class="mono-badge" id="zoom-range-badge">Full chromosome</span>
             </div>

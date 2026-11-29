@@ -69,7 +69,7 @@
       lines.push([
         iv.chrom, iv.start, iv.end, ((iv.end - iv.start + 1) / 1000).toFixed(1),
         iv.peakPos, iv.peakVal.toFixed(4), iv.peakP95.toFixed(4), iv.peakP99.toFixed(4),
-        iv.isP99 ? "p99" : "p95", iv.p99Snps, iv.p95Snps, iv.highMod,
+        iv.isP99 ? "p99" : "p95", iv.p95Snps, iv.p99Snps, iv.highMod,
       ].join("\t"));
     }
     downloadText(`${dataset.name}_candidate_regions.tsv`, lines.join("\n") + "\n", "text/tab-separated-values");
