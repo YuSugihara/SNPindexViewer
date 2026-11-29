@@ -59,6 +59,11 @@ def main(argv=None):
         sys.stderr.write(f"Error: GFF3/GTF file not found: {args.gff}\n")
         sys.exit(1)
 
+    if args.host not in ("127.0.0.1", "localhost", "::1"):
+        sys.stderr.write(
+            f"Warning: Binding to '{args.host}' exposes local result files and assets to the network.\n"
+        )
+
     server = None
     chosen_port = args.port
     for offset in range(25):

@@ -6,10 +6,23 @@
   const IMPACT_RANK = { HIGH: 4, MODERATE: 3, LOW: 2, MODIFIER: 1 };
 
   function esc(s) {
+    if (root.SNPindexViewer && root.SNPindexViewer.Utils) {
+      return root.SNPindexViewer.Utils.escHtml(s);
+    }
     return String(s ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeImpact(imp) {
+    if (root.SNPindexViewer && root.SNPindexViewer.Utils) {
+      return root.SNPindexViewer.Utils.safeImpact(imp);
+    }
+    const u = String(imp ?? "").trim().toUpperCase();
+    return IMPACT_RANK[u] ? u : "";
   }
 
   function fmtNum(n) {
@@ -20,15 +33,20 @@
     return dataset.tool === "qtlseq";
   }
 
+  function isTwoSided(dataset) {
+    return dataset.tool === "qtlseq" || dataset.tool === "mutmap_plus";
+  }
+
   function variantMetricVal(v, dataset) {
     return isQtl(dataset) ? v.delta : v.snpIndex;
   }
 
   function isVariantSig(v, dataset, level) {
-    const val = isQtl(dataset) ? Math.abs(v.delta) : v.snpIndex;
+    const two = isTwoSided(dataset);
+    const val = two ? Math.abs(variantMetricVal(v, dataset)) : variantMetricVal(v, dataset);
     const th = level === "p99"
-      ? (isQtl(dataset) ? Math.abs(v.p99) : v.p99)
-      : (isQtl(dataset) ? Math.abs(v.p95) : v.p95);
+      ? (two ? Math.abs(v.p99) : v.p99)
+      : (two ? Math.abs(v.p95) : v.p95);
     return val >= th;
   }
 
@@ -38,7 +56,7 @@
       container.innerHTML = '<div class="small-note muted">No windows exceeded p95 under current filters.</div>';
       return;
     }
-    const metricShort = isQtl(dataset) ? "ΔIdx" : "Idx";
+    const metricShort = isTwoSided(dataset) ? "ΔIdx" : "Idx";
     container.innerHTML = intervals.slice(0, 12).map((iv, idx) => {
       const spanMb = ((iv.end - iv.start + 1) / 1e6).toFixed(2);
       const badge = iv.isP99
@@ -67,7 +85,7 @@
   function getVisibleVariants(filtered, dataset, state) {
     const q = (state.search || "").trim().toLowerCase();
     const out = [];
-    const qtl = isQtl(dataset);
+    const two = isTwoSided(dataset);
 
     for (let i = 0; i < filtered.length; i++) {
       const v = filtered[i];
@@ -93,13 +111,13 @@
         const ra = IMPACT_RANK[a.impact] || 0;
         const rb = IMPACT_RANK[b.impact] || 0;
         if (rb !== ra) return rb - ra;
-        const va = qtl ? Math.abs(a.delta) : a.snpIndex;
-        const vb = qtl ? Math.abs(b.delta) : b.snpIndex;
+        const va = two ? Math.abs(variantMetricVal(a, dataset)) : variantMetricVal(a, dataset);
+        const vb = two ? Math.abs(variantMetricVal(b, dataset)) : variantMetricVal(b, dataset);
         return vb - va || a.pos - b.pos;
       }
       if (key === "value") {
-        const va = qtl ? Math.abs(a.delta) : a.snpIndex;
-        const vb = qtl ? Math.abs(b.delta) : b.snpIndex;
+        const va = two ? Math.abs(variantMetricVal(a, dataset)) : variantMetricVal(a, dataset);
+        const vb = two ? Math.abs(variantMetricVal(b, dataset)) : variantMetricVal(b, dataset);
         return vb - va || a.pos - b.pos;
       }
       if (key === "depth") {
@@ -138,7 +156,8 @@
         : isP95
           ? '<span class="sig-pill sig-p95">p95</span>'
           : '<span class="sig-pill sig-ns">ns</span>';
-      const impBadge = v.impact ? `<span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span>` : "";
+      const impSafe = safeImpact(v.impact);
+      const impBadge = impSafe ? `<span class="impact-badge impact-${impSafe}">${impSafe}</span>` : "";
       const valNum = variantMetricVal(v, dataset);
       const dpStr = qtl ? `B1:${v.bulk1Depth}/B2:${v.bulk2Depth}` : `DP:${v.depth}`;
       const primaryTitle = v.gene ? esc(v.gene) : `${esc(v.chrom)}:${fmtNum(v.pos)}`;

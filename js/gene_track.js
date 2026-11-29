@@ -58,37 +58,64 @@
     if (localGenes.length > 0) {
       return {
         genes: localGenes.filter((g) => g.end >= xStart && g.start <= xEnd),
+        total: localGenes.length,
+        truncated: false,
         source: dataset.gffSource || "loaded GFF3/GTF",
         loading: false,
       };
     }
 
     if (dataset.apiGffAvailable && span <= ZOOM_DETAIL_MAX_BP) {
-      const cacheKey = `${chrom}:${Math.floor(xStart / 50000)}:${Math.ceil(xEnd / 50000)}`;
-      if (regionCache.has(cacheKey)) {
+      const s = Math.max(1, Math.floor(xStart));
+      const e = Math.ceil(xEnd);
+      const exactKey = `${chrom}:${s}:${e}`;
+      if (regionCache.has(exactKey)) {
+        const hit = regionCache.get(exactKey);
         return {
-          genes: regionCache.get(cacheKey),
+          genes: hit.genes,
+          total: hit.total,
+          truncated: hit.truncated,
           source: dataset.gffSource || "server GFF3",
           loading: false,
         };
       }
+      for (const entry of regionCache.values()) {
+        if (entry.chrom === chrom && !entry.truncated && entry.start <= s && entry.end >= e) {
+          return {
+            genes: entry.genes.filter((g) => g.end >= xStart && g.start <= xEnd),
+            total: entry.total,
+            truncated: false,
+            source: dataset.gffSource || "server GFF3",
+            loading: false,
+          };
+        }
+      }
       if (fetchController) fetchController.abort();
       fetchController = new AbortController();
-      const s = Math.max(1, Math.floor(xStart));
-      const e = Math.ceil(xEnd);
       fetch(`api/gff?chrom=${encodeURIComponent(chrom)}&start=${s}&end=${e}`, { signal: fetchController.signal })
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (data && Array.isArray(data.genes)) {
-            regionCache.set(cacheKey, data.genes);
+            if (regionCache.size >= 64) {
+              const firstKey = regionCache.keys().next().value;
+              if (firstKey !== undefined) regionCache.delete(firstKey);
+            }
+            regionCache.set(exactKey, {
+              chrom,
+              start: s,
+              end: e,
+              genes: data.genes,
+              total: Number(data.total || data.genes.length),
+              truncated: Boolean(data.truncated),
+            });
             if (onServerData) onServerData();
           }
         })
         .catch(() => {});
-      return { genes: [], source: dataset.gffSource || "server GFF3", loading: true };
+      return { genes: [], total: 0, truncated: false, source: dataset.gffSource || "server GFF3", loading: true };
     }
 
-    return { genes: [], source: dataset.gffSource || null, loading: false };
+    return { genes: [], total: 0, truncated: false, source: dataset.gffSource || null, loading: false };
   }
 
   function drawGeneTrack(canvas, statusEl, dataset, analysis, state, onServerData) {
@@ -149,7 +176,7 @@
       return;
     }
 
-    const { genes, source, loading } = getGenesForRegion(dataset, chrom, xStart, xEnd, onServerData);
+    const { genes, total, truncated, source, loading } = getGenesForRegion(dataset, chrom, xStart, xEnd, onServerData);
     const xMap = (bp) => pad.l + ((bp - xStart) / span) * plotW;
 
     const chrVars = analysis.byChr.get(chrom) || [];
@@ -307,11 +334,20 @@
       ctx.fillText(label, tx, lc.cy + 5);
     }
 
+    if (truncated) {
+      ctx.fillStyle = pal.signal;
+      ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(`Showing first ${genes.length} of ${total} genes — zoom in`, pad.l + plotW - 6, pad.t + plotH - 3);
+    }
+
     ctx.restore();
     canvas._geneHitState = { hits };
     if (statusEl) {
       const sk = skipped > 0 ? ` (+${skipped} packed)` : "";
-      statusEl.textContent = `· ${source} · ${placed.length} genes${sk}`;
+      const tr = truncated ? ` (server truncated at ${genes.length}/${total} — zoom in)` : "";
+      statusEl.textContent = `· ${source} · ${placed.length} genes${sk}${tr}`;
     }
   }
 

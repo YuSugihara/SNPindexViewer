@@ -57,7 +57,11 @@
   }
 
   function esc(s) {
-    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return root.SNPindexViewer.Utils.escHtml(s);
+  }
+
+  function safeImpact(imp) {
+    return root.SNPindexViewer.Utils.safeImpact(imp);
   }
 
   function fmtRange(range, chromLen) {
@@ -109,21 +113,23 @@
       return;
     }
     const qtl = dataset.tool === "qtlseq";
+    const isPlus = dataset.tool === "mutmap_plus";
     const isP99 = TableView.isVariantSig(v, dataset, "p99");
     const isP95 = TableView.isVariantSig(v, dataset, "p95");
     const sig = isP99 ? "p99" : (isP95 ? "p95" : "ns");
-    const dpText = qtl ? `B1: ${v.bulk1Depth} / B2: ${v.bulk2Depth}` : `${v.depth}`;
+    const dpText = qtl ? `B1: ${Number(v.bulk1Depth)} / B2: ${Number(v.bulk2Depth)}` : `${Number(v.depth)}`;
     const idxRow = qtl
       ? `<div class="insp-row"><span>ΔSNP-index</span><strong class="mono">${v.delta.toFixed(4)}</strong></div>
          <div class="insp-row"><span>Bulk1 / Bulk2</span><span class="mono">${v.bulk1Idx.toFixed(4)} / ${v.bulk2Idx.toFixed(4)}</span></div>`
-      : `<div class="insp-row"><span>SNP-index</span><strong class="mono">${v.snpIndex.toFixed(4)}</strong></div>`;
+      : `<div class="insp-row"><span>${isPlus ? "ΔSNP-index" : "SNP-index"}</span><strong class="mono">${v.snpIndex.toFixed(4)}</strong></div>`;
+    const impSafe = safeImpact(v.impact);
 
     el.innerHTML = `
       <div class="insp-row"><span>Locus</span><strong class="mono">${esc(v.chrom)}:${Number(v.pos).toLocaleString("en-US")}</strong></div>
-      <div class="insp-row"><span>Type</span><strong>${esc(v.variant.toUpperCase())} <span class="sig-pill sig-${sig}">${sig}</span></strong></div>
+      <div class="insp-row"><span>Type</span><strong>${esc(String(v.variant || "").toUpperCase())} <span class="sig-pill sig-${sig}">${sig}</span></strong></div>
       ${v.ref && v.alt ? `<div class="insp-row"><span>Alleles</span><strong class="mono">${esc(v.ref)} → ${esc(v.alt)}</strong></div>` : ""}
       ${v.cultivarGt ? `<div class="insp-row"><span>Cultivar GT</span><span class="mono">${esc(v.cultivarGt)}</span></div>` : ""}
-      ${v.impact ? `<div class="insp-row"><span>Impact</span><span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span></div>` : ""}
+      ${impSafe ? `<div class="insp-row"><span>Impact</span><span class="impact-badge impact-${impSafe}">${impSafe}</span></div>` : ""}
       ${v.effect ? `<div class="insp-row"><span>Effect</span><span class="mono">${esc(v.effect)}</span></div>` : ""}
       ${v.gene ? `<div class="insp-row"><span>Gene</span><strong class="mono">${esc(v.gene)}</strong></div>` : ""}
       ${v.hgvsC || v.hgvsP ? `<div class="insp-row"><span>HGVS</span><span class="mono">${esc(v.hgvsC)} ${esc(v.hgvsP)}</span></div>` : ""}
@@ -159,7 +165,8 @@
         gvWrap.hidden = false;
         gvList.innerHTML = overlap.slice(0, 20).map((v, idx) => {
           const val = TableView.variantMetricVal(v, dataset);
-          const imp = v.impact ? `<span class="impact-badge impact-${esc(v.impact)}">${esc(v.impact)}</span>` : "";
+          const impSafe = safeImpact(v.impact);
+          const imp = impSafe ? `<span class="impact-badge impact-${impSafe}">${impSafe}</span>` : "";
           return `<div class="cand-item" data-gv-idx="${idx}">
             <div class="cand-line1">
               <span class="mono"><strong>${esc(v.chrom)}:${Number(v.pos).toLocaleString("en-US")}</strong> ${imp}</span>
@@ -686,7 +693,7 @@
         tip.hidden = false;
         tip.style.left = `${e.clientX + 12}px`;
         tip.style.top = `${e.clientY + 12}px`;
-        tip.innerHTML = `<strong class="mono">${esc(hit.g.name || hit.g.id)}</strong> (${esc(hit.g.strand)})<br>${hit.g.chrom}:${Number(hit.g.start).toLocaleString()}–${Number(hit.g.end).toLocaleString()} · ${(hit.g.exons || []).length} exons/CDS`;
+        tip.innerHTML = `<strong class="mono">${esc(hit.g.name || hit.g.id)}</strong> (${esc(hit.g.strand)})<br>${esc(hit.g.chrom)}:${Number(hit.g.start).toLocaleString()}–${Number(hit.g.end).toLocaleString()} · ${(hit.g.exons || []).length} exons/CDS`;
       });
       gn.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
     }

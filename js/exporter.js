@@ -30,21 +30,69 @@
     }, "image/png");
   }
 
-  function exportFilteredDelimited(dataset, rows, sep, ext) {
+  function formatCell(val, sep) {
+    const raw = String(val ?? "");
+    if (sep === "\t") {
+      return raw.replace(/[\t\r\n]+/g, " ");
+    }
+    let clean = raw.replace(/[\r\n]+/g, " ");
+    if (/^[=+\-@]/.test(clean) && !Number.isFinite(Number(clean))) {
+      clean = "'" + clean;
+    }
+    if (clean.includes(",") || clean.includes('"')) {
+      return `"${clean.replace(/"/g, '""')}"`;
+    }
+    return clean;
+  }
+
+  function buildFilteredDelimitedText(dataset, rows, sep) {
     const qtl = dataset.tool === "qtlseq";
+    const twoSided = qtl || dataset.tool === "mutmap_plus";
+    const idxCol = twoSided ? "DELTA_SNPINDEX" : "SNPINDEX";
     const lines = [
       qtl
-        ? ["CHROM", "POSI", "VARIANT", "IMPACT", "BULK1_DP", "BULK2_DP", "BULK1_IDX", "BULK2_IDX", "DELTA_SNPINDEX", "P95", "P99", "REF", "ALT", "GENE", "EFFECT"].join(sep)
-        : ["CHROM", "POSI", "VARIANT", "IMPACT", "DEPTH", "SNPINDEX", "P95", "P99", "REF", "ALT", "GENE", "EFFECT"].join(sep),
+        ? ["CHROM", "POSI", "VARIANT", "REF", "ALT", "IMPACT", "EFFECT", "GENE", "HGVS_C", "HGVS_P", "BULK1_DEPTH", "BULK2_DEPTH", "BULK1_SNPINDEX", "BULK2_SNPINDEX", "DELTA_SNPINDEX", "P95", "P99", "SIGNIFICANCE"].join(sep)
+        : ["CHROM", "POSI", "VARIANT", "REF", "ALT", "IMPACT", "EFFECT", "GENE", "HGVS_C", "HGVS_P", "DEPTH", idxCol, "P95", "P99", "SIGNIFICANCE", "CULTIVAR_GT"].join(sep),
     ];
     for (const v of rows) {
+      const valNum = qtl ? v.delta : v.snpIndex;
+      const cmp = twoSided ? Math.abs(valNum) : valNum;
+      const c99 = twoSided ? Math.abs(v.p99) : v.p99;
+      const c95 = twoSided ? Math.abs(v.p95) : v.p95;
+      const sig = cmp >= c99 ? "p99" : (cmp >= c95 ? "p95" : "ns");
+      const imp = v.impact || "";
       const cols = qtl
-        ? [v.chrom, v.pos, v.variant, v.impact || "MODIFIER", v.bulk1Depth, v.bulk2Depth, v.bulk1Idx.toFixed(4), v.bulk2Idx.toFixed(4), v.delta.toFixed(4), v.p95.toFixed(4), v.p99.toFixed(4), v.ref, v.alt, v.gene, v.effect]
-        : [v.chrom, v.pos, v.variant, v.impact || "MODIFIER", v.depth, v.snpIndex.toFixed(4), v.p95.toFixed(4), v.p99.toFixed(4), v.ref, v.alt, v.gene, v.effect];
-      lines.push(cols.map((x) => String(x ?? "").replace(/[\t\r\n,]+/g, " ")).join(sep));
+        ? [v.chrom, v.pos, v.variant, v.ref, v.alt, imp, v.effect, v.gene, v.hgvsC, v.hgvsP, v.bulk1Depth, v.bulk2Depth, v.bulk1Idx.toFixed(4), v.bulk2Idx.toFixed(4), v.delta.toFixed(4), v.p95.toFixed(4), v.p99.toFixed(4), sig]
+        : [v.chrom, v.pos, v.variant, v.ref, v.alt, imp, v.effect, v.gene, v.hgvsC, v.hgvsP, v.depth, v.snpIndex.toFixed(4), v.p95.toFixed(4), v.p99.toFixed(4), sig, v.cultivarGt || ""];
+      lines.push(cols.map((x) => formatCell(x, sep)).join(sep));
     }
+    return lines.join("\n") + "\n";
+  }
+
+  function exportFilteredDelimited(dataset, rows, sep, ext) {
     const mime = sep === "," ? "text/csv;charset=utf-8" : "text/tab-separated-values;charset=utf-8";
-    downloadText(`${dataset.name}_variants.${ext}`, lines.join("\n") + "\n", mime);
+    downloadText(`${dataset.name}_variants.${ext}`, buildFilteredDelimitedText(dataset, rows, sep), mime);
+  }
+
+  function scrubLocalString(str) {
+    return String(str)
+      .replace(/(?:\/[A-Za-z0-9._-]+)+\/([A-Za-z0-9._-]+(?:\.(?:fa|fasta|fna|gff3?|gtf|vcf|tsv|bam|fastq|fq)(?:\.gz|\.bgz)?|\/))/gi, "$1")
+      .replace(/(?:\/(?:Users|home|Volumes|tmp|var|mnt|scratch|data)\/[^\s'"]+)/g, (m) => m.split("/").pop() || "path")
+      .replace(/(?:[A-Za-z]:\\(?:[^\s'"]+\\)+)([^\s'"]+)/g, "$1");
+  }
+
+  function scrubLocalPaths(obj) {
+    if (obj === null || obj === undefined) return obj;
+    if (typeof obj === "string") return scrubLocalString(obj);
+    if (Array.isArray(obj)) return obj.map(scrubLocalPaths);
+    if (typeof obj === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) {
+        out[k] = scrubLocalPaths(v);
+      }
+      return out;
+    }
+    return obj;
   }
 
   function exportWindowTsv(dataset, analysis) {
@@ -112,13 +160,13 @@
     return { cssText, scripts };
   }
 
-  async function exportOfflineHtml(dataset, state) {
+  function buildOfflinePayload(dataset, state) {
     const { Parser } = root.SNPindexViewer;
-    if (!root.fflate || typeof root.fflate.gzipSync !== "function") {
-      throw new Error("fflate gzipSync unavailable for offline HTML export.");
-    }
-    const payload = {
-      dataset: Parser.toSerializable(dataset),
+    const serial = Parser.toSerializable(dataset);
+    if (serial.summary) serial.summary = scrubLocalPaths(serial.summary);
+    if (serial.qc) serial.qc = scrubLocalPaths(serial.qc);
+    return {
+      dataset: serial,
       ui: {
         selectedChrom: state.selectedChrom,
         windowKb: state.windowKb,
@@ -130,11 +178,20 @@
         metric: state.metric,
       },
     };
+  }
+
+  async function exportOfflineHtml(dataset, state) {
+    const { Parser } = root.SNPindexViewer;
+    if (!root.fflate || typeof root.fflate.gzipSync !== "function") {
+      throw new Error("fflate gzipSync unavailable for offline HTML export.");
+    }
+    const payload = buildOfflinePayload(dataset, state);
     const compressed = root.fflate.gzipSync(root.fflate.strToU8(JSON.stringify(payload)), { level: 6 });
     const b64 = Parser.uint8ToBase64(compressed);
 
     const docClone = document.documentElement.cloneNode(true);
     docClone.querySelectorAll("#snpindex-embedded-data").forEach((el) => el.remove());
+    docClone.querySelectorAll('meta[http-equiv="Content-Security-Policy"]').forEach((el) => el.remove());
 
     const loaderEl = docClone.querySelector("#loader-panel");
     if (loaderEl) loaderEl.setAttribute("hidden", "");
@@ -171,6 +228,10 @@
 
   root.SNPindexViewer = root.SNPindexViewer || {};
   root.SNPindexViewer.Exporter = {
+    formatCell,
+    scrubLocalPaths,
+    buildFilteredDelimitedText,
+    buildOfflinePayload,
     downloadText,
     exportCanvas2xPng,
     exportFilteredDelimited,

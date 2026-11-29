@@ -6,6 +6,10 @@
     return dataset.tool === "qtlseq";
   }
 
+  function isTwoSided(dataset) {
+    return dataset.tool === "qtlseq" || dataset.tool === "mutmap_plus";
+  }
+
   function filterVariants(dataset, opts) {
     const { minDepth, maxDepth, includeIndels, impactFilter } = opts;
     const qtl = isQtlseq(dataset);
@@ -162,14 +166,17 @@
     return { windowsByChr, allWindows };
   }
 
-  function detectCandidateIntervals(dataset, windowsByChr, byChr) {
-    const qtl = isQtlseq(dataset);
-    const minWinVariants = dataset.variants.length >= 1000 ? 3 : 1;
+  function detectCandidateIntervals(dataset, windowsByChr, byChr, filtered) {
+    const twoSided = isTwoSided(dataset);
+    const totalCount = filtered ? filtered.length : dataset.variants.length;
+    const minWinVariants = totalCount >= 20 ? 3 : 1;
     const intervals = [];
 
     for (const chrom of dataset.chroms) {
       const wins = windowsByChr.get(chrom) || [];
       const vars = byChr.get(chrom) || [];
+      const maxVarPos = vars.length ? vars[vars.length - 1].pos : Infinity;
+      const chrLimit = (dataset.chromLengths && dataset.chromLengths[chrom]) || maxVarPos;
       let cur = null;
 
       for (const w of wins) {
@@ -177,19 +184,23 @@
           if (cur) { intervals.push(cur); cur = null; }
           continue;
         }
-        const metric = qtl ? Math.abs(w.meanIdx) : w.meanIdx;
-        const th95 = qtl ? Math.abs(w.meanP95) : w.meanP95;
-        const th99 = qtl ? Math.abs(w.meanP99) : w.meanP99;
-        const isP95 = metric >= th95;
-        const isP99 = metric >= th99;
+        const metric = twoSided ? Math.abs(w.meanIdx) : w.meanIdx;
+        const th95 = twoSided ? Math.abs(w.meanP95) : w.meanP95;
+        const th99 = twoSided ? Math.abs(w.meanP99) : w.meanP99;
+        const isP95 = metric + 1e-12 >= th95;
+        const isP99 = metric + 1e-12 >= th99;
+        const wEnd = chrLimit >= w.start ? Math.min(w.end, chrLimit) : w.end;
 
         if (isP95) {
+          if (!cur && intervals.length && intervals[intervals.length - 1].chrom === chrom && w.start <= intervals[intervals.length - 1].end) {
+            cur = intervals.pop();
+          }
           if (!cur || w.start > cur.end) {
             if (cur) intervals.push(cur);
             cur = {
               chrom,
               start: w.start,
-              end: w.end,
+              end: wEnd,
               peakPos: w.pos,
               peakVal: w.meanIdx,
               peakAbsVal: metric,
@@ -198,7 +209,7 @@
               isP99,
             };
           } else {
-            cur.end = Math.max(cur.end, w.end);
+            cur.end = Math.max(cur.end, wEnd);
             if (metric > cur.peakAbsVal) {
               cur.peakAbsVal = metric;
               cur.peakVal = w.meanIdx;
@@ -221,9 +232,10 @@
         for (const v of vars) {
           if (v.pos < iv.start) continue;
           if (v.pos > iv.end) break;
-          const val = qtl ? Math.abs(v.delta) : v.snpIndex;
-          const c99 = qtl ? Math.abs(v.p99) : v.p99;
-          const c95 = qtl ? Math.abs(v.p95) : v.p95;
+          const rawVal = isQtlseq(dataset) ? v.delta : v.snpIndex;
+          const val = twoSided ? Math.abs(rawVal) : rawVal;
+          const c99 = twoSided ? Math.abs(v.p99) : v.p99;
+          const c95 = twoSided ? Math.abs(v.p95) : v.p95;
           if (val >= c99) p99Snps++;
           if (val >= c95) p95Snps++;
           if (v.impact === "HIGH" || v.impact === "MODERATE") highMod++;
@@ -242,12 +254,13 @@
   function runAnalysis(dataset, opts) {
     const { filtered, byChr } = filterVariants(dataset, opts);
     const { windowsByChr, allWindows } = computeSlidingWindows(dataset, byChr, opts.windowKb, opts.stepKb);
-    const intervals = detectCandidateIntervals(dataset, windowsByChr, byChr);
+    const intervals = detectCandidateIntervals(dataset, windowsByChr, byChr, filtered);
     return { filtered, byChr, windowsByChr, allWindows, intervals };
   }
 
   root.SNPindexViewer = root.SNPindexViewer || {};
   root.SNPindexViewer.Analysis = {
+    isTwoSided,
     filterVariants,
     computeSlidingWindows,
     detectCandidateIntervals,

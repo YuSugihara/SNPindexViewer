@@ -3,15 +3,23 @@
   "use strict";
 
   function esc(s) {
+    if (root.SNPindexViewer && root.SNPindexViewer.Utils) {
+      return root.SNPindexViewer.Utils.escHtml(s);
+    }
     return String(s ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function fmtInt(n) {
     return Number.isFinite(Number(n)) ? Number(n).toLocaleString("en-US") : "—";
+  }
+
+  function fmtNum(n) {
+    return (n !== null && n !== undefined && n !== "" && Number.isFinite(Number(n))) ? String(Number(n)) : "—";
   }
 
   function fmtPct(x) {
@@ -28,7 +36,7 @@
         <div class="qc-empty-card">
           <h4>Legacy v2 or Standalone TSV Input Detected</h4>
           <p class="muted">No v3 <code>summary.json</code> or <code>qc/qc_metrics.json</code> was found in this folder. Interactive plots, live sliding-window tuning, and candidate interval detection remain fully available in the <strong>Genome Explorer</strong> view.</p>
-          <p class="muted">Active dataset counts: <strong>${fmtInt(dataset.variants.length)}</strong> loaded variants across <strong>${dataset.chroms.length}</strong> contigs.</p>
+          <p class="muted">Active dataset counts: <strong>${fmtInt(dataset.variants.length)}</strong> loaded variants across <strong>${fmtInt(dataset.chroms.length)}</strong> contigs.</p>
         </div>
       `;
       return;
@@ -78,7 +86,7 @@
       { label: "Depth filtered", val: Number(discards.depth) || 0, color: "#f59e0b" },
       { label: "Min index", val: Number(discards.min_snpindex) || 0, color: "#fb923c" },
       { label: "Strand bias", val: Number(discards.strand_bias) || 0, color: "#ef4444" },
-      { label: "Other", val: Number(discards.fixed_alt || 0) + Number(discards.p2_mismatch || 0), color: "#64748b" },
+      { label: "Other", val: Number(discards.fixed_alt || 0) + Number(discards.parent2_mismatch ?? discards.p2_mismatch ?? 0), color: "#64748b" },
     ].filter((s) => s.val > 0);
 
     const barHtml = segData.map((s) => {
@@ -93,7 +101,7 @@
     const fastqList = (qc && Array.isArray(qc.fastq) ? qc.fastq : []);
     const fastqHtml = fastqList.length ? `
       <article class="card">
-        <div class="card-header"><h3>FASTQ Trimming QC (${fastqList[0].mode || "fastp"})</h3></div>
+        <div class="card-header"><h3>FASTQ Trimming QC (${esc(fastqList[0].mode || "fastp")})</h3></div>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -114,8 +122,8 @@
                 <td class="mono">${fmtInt(f.after_reads)}</td>
                 <td class="mono">${fmtPct(f.retention_rate)}</td>
                 <td class="mono">${fmtPct(f.after_q30_rate)}</td>
-                <td class="mono">${f.after_read1_mean_len ?? "—"} bp</td>
-                <td class="mono">${f.est_trimmed_coverage ?? f.est_raw_coverage ?? "—"}×</td>
+                <td class="mono">${fmtNum(f.after_read1_mean_len)} bp</td>
+                <td class="mono">${fmtNum(f.est_trimmed_coverage ?? f.est_raw_coverage)}×</td>
               </tr>`).join("")}
             </tbody>
           </table>
@@ -149,10 +157,10 @@
                 <td class="mono">${fmtInt(b.total_reads)}</td>
                 <td class="mono">${fmtPct(b.properly_paired_rate)}</td>
                 <td class="mono">${fmtPct(b.duplicate_rate)}</td>
-                <td class="mono"><strong>${b.mean_depth ?? "—"}×</strong></td>
-                <td class="mono">${b.depth_median_covered ?? "—"}× (${b.depth_p5 ?? "—"}–${b.depth_p95 ?? "—"}×)</td>
-                <td class="mono">${b.covered_pct ?? "—"}%</td>
-                <td class="mono">${b.mean_mapq ?? "—"}</td>
+                <td class="mono"><strong>${fmtNum(b.mean_depth)}×</strong></td>
+                <td class="mono">${fmtNum(b.depth_median_covered)}× (${fmtNum(b.depth_p5)}–${fmtNum(b.depth_p95)}×)</td>
+                <td class="mono">${fmtNum(b.covered_pct)}%</td>
+                <td class="mono">${fmtNum(b.mean_mapq)}</td>
               </tr>`).join("")}
             </tbody>
           </table>

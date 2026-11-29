@@ -136,15 +136,20 @@
       if (cols.length < 8) continue;
       const ann = parseAnnField(cols[7]);
       if (ann) hasAnn = true;
-      metaByKey.set(`${cols[0]}\t${cols[1]}`, {
-        ref: cols[3],
-        alt: cols[4],
+      const refA = cols[3];
+      const altA = cols[4];
+      const vtype = refA.length === 1 && altA.length === 1 ? "snp" : "indel";
+      const rec = {
+        ref: refA,
+        alt: altA,
         impact: ann ? ann.impact : null,
         effect: ann ? ann.effect : "",
         gene: ann ? ann.gene : "",
         hgvsC: ann ? ann.hgvsC : "",
         hgvsP: ann ? ann.hgvsP : "",
-      });
+      };
+      metaByKey.set(`${cols[0]}\t${cols[1]}\t${vtype}`, rec);
+      if (!metaByKey.has(`${cols[0]}\t${cols[1]}`)) metaByKey.set(`${cols[0]}\t${cols[1]}`, rec);
     }
     return { contigLengths, contigOrder, metaByKey, hasAnn };
   }
@@ -250,16 +255,24 @@
       const chrom = c[idxMap.CHROM ?? 0];
       const pos = c[idxMap.POSI ?? 1];
       if (!chrom || !pos) continue;
-      byKey.set(`${chrom}\t${pos}`, {
-        ref: c[idxMap.REF] || "",
-        alt: c[idxMap.ALT] || "",
+      const vtypeRaw = idxMap.VARIANT !== undefined ? String(c[idxMap.VARIANT] || "").toLowerCase() : "";
+      const refA = c[idxMap.REF] || "";
+      const altA = c[idxMap.ALT] || "";
+      const vtype = vtypeRaw === "snp" || vtypeRaw === "indel"
+        ? vtypeRaw
+        : (refA.length === 1 && altA.length === 1 ? "snp" : (refA || altA ? "indel" : ""));
+      const rec = {
+        ref: refA,
+        alt: altA,
         impact: c[idxMap.IMPACT] || null,
         effect: c[idxMap.EFFECT] || "",
         gene: c[idxMap.GENE] || "",
         hgvsC: c[idxMap.HGVS_C] || "",
         hgvsP: c[idxMap.HGVS_P] || "",
         cultivarGt: idxMap.CULTIVAR_GT !== undefined ? (c[idxMap.CULTIVAR_GT] || "") : "",
-      });
+      };
+      if (vtype) byKey.set(`${chrom}\t${pos}\t${vtype}`, rec);
+      if (!byKey.has(`${chrom}\t${pos}`)) byKey.set(`${chrom}\t${pos}`, rec);
     }
     return byKey;
   }
@@ -538,9 +551,10 @@
       const prevMax = chromMaxPos.get(v.chrom) || 0;
       if (v.pos > prevMax) chromMaxPos.set(v.chrom, v.pos);
 
-      const key = `${v.chrom}\t${v.pos}`;
-      if (candMeta && candMeta.has(key)) {
-        const cm = candMeta.get(key);
+      const keyTyped = `${v.chrom}\t${v.pos}\t${String(v.variant || "").toLowerCase()}`;
+      const keyPos = `${v.chrom}\t${v.pos}`;
+      const cm = candMeta && (candMeta.get(keyTyped) || candMeta.get(keyPos));
+      if (cm) {
         v.ref = cm.ref || v.ref;
         v.alt = cm.alt || v.alt;
         v.effect = cm.effect || v.effect;
@@ -553,8 +567,8 @@
           hasImpact = true;
         }
       }
-      if (vcfInfo && vcfInfo.metaByKey.has(key)) {
-        const meta = vcfInfo.metaByKey.get(key);
+      const meta = vcfInfo && (vcfInfo.metaByKey.get(keyTyped) || vcfInfo.metaByKey.get(keyPos));
+      if (meta) {
         v.ref = v.ref || meta.ref;
         v.alt = v.alt || meta.alt;
         v.gene = v.gene || meta.gene;
@@ -614,11 +628,13 @@
     let tool = detectedTool;
     if (summary && summary.tool) {
       const st = String(summary.tool).toLowerCase();
-      if (st === "mutmap" && summary.parameters && summary.parameters.mutmap_plus) {
+      if (st === "mutmap+" || st === "mutmap_plus" || (st === "mutmap" && summary.parameters && summary.parameters.mutmap_plus)) {
         tool = "mutmap_plus";
       } else if (st === "qtlseq" || st === "mutmap") {
         tool = st;
       }
+    } else if (tool === "mutmap" && variants.some((v) => v.snpIndex < 0)) {
+      tool = "mutmap_plus";
     }
 
     return {
@@ -694,7 +710,34 @@
     };
   }
 
+  const ALLOWED_IMPACTS = new Set(["HIGH", "MODERATE", "LOW", "MODIFIER"]);
+
+  function escHtml(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeImpact(imp) {
+    const u = String(imp ?? "").trim().toUpperCase();
+    return ALLOWED_IMPACTS.has(u) ? u : "";
+  }
+
+  function safeNum(val, digits) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return "—";
+    return digits === undefined ? String(n) : n.toFixed(digits);
+  }
+
   root.SNPindexViewer = root.SNPindexViewer || {};
+  root.SNPindexViewer.Utils = {
+    escHtml,
+    safeImpact,
+    safeNum,
+  };
   root.SNPindexViewer.Parser = {
     parseFileMap,
     parseZipBuffer,

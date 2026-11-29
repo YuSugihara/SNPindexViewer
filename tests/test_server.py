@@ -1,6 +1,7 @@
 """Unit tests for SNPindexViewer local server and GFF3 region index."""
 
 import gzip
+import http.client
 import json
 import os
 import tempfile
@@ -9,7 +10,7 @@ import unittest
 import urllib.error
 import urllib.request
 
-from snpindex_viewer.server import build_manifest, create_server
+from snpindex_viewer.server import build_manifest, create_server, resolve_gff_path, resolve_static_root
 
 
 class TestLocalServer(unittest.TestCase):
@@ -74,6 +75,69 @@ class TestLocalServer(unittest.TestCase):
         self.assertEqual(data["total"], 1)
         self.assertEqual(data["genes"][0]["name"], "CAO")
         self.assertEqual(len(data["genes"][0]["exons"]), 3)
+        self.assertFalse(data["truncated"])
+
+    def test_security_host_csp_and_static_allowlist(self):
+        static_root = resolve_static_root()
+        self.assertTrue(os.path.isfile(os.path.join(static_root, "index.html")))
+
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/") as resp:
+            self.assertEqual(resp.status, 200)
+            csp = resp.headers.get("Content-Security-Policy", "")
+            self.assertIn("script-src 'self'", csp)
+            self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
+
+        conn = http.client.HTTPConnection("127.0.0.1", self.port)
+        conn.request("GET", "/api/manifest", headers={"Host": "attacker.example"})
+        r_host = conn.getresponse()
+        r_host.read()
+        conn.close()
+        self.assertEqual(r_host.status, 403)
+
+        for blocked in ("/tests/test_server.py", "/.git/HEAD", "/scripts/build_demos.py", "/css/", "/js/"):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(f"http://127.0.0.1:{self.port}{blocked}")
+            self.assertIn(ctx.exception.code, (403, 404))
+
+    def test_symlink_escape_invalid_gff_and_truncation(self):
+        outside = os.path.join(self.tmpdir.name, "outside_secret.txt")
+        with open(outside, "w") as fh:
+            fh.write("top_secret_data")
+
+        sym_tsv = os.path.join(self.out_dir, "tables", "snp_index.tsv")
+        os.remove(sym_tsv)
+        os.symlink(outside, sym_tsv)
+        m_sym = build_manifest(self.out_dir)
+        self.assertNotIn("tables/snp_index.tsv", m_sym["files"])
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(f"http://127.0.0.1:{self.port}/api/files/tables/snp_index.tsv")
+        self.assertEqual(ctx.exception.code, 403)
+
+        bad_out = os.path.join(self.tmpdir.name, "bad_gff_run")
+        os.makedirs(bad_out)
+        with open(os.path.join(bad_out, "summary.json"), "w") as fh:
+            json.dump({"parameters": {"gff": outside}}, fh)
+        self.assertIsNone(resolve_gff_path(bad_out))
+
+        many_gff = os.path.join(self.tmpdir.name, "many.gff3")
+        with open(many_gff, "w") as fh:
+            fh.write("##gff-version 3\n")
+            for idx in range(520):
+                s = 100 + idx * 10
+                fh.write(f"1\t.\tgene\t{s}\t{s + 5}\t.\t+\t.\tID=g{idx};Name=G{idx}\n")
+        srv_many = create_server(out_dir=self.out_dir, gff_path=many_gff, host="127.0.0.1", port=0)
+        port_many = srv_many.server_address[1]
+        t = threading.Thread(target=srv_many.serve_forever, daemon=True)
+        t.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port_many}/api/gff?chrom=1&start=1&end=100000") as resp:
+                gdata = json.loads(resp.read().decode("utf-8"))
+            self.assertTrue(gdata["truncated"])
+            self.assertEqual(gdata["total"], 520)
+            self.assertEqual(len(gdata["genes"]), 500)
+        finally:
+            srv_many.shutdown()
+            srv_many.server_close()
 
 
 if __name__ == "__main__":

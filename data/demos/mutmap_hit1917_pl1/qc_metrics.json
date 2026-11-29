@@ -1,7 +1,8 @@
 {
   "ref_len_bp": 375049285,
   "n_contigs": 63,
-  "median_chr_bp": 29958434,
+  "contig_n50_bp": 29958434,
+  "median_chr_bp": 15426,
   "fastq": [
     {
       "mode": "fastp",

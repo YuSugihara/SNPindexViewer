@@ -5,6 +5,8 @@
 
 An interactive, unified workbench for exploring **[MutMap](https://github.com/YuSugihara/MutMap)**, **MutMap+**, and **[QTL-seq](https://github.com/YuSugihara/QTL-seq)** results — both **100% client-side in your browser (GitHub Pages)** and as a **zero-dependency local Python CLI** (`snpindex-viewer`).
 
+[![SNPindexViewer interactive demo (QTL-seq)](assets/demo_qtlseq.gif)](https://yusugihara.github.io/SNPindexViewer/)
+
 ---
 
 ## Key Features

@@ -62,14 +62,15 @@
           winVal: (w) => w.meanIdx,
         };
       }
+      const isPlus = dataset.tool === "mutmap_plus";
       return {
         key: "snpIndex",
-        label: dataset.tool === "mutmap_plus" ? "ΔSNP-index" : "SNP-index",
-        yMin: -0.05,
-        yMax: 1.06,
-        ticks: [0.0, 0.25, 0.5, 0.75, 1.0],
-        baseline: dataset.tool === "mutmap_plus" ? 0.0 : 0.5,
-        twoSided: dataset.tool === "mutmap_plus",
+        label: isPlus ? "ΔSNP-index" : "SNP-index",
+        yMin: isPlus ? -1.08 : -0.05,
+        yMax: isPlus ? 1.08 : 1.06,
+        ticks: isPlus ? [-1.0, -0.5, 0.0, 0.5, 1.0] : [0.0, 0.25, 0.5, 0.75, 1.0],
+        baseline: isPlus ? 0.0 : 0.5,
+        twoSided: isPlus,
         showCI: true,
         dotColor: PALETTE.dotPrimary,
         varVal: (v) => v.snpIndex,
@@ -699,6 +700,7 @@
     const yScale = (v) => pad.t + ((metricMeta.yMax - v) / (metricMeta.yMax - metricMeta.yMin)) * plotH;
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif">`,
+      `<defs><clipPath id="ov-plot-clip"><rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}"/></clipPath></defs>`,
       `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Genome-wide ${svgEsc(metricMeta.label)} (${svgEsc(dataset.name)})</text>`,
     ];
 
@@ -715,6 +717,7 @@
       parts.push(`<text x="${pad.l - 8}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(metricMeta.twoSided ? 1 : 2)}</text>`);
     }
 
+    parts.push('<g clip-path="url(#ov-plot-clip)">');
     for (const reg of regions) {
       const xBase = pad.l + reg.x0;
       const bw = reg.x1 - reg.x0;
@@ -759,6 +762,11 @@
           parts.push(`<path d="${polylinePath(wins.map((u) => [xMap(u.pos), yScale(metricMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.1"/>`);
         }
       }
+    }
+    parts.push("</g>");
+    for (const reg of regions) {
+      const xBase = pad.l + reg.x0;
+      const bw = reg.x1 - reg.x0;
       parts.push(`<text x="${(xBase + bw / 2).toFixed(1)}" y="${pad.t + plotH + 18}" text-anchor="middle" font-size="11" fill="#181d24">${svgEsc(reg.chrom)}</text>`);
     }
     parts.push(`<rect x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd3de"/></svg>`);
@@ -785,12 +793,17 @@
     const chromWins = (analysis.windowsByChr.get(chrom) || []).filter((u) => u.pos >= xStart - span * 0.2 && u.pos <= xEnd + span * 0.2);
     const titleLabel = tracks.map((t) => t.label).join(" + ");
 
+    const clipDefs = bands.map((b, idx) =>
+      `<clipPath id="chr-band-clip-${idx}"><rect x="${pad.l}" y="${b.top.toFixed(1)}" width="${plotW}" height="${b.height.toFixed(1)}"/></clipPath>`
+    ).join("");
     const parts = [
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="background:#ffffff;font-family:'Helvetica Neue',Arial,sans-serif">`,
+      `<defs>${clipDefs}</defs>`,
       `<text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#181d24">Chr ${svgEsc(chrom)} — ${svgEsc(titleLabel)} (${Math.round(xStart).toLocaleString("en-US")}..${Math.round(xEnd).toLocaleString("en-US")} bp)</text>`,
     ];
     const stride = chromVars.length > 5000 ? Math.ceil(chromVars.length / 5000) : 1;
-    for (const band of bands) {
+    for (let bIdx = 0; bIdx < bands.length; bIdx++) {
+      const band = bands[bIdx];
       const mMeta = band.meta;
       const yMap = (val) => band.top + ((mMeta.yMax - val) / (mMeta.yMax - mMeta.yMin)) * band.height;
       const ticks = band.height < 110 ? (mMeta.twoSided ? [-1.0, 0.0, 1.0] : [0.0, 0.5, 1.0]) : mMeta.ticks;
@@ -801,6 +814,7 @@
         parts.push(`<line x1="${pad.l}" y1="${yv}" x2="${pad.l + plotW}" y2="${yv}"${dash} stroke-width="1"/>`);
         parts.push(`<text x="${pad.l - 8}" y="${yv}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="#525e6e">${tk.toFixed(mMeta.twoSided ? 1 : 2)}</text>`);
       }
+      parts.push(`<g clip-path="url(#chr-band-clip-${bIdx})">`);
       for (let i = 0; i < chromVars.length; i++) {
         const v = chromVars[i];
         if (v.impact !== "HIGH" && v.impact !== "MODERATE" && i % stride !== 0) continue;
@@ -829,6 +843,7 @@
         parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(mMeta.winVal(u))]))}" fill="none" stroke="#ffffff" stroke-width="4.2"/>`);
         parts.push(`<path d="${polylinePath(chromWins.map((u) => [xMap(u.pos), yMap(mMeta.winVal(u))]))}" fill="none" stroke="${PALETTE.mean}" stroke-width="2.6"/>`);
       }
+      parts.push("</g>");
       if (tracks.length > 1) {
         parts.push(`<text x="${pad.l + 8}" y="${band.top + 14}" font-size="11" font-weight="700" fill="#181d24">${svgEsc(mMeta.label)}</text>`);
       }

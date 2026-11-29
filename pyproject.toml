@@ -20,4 +20,4 @@ packages = ["snpindex_viewer"]
 include-package-data = true
 
 [tool.setuptools.package-data]
-snpindex_viewer = ["../index.html", "../favicon.svg", "../css/*", "../js/*", "../vendor/*"]
+snpindex_viewer = ["static/index.html", "static/favicon.svg", "static/css/*", "static/js/*", "static/vendor/*"]

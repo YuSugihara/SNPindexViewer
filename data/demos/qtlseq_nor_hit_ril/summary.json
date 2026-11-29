@@ -4,13 +4,13 @@
   "parameters": {
     "vcf": "vcf/qtlseq.vcf.gz",
     "out": "out_v3_qtlseq_nor_hit_ril",
-    "ref": "ref/IRGSP-1.0.fa",
+    "ref": "IRGSP-1.0.fa",
     "gff": "Oryza_sativa.IRGSP-1.0.60.gff3.gz",
     "snpEff": null,
     "filial": 6,
     "n_bulk1": 20,
     "n_bulk2": 20,
-    "threads": 10,
+    "threads": 4,
     "window": 1000,
     "step": 50,
     "max_depth": 50,
@@ -68,7 +68,7 @@
     "seed": "user-specified (default 42)",
     "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 89.5%"
   },
-  "reproducible_command": "qtlplot -v vcf/qtlseq.vcf.gz -o out_v3_qtlseq_nor_hit_ril -r ref/IRGSP-1.0.fa -g Oryza_sativa.IRGSP-1.0.60.gff3.gz -n1 20 -n2 20 -F 6 --pop Fn -d 4 -D 50 -w 1000 -s 50 --min-contig-len 1000000 -m 0.3 -S 7 -N 5000 --seed 42",
+  "reproducible_command": "qtlplot -v vcf/qtlseq.vcf.gz -o out_v3_qtlseq_nor_hit_ril -r IRGSP-1.0.fa -g Oryza_sativa.IRGSP-1.0.60.gff3.gz -n1 20 -n2 20 -F 6 --pop Fn -d 4 -D 50 -w 1000 -s 50 --min-contig-len 1000000 -m 0.3 -S 7 -N 5000 --seed 42",
   "filter_summary": {
     "total_vcf_records": 226357,
     "kept_variants": 95216,
@@ -95,9 +95,9 @@
       "PEAK_P95": 0.5569,
       "PEAK_P99": 0.7031,
       "SIGNIFICANCE": "p99",
-      "N_P95_SNPS": 1940,
-      "N_P99_SNPS": 1498,
-      "N_HIGH_MOD": 79
+      "N_P95_SNPS": 1546,
+      "N_P99_SNPS": 1226,
+      "N_HIGH_MOD": 75
     }
   ],
   "top_candidates": [
@@ -605,7 +605,8 @@
   "qc": {
     "ref_len_bp": 375049285,
     "n_contigs": 63,
-    "median_chr_bp": 29958434,
+    "contig_n50_bp": 29958434,
+    "median_chr_bp": 15426,
     "fastq": [
       {
         "mode": "fastp",
@@ -791,8 +792,7 @@
       "window": "auto from contig N50 29.96 Mb & 198.5 variants/Mb",
       "step": "auto (~window/20 for -w 1000 kb)",
       "min_contig_len": "auto: 12/63 contigs >= 0.5% of 375.0 Mb genome (51 smaller grouped in Other)",
-      "seed": "user-specified (default 42)",
-      "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 89.5%"
+      "seed": "user-specified (default 42)"
     },
     "filter_summary": {
       "total_vcf_records": 226357,

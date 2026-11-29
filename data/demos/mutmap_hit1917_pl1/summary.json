@@ -4,7 +4,7 @@
   "parameters": {
     "vcf": "vcf/mutmap.vcf.gz",
     "out": "out_v3_mutmap_hit1917_pl1",
-    "ref": "ref/IRGSP-1.0.fa",
+    "ref": "IRGSP-1.0.fa",
     "gff": "Oryza_sativa.IRGSP-1.0.60.gff3.gz",
     "snpEff": null,
     "n_bulk": 20,
@@ -65,7 +65,7 @@
     "seed": "user-specified (default 42)",
     "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 87.5%"
   },
-  "reproducible_command": "mutplot -v vcf/mutmap.vcf.gz -o out_v3_mutmap_hit1917_pl1 -r ref/IRGSP-1.0.fa -g Oryza_sativa.IRGSP-1.0.60.gff3.gz -n 20 -d 4 -D 50 -w 2000 -s 100 --min-contig-len 1000000 -m 0.3 -S 7 -N 5000 --seed 42",
+  "reproducible_command": "mutplot -v vcf/mutmap.vcf.gz -o out_v3_mutmap_hit1917_pl1 -r IRGSP-1.0.fa -g Oryza_sativa.IRGSP-1.0.60.gff3.gz -n 20 -d 4 -D 50 -w 2000 -s 100 --min-contig-len 1000000 -m 0.3 -S 7 -N 5000 --seed 42",
   "filter_summary": {
     "total_vcf_records": 116948,
     "kept_variants": 2582,
@@ -580,7 +580,8 @@
   "qc": {
     "ref_len_bp": 375049285,
     "n_contigs": 63,
-    "median_chr_bp": 29958434,
+    "contig_n50_bp": 29958434,
+    "median_chr_bp": 15426,
     "fastq": [
       {
         "mode": "fastp",
@@ -729,8 +730,7 @@
       "window": "auto from contig N50 29.96 Mb & 3.2 variants/Mb",
       "step": "auto (~window/20 for -w 2000 kb)",
       "min_contig_len": "auto: 12/63 contigs >= 0.5% of 375.0 Mb genome (51 smaller grouped in Other)",
-      "seed": "user-specified (default 42)",
-      "trim_params": "auto fastp probe (40000 reads, mean 75.0 bp): -l 50 retained 87.5%"
+      "seed": "user-specified (default 42)"
     },
     "filter_summary": {
       "total_vcf_records": 116948,
