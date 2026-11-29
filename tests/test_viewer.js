@@ -193,8 +193,8 @@ function loadDemoMap(name) {
     version: "3.0.0",
     name: "p",
     summary: {
-      reproducible_command: "mutplot -v /Users/alice/run/vcf/mutmap.vcf.gz -r /Volumes/Disk/ref/ref.fa",
-      parameters: { ref: "/Users/alice/run/ref/ref.fa", gff: "/Users/alice/genes.gff3" },
+      reproducible_command: "mutplot -v /Users/alice/run/vcf/mutmap.vcf.gz -r '/Users/yu sugihara/My Project/ref.fa' -o /gpfs/home/u1234/run1",
+      parameters: { ref: "/Users/alice/run/ref/ref.fa", gff: "/home/sugihara/genes.gff3", out: "/Users/sugihara/out" },
     },
     qc: { path: "/Users/alice/secret_dir/file.tsv" },
     variants: [],
@@ -207,8 +207,31 @@ function loadDemoMap(name) {
     gffSource: null,
     genesByChr: new Map(),
   };
-  const payloadStr = JSON.stringify(Exporter.buildOfflinePayload(localDs, { selectedChrom: "1" }));
-  assert(!payloadStr.includes("/Users/alice/"), `Local path leaked in offline payload: ${payloadStr}`);
+  const payloadObj = Exporter.buildOfflinePayload(localDs, { selectedChrom: "1" });
+  const payloadStr = JSON.stringify(payloadObj);
+  assert(!payloadStr.includes("/Users/"), `Local /Users/ path leaked: ${payloadStr}`);
+  assert(!payloadStr.includes("sugihara"), `Username leaked: ${payloadStr}`);
+  assert(!payloadStr.includes("u1234"), `Cluster user leaked: ${payloadStr}`);
+  assert.strictEqual(payloadObj.dataset.summary.parameters.out, "out");
+  assert.strictEqual(payloadObj.dataset.summary.parameters.gff, "genes.gff3");
+
+  // Strict > tie boundary check (M-1 parity)
+  assert.strictEqual(Analysis.runAnalysis({
+    tool: "mutmap",
+    chroms: ["chr1"],
+    chromLengths: { chr1: 100000 },
+    variants: [{ chrom: "chr1", pos: 1000, variant: "snp", impact: "LOW", depth: 20, snpIndex: 0.75, delta: 0.75, p95: 0.75, p99: 0.85 }],
+  }, { windowKb: 100, stepKb: 20, minDepth: 4, maxDepth: 100, includeIndels: false, impactFilter: "ALL" }).intervals.length, 0);
+  assert.strictEqual(TableView.isVariantSig({ snpIndex: 0.75, p95: 0.75, p99: 0.85 }, { tool: "mutmap" }, "p95"), false);
+  assert.strictEqual(TableView.isVariantSig({ snpIndex: 0.7501, p95: 0.75, p99: 0.85 }, { tool: "mutmap" }, "p95"), true);
+
+  // Compact variant serialization round-trip (M-2)
+  const sampleVars = [
+    { chrom: "chr1", pos: 100, variant: "snp", impact: "HIGH", bulk1Depth: 20, bulk2Depth: 30, depth: 25, p99: 0.7, p95: 0.55, bulk1Idx: 0.1, bulk2Idx: 0.9, delta: 0.8, snpIndex: 0.8, ref: "A", alt: "G", effect: "stop_gained", gene: "G1", hgvsC: "c.10A>G", hgvsP: "p.Trp4*", cultivarGt: "0/0" },
+    { chrom: "chr2", pos: 250, variant: "indel", impact: "MODIFIER", bulk1Depth: 18, bulk2Depth: 22, depth: 20, p99: 0.65, p95: 0.5, bulk1Idx: 0.4, bulk2Idx: 0.5, delta: 0.1, snpIndex: 0.1, ref: "", alt: "", effect: "", gene: "", hgvsC: "", hgvsP: "", cultivarGt: "" },
+  ];
+  const decodedVars = Parser.decodeVariantsCompact(Parser.encodeVariantsCompact(sampleVars, "qtlseq", ["chr1", "chr2"]), "qtlseq", ["chr1", "chr2"]);
+  assert.deepStrictEqual(decodedVars, sampleVars);
 
   // Low: SVG clipPath
   const mmAnalysis = Analysis.runAnalysis(mmDs, {

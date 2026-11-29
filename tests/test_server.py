@@ -170,6 +170,15 @@ class TestLocalServer(unittest.TestCase):
             )
 
         self.assertEqual(scrub_local_paths("/Users/alice/work/ref.fa"), "ref.fa")
+        self.assertEqual(scrub_local_paths("/Users/sugihara/out"), "out")
+        self.assertEqual(scrub_local_paths("/home/sugihara/run1"), "run1")
+        self.assertEqual(scrub_local_paths("/gpfs/home/u1234/run1"), "run1")
+        cmd_scrubbed = scrub_local_paths({
+            "reproducible_command": "mutplot -v '/Users/yu sugihara/My Project/out/vcf/mutmap.vcf.gz' -o /Users/sugihara/out"
+        })["reproducible_command"]
+        self.assertNotIn("sugihara", cmd_scrubbed)
+        self.assertIn("mutmap.vcf.gz", cmd_scrubbed)
+        self.assertIn("out", cmd_scrubbed)
 
         out_html = build_offline_html(self.out_dir, gff_path=self.gff_path)
         self.assertTrue(os.path.isfile(out_html))
@@ -185,8 +194,15 @@ class TestLocalServer(unittest.TestCase):
         self.assertEqual(payload["dataset"]["tool"], "mutmap")
         self.assertEqual(payload["dataset"]["gffSource"], "genes.gff3.gz")
         self.assertEqual(payload["ui"]["selectedChrom"], "10")
+        self.assertIn("variantsCompact", payload["dataset"])
+        self.assertNotIn("variants", payload["dataset"])
+        self.assertEqual(len(payload["dataset"]["variantsCompact"]), 1)
+        self.assertEqual(payload["dataset"]["variantsCompact"][0][1], 1200)
         chroms_with_genes = {pair[0] for pair in payload["dataset"]["genesCompact"]}
         self.assertEqual(chroms_with_genes, {"1", "10"})
+
+        with self.assertRaises(ValueError):
+            build_offline_html(self.out_dir, gff_path=self.gff_path, max_json_bytes=100)
 
         cli_html = os.path.join(self.tmpdir.name, "cli_report.html")
         viewer_cli_main([self.out_dir, "--gff", self.gff_path, "--export-html", cli_html])
