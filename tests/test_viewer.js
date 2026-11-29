@@ -244,6 +244,39 @@ function loadDemoMap(name) {
   assert(chrSvg.includes("<clipPath id="), "Chr SVG missing clipPath");
   assert(ovSvg.includes("<clipPath id="), "Overview SVG missing clipPath");
 
+  // Legend HIGH / MOD toggle suppression in SVG exports
+  const impDs = {
+    tool: "mutmap",
+    name: "imp",
+    chroms: ["chr1"],
+    primaryChroms: ["chr1"],
+    otherChroms: [],
+    chromLengths: { chr1: 200000 },
+    hasImpact: true,
+    defaults: { windowKb: 100, stepKb: 20, minDepth: 4, maxDepth: 100, includeIndels: false },
+    variants: [
+      { chrom: "chr1", pos: 10000, variant: "snp", impact: "HIGH", depth: 20, snpIndex: 0.9, delta: 0.9, p95: 0.7, p99: 0.8 },
+      { chrom: "chr1", pos: 20000, variant: "snp", impact: "MODERATE", depth: 20, snpIndex: 0.8, delta: 0.8, p95: 0.7, p99: 0.8 },
+      { chrom: "chr1", pos: 30000, variant: "snp", impact: "LOW", depth: 20, snpIndex: 0.5, delta: 0.5, p95: 0.7, p99: 0.8 },
+    ],
+  };
+  const impAnalysis = Analysis.runAnalysis(impDs, {
+    windowKb: 100, stepKb: 20, minDepth: 4, maxDepth: 100, includeIndels: false, impactFilter: "ALL",
+  });
+  const highMarker = `stroke="${GenomeView.PALETTE.high}"`;
+  const modMarker = `stroke="${GenomeView.PALETTE.moderate}" stroke-width="1.5"`;
+  const impBoth = GenomeView.buildChrSvg(impDs, impAnalysis, { selectedChrom: "chr1", theme: "light", showHigh: true, showModerate: true });
+  assert(impBoth.includes(highMarker), "Chr SVG missing default HIGH marker");
+  assert(impBoth.includes(modMarker), "Chr SVG missing default MOD marker");
+  const impNoMod = GenomeView.buildChrSvg(impDs, impAnalysis, { selectedChrom: "chr1", theme: "light", showHigh: true, showModerate: false });
+  assert(impNoMod.includes(highMarker), "Chr SVG suppressed HIGH unexpectedly");
+  assert(!impNoMod.includes(modMarker), "Chr SVG failed to suppress MOD marker");
+  const impNoHigh = GenomeView.buildChrSvg(impDs, impAnalysis, { selectedChrom: "chr1", theme: "light", showHigh: false, showModerate: true });
+  assert(!impNoHigh.includes(highMarker), "Chr SVG failed to suppress HIGH marker");
+  assert(impNoHigh.includes(modMarker), "Chr SVG suppressed MOD unexpectedly");
+  const ovNoHigh = GenomeView.buildOverviewSvg(impDs, impAnalysis, { selectedChrom: "chr1", theme: "light", showHigh: false });
+  assert(!ovNoHigh.includes(highMarker), "Overview SVG failed to suppress HIGH marker");
+
   // Low: SNP and indel at same position do not collide
   const colDs = Parser.parseFileMap(new Map([
     ["snp_index.tsv", Buffer.from("chr1\t100\tsnp\t30\t0.70\t0.80\t0.90\nchr1\t100\tindel\t30\t0.70\t0.80\t0.90\n")],
