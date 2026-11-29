@@ -421,6 +421,29 @@ function loadDemoMap(name) {
   QcView.renderQcPanel(qcBox, qtlHistDs, { allWindows: [], intervals: [] }, { minDepth: 4, maxDepth: 50, includeIndels: false });
   assert(qcBox.innerHTML.includes("Depth Distribution &amp; Filter Thresholds"), "QC panel missing Depth card");
   assert(qcBox.innerHTML.includes("depth-range-svg") && qcBox.innerHTML.includes("depth-hist-svg"), "QC panel missing depth SVGs");
+
+  // Robust GFF3/GTF parsing: quoted '=', bare AUGUSTUS IDs, lnc_RNA/ncRNA_gene, URL decode, ##FASTA stop
+  const gffRobustText = [
+    "##gff-version 3",
+    "chr1\tAUGUSTUS\tgene\t100\t300\t.\t+\t.\tg1",
+    "chr1\tAUGUSTUS\ttranscript\t100\t300\t.\t+\t.\tg1.t1",
+    'chr1\tAUGUSTUS\texon\t100\t300\t.\t+\t.\tgene_id "g1"; transcript_id "g1.t1"; product "A=B"; gene_name "AtGene";',
+    "chr1\tEnsembl\tncRNA_gene\t500\t700\t.\t+\t.\tID=gene:G_lnc;Name=LNC%3B1",
+    "chr1\tEnsembl\tlnc_RNA\t500\t700\t.\t+\t.\tID=tx_lnc;Parent=gene:G_lnc",
+    "chr1\tEnsembl\texon\t500\t700\t.\t+\t.\tParent=tx_lnc",
+    "##FASTA",
+    ">chr1",
+    "chr1\tBAD\tgene\t900\t950\t.\t+\t.\tID=ShouldStop",
+  ].join("\n");
+  const parsedRobust = Parser.parseGffText(gffRobustText, null);
+  const c1Genes = parsedRobust.get("chr1") || [];
+  assert.strictEqual(c1Genes.length, 2, "Expected 2 genes (stopped before ##FASTA, no duplicate bare ID)");
+  assert.strictEqual(c1Genes[0].id, "g1");
+  assert.strictEqual(c1Genes[0].name, "AtGene");
+  assert.strictEqual(c1Genes[0].exons.length, 1);
+  assert.strictEqual(c1Genes[1].id, "G_lnc");
+  assert.strictEqual(c1Genes[1].name, "LNC;1");
+  assert.strictEqual(c1Genes[1].exons.length, 1);
 })();
 
 console.log("ALL_VIEWER_NODE_TESTS_OK");

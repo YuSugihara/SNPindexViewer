@@ -12,9 +12,10 @@ import unittest
 import urllib.error
 import urllib.request
 
+from snpindex_viewer import report as report_module
 from snpindex_viewer.cli import main as viewer_cli_main
 from snpindex_viewer.report import build_offline_html, scrub_local_paths
-from snpindex_viewer.server import build_manifest, create_server, resolve_gff_path, resolve_static_root
+from snpindex_viewer.server import LazyGffIndex, build_manifest, create_server, resolve_gff_path, resolve_static_root
 
 
 class TestLocalServer(unittest.TestCase):
@@ -207,6 +208,28 @@ class TestLocalServer(unittest.TestCase):
         cli_html = os.path.join(self.tmpdir.name, "cli_report.html")
         viewer_cli_main([self.out_dir, "--gff", self.gff_path, "--export-html", cli_html])
         self.assertTrue(os.path.isfile(cli_html) and os.path.getsize(cli_html) > 10000)
+
+    def test_gff_robustness_edge_cases(self):
+        robust_gff = os.path.join(self.tmpdir.name, "robust.gff")
+        with open(robust_gff, "w", encoding="utf-8") as fh:
+            fh.write(
+                "##gff-version 3\n"
+                "chr1\tAUGUSTUS\tgene\t10\t90\t.\t+\t.\tg1\n"
+                "chr1\tAUGUSTUS\ttranscript\t10\t90\t.\t+\t.\tg1.t1\n"
+                'chr1\tAUGUSTUS\texon\t10\t90\t.\t+\t.\tgene_id "g1"; transcript_id "g1.t1"; product "NAD(P)=H"; gene_name "AtGene";\n'
+                "chr1\tEnsembl\tncRNA_gene\t200\t300\t.\t+\t.\tID=gene:G_nc;Name=LNC%3B1\n"
+                "chr1\tEnsembl\tlnc_RNA\t200\t300\t.\t+\t.\tID=tx_nc;Parent=gene:G_nc\n"
+                "chr1\tEnsembl\texon\t200\t300\t.\t+\t.\tParent=tx_nc\n"
+                "##FASTA\n"
+                ">chr1\n"
+                "chr1\tBAD\tgene\t400\t500\t.\t+\t.\tID=Ignored\n"
+            )
+        rep = report_module.parse_gff_file(robust_gff)
+        c1 = rep.get("chr1", [])
+        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in c1], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1)])
+        lazy = LazyGffIndex(robust_gff)
+        q = lazy.query("chr1", 1, 1000)
+        self.assertEqual([(g["id"], g["name"], len(g["exons"])) for g in q["genes"]], [("g1", "AtGene", 1), ("G_nc", "LNC;1", 1)])
 
 
 if __name__ == "__main__":
