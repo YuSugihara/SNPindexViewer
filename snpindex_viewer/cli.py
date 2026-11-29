@@ -7,6 +7,7 @@ import sys
 import webbrowser
 
 from snpindex_viewer import __version__
+from snpindex_viewer.report import build_offline_html
 from snpindex_viewer.server import create_server
 
 
@@ -25,6 +26,12 @@ def parse_args(argv=None):
         "--gff",
         default=None,
         help="Optional GFF3/GTF (.gz supported) path for aligned gene track (auto-detected from summary.json if omitted).",
+    )
+    parser.add_argument(
+        "--export-html",
+        default=None,
+        metavar="PATH",
+        help="Generate a standalone offline HTML report for OUT_DIR at PATH and exit (no web server).",
     )
     parser.add_argument(
         "--host",
@@ -58,6 +65,19 @@ def main(argv=None):
     if args.gff is not None and not os.path.isfile(args.gff):
         sys.stderr.write(f"Error: GFF3/GTF file not found: {args.gff}\n")
         sys.exit(1)
+
+    if args.export_html is not None:
+        if args.out_dir is None:
+            sys.stderr.write("Error: OUT_DIR is required when using --export-html.\n")
+            sys.exit(1)
+        out_html = build_offline_html(
+            out_dir=args.out_dir,
+            output_html=args.export_html,
+            gff_path=args.gff,
+        )
+        size_kb = os.path.getsize(out_html) / 1024.0
+        print(f"Wrote standalone offline HTML report: {os.path.abspath(out_html)} ({size_kb:.1f} KB)", flush=True)
+        return
 
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         sys.stderr.write(

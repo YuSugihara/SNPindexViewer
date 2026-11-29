@@ -678,6 +678,86 @@
     return parseFileMap(fileMap, baseName);
   }
 
+  function encodeGenesCompact(genesByChr) {
+    if (!genesByChr) return [];
+    const entries = genesByChr instanceof Map ? Array.from(genesByChr.entries()) : Object.entries(genesByChr);
+    const out = [];
+    for (const [chrom, glist] of entries) {
+      if (!Array.isArray(glist) || glist.length === 0) continue;
+      const arr = [];
+      for (let i = 0; i < glist.length; i++) {
+        const g = glist[i];
+        const start = Number(g.start) || 0;
+        const end = Number(g.end) || start;
+        const strand = g.strand === "+" || g.strand === "-" ? g.strand : ".";
+        const flatExons = [];
+        const exons = Array.isArray(g.exons) ? g.exons : [];
+        for (let j = 0; j < exons.length; j++) {
+          const ex = exons[j];
+          const es = Number(ex.start) || start;
+          const ee = Number(ex.end) || es;
+          flatExons.push(es - start, Math.max(0, ee - es), ex.type === "CDS" ? 1 : 0);
+        }
+        arr.push([
+          String(g.id || ""),
+          !g.name || g.name === g.id ? "" : String(g.name),
+          start,
+          Math.max(0, end - start),
+          strand,
+          String(g.biotype || ""),
+          flatExons,
+        ]);
+      }
+      out.push([String(chrom), arr]);
+    }
+    return out;
+  }
+
+  function decodeGenesCompact(genesCompact) {
+    const byChr = new Map();
+    if (!Array.isArray(genesCompact)) return byChr;
+    for (let i = 0; i < genesCompact.length; i++) {
+      const pair = genesCompact[i];
+      if (!Array.isArray(pair) || pair.length < 2) continue;
+      const chrom = String(pair[0]);
+      const arr = Array.isArray(pair[1]) ? pair[1] : [];
+      const glist = [];
+      for (let j = 0; j < arr.length; j++) {
+        const row = arr[j];
+        if (!Array.isArray(row) || row.length < 5) continue;
+        const cid = String(row[0] || "");
+        const cname = String(row[1] || "") || cid;
+        const start = Number(row[2]) || 0;
+        const glen = Number(row[3]) || 0;
+        const strand = row[4] === "+" || row[4] === "-" ? row[4] : ".";
+        const biotype = row.length >= 6 ? String(row[5] || "") : "";
+        const flatExons = row.length >= 7 && Array.isArray(row[6]) ? row[6] : [];
+        const exons = [];
+        for (let k = 0; k + 2 < flatExons.length; k += 3) {
+          const es = start + (Number(flatExons[k]) || 0);
+          const elen = Number(flatExons[k + 1]) || 0;
+          exons.push({
+            start: es,
+            end: es + Math.max(0, elen),
+            type: flatExons[k + 2] === 1 ? "CDS" : "exon",
+          });
+        }
+        glist.push({
+          id: cid,
+          name: cname,
+          chrom,
+          start,
+          end: start + Math.max(0, glen),
+          strand,
+          biotype,
+          exons,
+        });
+      }
+      if (glist.length > 0) byChr.set(chrom, glist);
+    }
+    return byChr;
+  }
+
   function toSerializable(dataset) {
     return {
       tool: dataset.tool,
@@ -693,7 +773,7 @@
       hasImpact: dataset.hasImpact,
       defaults: dataset.defaults,
       gffSource: dataset.gffSource,
-      genes: Array.from(dataset.genesByChr ? dataset.genesByChr.entries() : []),
+      genesCompact: encodeGenesCompact(dataset.genesByChr),
     };
   }
 
@@ -702,10 +782,13 @@
     for (const v of obj.variants || []) {
       chromCounts.set(v.chrom, (chromCounts.get(v.chrom) || 0) + 1);
     }
+    const genesByChr = Array.isArray(obj.genesCompact)
+      ? decodeGenesCompact(obj.genesCompact)
+      : new Map(obj.genes || []);
     return {
       ...obj,
       chromCounts,
-      genesByChr: new Map(obj.genes || []),
+      genesByChr,
       apiGffAvailable: false,
     };
   }
@@ -744,6 +827,8 @@
     parseGffText,
     maybeGunzipText,
     naturalCompareChrom,
+    encodeGenesCompact,
+    decodeGenesCompact,
     toSerializable,
     fromSerializable,
     uint8ToBase64,

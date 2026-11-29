@@ -236,6 +236,67 @@ function loadDemoMap(name) {
   assert.strictEqual(colDs.variants[1].ref, "AT");
   assert.strictEqual(colDs.variants[1].alt, "A");
   assert.strictEqual(colDs.variants[1].impact, "MODERATE");
+
+  // Lossless compact gene encoding/decoding round-trip
+  const origGenes = new Map([
+    ["chr1", [
+      {
+        id: "g1",
+        name: "GeneA",
+        chrom: "chr1",
+        start: 1000,
+        end: 2500,
+        strand: "+",
+        biotype: "protein_coding",
+        exons: [
+          { start: 1000, end: 1300, type: "exon" },
+          { start: 1100, end: 1300, type: "CDS" },
+        ],
+      },
+      {
+        id: "g2",
+        name: "g2",
+        chrom: "chr1",
+        start: 5000,
+        end: 5800,
+        strand: "-",
+        biotype: "",
+        exons: [{ start: 5000, end: 5800, type: "exon" }],
+      },
+    ]],
+    ["chr2", [
+      {
+        id: "g3",
+        name: "Unstranded",
+        chrom: "chr2",
+        start: 200,
+        end: 450,
+        strand: ".",
+        biotype: "lncRNA",
+        exons: [],
+      },
+    ]],
+  ]);
+  const compact = Parser.encodeGenesCompact(origGenes);
+  const restored = Parser.decodeGenesCompact(compact);
+  assert.deepStrictEqual(Array.from(restored.entries()), Array.from(origGenes.entries()));
+  const roundTripDs = Parser.fromSerializable(JSON.parse(JSON.stringify(Parser.toSerializable({
+    tool: "mutmap",
+    version: "3.0.0",
+    name: "rt",
+    summary: null,
+    qc: null,
+    variants: [],
+    chroms: ["chr1", "chr2"],
+    primaryChroms: ["chr1", "chr2"],
+    otherChroms: [],
+    chromLengths: { chr1: 10000, chr2: 1000 },
+    hasImpact: false,
+    defaults: {},
+    gffSource: "genes.gff3",
+    genesByChr: origGenes,
+  }))));
+  assert.deepStrictEqual(Array.from(roundTripDs.genesByChr.entries()), Array.from(origGenes.entries()));
 })();
 
 console.log("ALL_VIEWER_NODE_TESTS_OK");

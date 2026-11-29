@@ -1,15 +1,19 @@
 """Unit tests for SNPindexViewer local server and GFF3 region index."""
 
+import base64
 import gzip
 import http.client
 import json
 import os
+import re
 import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
 
+from snpindex_viewer.cli import main as viewer_cli_main
+from snpindex_viewer.report import build_offline_html, scrub_local_paths
 from snpindex_viewer.server import build_manifest, create_server, resolve_gff_path, resolve_static_root
 
 
@@ -138,6 +142,55 @@ class TestLocalServer(unittest.TestCase):
         finally:
             srv_many.shutdown()
             srv_many.server_close()
+
+    def test_build_offline_html_and_cli_export(self):
+        with open(os.path.join(self.out_dir, "summary.json"), "w") as fh:
+            json.dump(
+                {
+                    "tool": "mutmap",
+                    "version": "3.0.0",
+                    "parameters": {
+                        "out": self.out_dir,
+                        "gff": self.gff_path,
+                        "ref": "/Users/alice/work/ref.fa",
+                        "window": 100,
+                        "step": 20,
+                    },
+                    "parameters_resolved": {
+                        "window": 100,
+                        "step": 20,
+                        "min_depth": 4,
+                        "max_depth": 50,
+                        "min_contig_len": 0,
+                    },
+                    "reproducible_command": "mutmap -r /Users/alice/work/ref.fa -o /Users/alice/work/run_out",
+                    "candidate_regions": [{"CHROM": "10", "START": 1000, "END": 2000, "SIGNIFICANCE": "p99", "PEAK_SNPINDEX": 1.0}],
+                },
+                fh,
+            )
+
+        self.assertEqual(scrub_local_paths("/Users/alice/work/ref.fa"), "ref.fa")
+
+        out_html = build_offline_html(self.out_dir, gff_path=self.gff_path)
+        self.assertTrue(os.path.isfile(out_html))
+        with open(out_html, "r", encoding="utf-8") as fh:
+            html = fh.read()
+        self.assertIn('<script id="snpindex-embedded-data" type="application/x-gzip+base64">', html)
+        self.assertNotIn("/Users/alice/", html)
+        self.assertNotIn("Content-Security-Policy", html.split("</head>", 1)[0])
+
+        m = re.search(r'<script id="snpindex-embedded-data"[^>]*>([^<]+)</script>', html)
+        self.assertIsNotNone(m)
+        payload = json.loads(gzip.decompress(base64.b64decode(m.group(1))).decode("utf-8"))
+        self.assertEqual(payload["dataset"]["tool"], "mutmap")
+        self.assertEqual(payload["dataset"]["gffSource"], "genes.gff3.gz")
+        self.assertEqual(payload["ui"]["selectedChrom"], "10")
+        chroms_with_genes = {pair[0] for pair in payload["dataset"]["genesCompact"]}
+        self.assertEqual(chroms_with_genes, {"1", "10"})
+
+        cli_html = os.path.join(self.tmpdir.name, "cli_report.html")
+        viewer_cli_main([self.out_dir, "--gff", self.gff_path, "--export-html", cli_html])
+        self.assertTrue(os.path.isfile(cli_html) and os.path.getsize(cli_html) > 10000)
 
 
 if __name__ == "__main__":

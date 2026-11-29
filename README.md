@@ -46,6 +46,9 @@ snpindex-viewer /path/to/results_mutmap
 
 # Optionally pass a GFF3/GTF explicitly (otherwise auto-detected from summary.json)
 snpindex-viewer /path/to/results_qtlseq --gff /path/to/genes.gff3.gz
+
+# Or generate a standalone offline HTML report without starting a server
+snpindex-viewer /path/to/results_qtlseq --gff /path/to/genes.gff3.gz --export-html report.html
 ```
 
 ---
