@@ -353,6 +353,74 @@ function loadDemoMap(name) {
     genesByChr: origGenes,
   }))));
   assert.deepStrictEqual(Array.from(roundTripDs.genesByChr.entries()), Array.from(origGenes.entries()));
+
+  // Depth histogram & per-sample depth range SVG visualization tests
+  const mutHistDs = {
+    tool: "mutmap",
+    name: "hist_mut",
+    chroms: ["chr1"],
+    primaryChroms: ["chr1"],
+    otherChroms: [],
+    chromLengths: { chr1: 100000 },
+    hasImpact: false,
+    defaults: { windowKb: 50, stepKb: 10, minDepth: 6, maxDepth: 40, includeIndels: false },
+    variants: [
+      { chrom: "chr1", pos: 100, variant: "snp", depth: 4 },
+      { chrom: "chr1", pos: 200, variant: "snp", depth: 10 },
+      { chrom: "chr1", pos: 300, variant: "snp", depth: 15 },
+      { chrom: "chr1", pos: 400, variant: "indel", depth: 12 },
+    ],
+  };
+  const mutHistSnp = QcView.buildDepthHistogramSvg(mutHistDs, { minDepth: 6, maxDepth: 40, includeIndels: false }, { compact: true });
+  assert.strictEqual(mutHistSnp.total, 3);
+  assert.strictEqual(mutHistSnp.kept, 2);
+  assert(mutHistSnp.svg.includes("d=6") && mutHistSnp.svg.includes("D=40"), "MutMap histogram missing threshold labels");
+  const mutHistWithIndel = QcView.buildDepthHistogramSvg(mutHistDs, { minDepth: 6, maxDepth: 40, includeIndels: true }, { compact: true });
+  assert.strictEqual(mutHistWithIndel.total, 4);
+  assert.strictEqual(mutHistWithIndel.kept, 3);
+
+  const qtlHistDs = {
+    tool: "qtlseq",
+    name: "hist_qtl",
+    chroms: ["chr1"],
+    primaryChroms: ["chr1"],
+    otherChroms: [],
+    chromLengths: { chr1: 100000 },
+    hasImpact: false,
+    defaults: { windowKb: 50, stepKb: 10, minDepth: 4, maxDepth: 50, includeIndels: false },
+    summary: { parameters_resolved: { min_depth: 4, max_depth: 50 } },
+    qc: {
+      variant: {
+        depths: {
+          parent: { p5: 3, p25: 6, median: 10, p75: 14, p95: 20, p99: 26 },
+          bulk1: { p5: 4, p25: 6, median: 8, p75: 11, p95: 16, p99: 20 },
+          bulk2: { p5: 15, p25: 26, median: 35, p75: 44, p95: 58, p99: 70 },
+        },
+      },
+    },
+    variants: [
+      { chrom: "chr1", pos: 100, variant: "snp", bulk1Depth: 8, bulk2Depth: 35 },
+      { chrom: "chr1", pos: 200, variant: "snp", bulk1Depth: 7, bulk2Depth: 60 },
+      { chrom: "chr1", pos: 300, variant: "snp", bulk1Depth: 3, bulk2Depth: 32 },
+      { chrom: "chr1", pos: 400, variant: "snp", bulk1Depth: 9, bulk2Depth: 40 },
+    ],
+  };
+  const qtlHist = QcView.buildDepthHistogramSvg(qtlHistDs, { minDepth: 4, maxDepth: 50, includeIndels: false }, { compact: false });
+  assert.strictEqual(qtlHist.total, 4);
+  assert.strictEqual(qtlHist.kept, 2, "QTL-seq depth filter must require both bulk1 and bulk2 inside [minDepth, maxDepth]");
+  assert(qtlHist.svg.includes("#56B4E9") && qtlHist.svg.includes("#E69F00"), "QTL-seq histogram missing Bulk 1 / Bulk 2 colors");
+  const qtlTight = QcView.buildDepthHistogramSvg(qtlHistDs, { minDepth: 15, maxDepth: 50, includeIndels: false }, { compact: true });
+  assert.strictEqual(qtlTight.kept, 0);
+  assert.strictEqual(qtlTight.isLowRetention, true);
+
+  const rangeSvg = QcView.buildSampleDepthRangeSvg(qtlHistDs, { minDepth: 4, maxDepth: 50 });
+  assert(rangeSvg && rangeSvg.includes("Parent 1") && rangeSvg.includes("Bulk 1") && rangeSvg.includes("Bulk 2"), "Sample depth range SVG missing sample labels");
+  assert(rangeSvg.includes("d=4") && rangeSvg.includes("D=50"), "Sample depth range SVG missing threshold markers");
+
+  const qcBox = makeMockContainer();
+  QcView.renderQcPanel(qcBox, qtlHistDs, { allWindows: [], intervals: [] }, { minDepth: 4, maxDepth: 50, includeIndels: false });
+  assert(qcBox.innerHTML.includes("Depth Distribution &amp; Filter Thresholds"), "QC panel missing Depth card");
+  assert(qcBox.innerHTML.includes("depth-range-svg") && qcBox.innerHTML.includes("depth-hist-svg"), "QC panel missing depth SVGs");
 })();
 
 console.log("ALL_VIEWER_NODE_TESTS_OK");
